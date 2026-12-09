@@ -1,17 +1,31 @@
-// Pagina inicial (/). Por enquanto, so o nome do site e o aviso de que as licoes estao chegando; o
-// conteudo depende da apostila (ver docs/ideias.md).
+// Pagina inicial (/): a apresentacao, longa, no formato da do Divulga. So composicao: o conteudo de
+// cada secao fica em componentes/apresentacao.
+import { useRef } from 'react'
+import SecaoCaminho from '../../componentes/apresentacao/secaoCaminho'
+import SecaoChamada from '../../componentes/apresentacao/secaoChamada'
+import SecaoCitacao from '../../componentes/apresentacao/secaoCitacao'
+import SecaoConteudos from '../../componentes/apresentacao/secaoConteudos'
+import SecaoHero from '../../componentes/apresentacao/secaoHero'
+import useAparecerEmSequencia from '../../componentes/apresentacao/useAparecerEmSequencia'
+import useRolagemSuave from '../../componentes/compartilhado/rolagemSuave'
 import useTituloPagina from '../../componentes/compartilhado/useTituloPagina'
 import './styles.css'
 
 function Inicio() {
   useTituloPagina()
+  // Rolagem suave com a roda do mouse (so nesta pagina).
+  useRolagemSuave()
+  // Os textos de cada secao aparecem um depois do outro ao entrar na tela.
+  const pagina = useRef<HTMLDivElement>(null)
+  useAparecerEmSequencia(pagina)
 
   return (
-    <div className="conteudo pagina-inicio">
-      <h1 className="pagina-inicio__titulo">Consagra-te</h1>
-      <p className="pagina-inicio__texto">
-        A consagração a Nossa Senhora, lição por lição. As lições, as orações e as curiosidades chegam em breve.
-      </p>
+    <div ref={pagina} className="apresentacao">
+      <SecaoHero />
+      <SecaoCaminho />
+      <SecaoConteudos />
+      <SecaoCitacao />
+      <SecaoChamada />
     </div>
   )
 }

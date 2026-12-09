@@ -1,0 +1,33 @@
+/* Aparecimento em sequencia (ver useAparecerEmSequencia). Antes de a secao entrar na tela, cada
+   texto fica um pouco abaixo e transparente; depois, sobe para o lugar, um de cada vez (--ordem: 0
+   no primeiro texto da secao, 1 no segundo...). */
+.aparece {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--ordem, 0) * 110ms);
+}
+
+/* So na abertura, o texto tambem chega desfocado e ganha nitidez. */
+.secao-hero .aparece {
+  filter: blur(8px);
+}
+
+.aparece.aparece--visivel {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aparece,
+  .secao-hero .aparece {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,58 @@
+.secao-caminho__passos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.secao-caminho__passo {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  padding: 28px;
+  border-radius: var(--raio-cartao);
+  background: var(--cor-fundo);
+}
+
+.secao-caminho__icone {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--cor-destaque);
+  color: #ffffff;
+}
+
+.secao-caminho__titulo {
+  margin-top: auto;
+  padding-top: 40px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.secao-caminho__numero {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.secao-caminho__texto {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+@media (max-width: 860px) {
+  .secao-caminho__passos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .secao-caminho__passo {
+    min-height: 0;
+  }
+
+  .secao-caminho__titulo {
+    padding-top: 24px;
+  }
+}

@@ -1,13 +1,19 @@
 import { Outlet } from 'react-router-dom'
+import Menu from '../menu'
+import PularConteudo, { ID_CONTEUDO_PRINCIPAL } from '../pularConteudo'
+import Rodape from '../rodape'
 
-// Layout de todas as telas: a tela da rota atual aparece no lugar do Outlet. O menu e o rodape
-// entram aqui quando existirem.
+// Layout de todas as telas: o link de pular para o conteudo, o menu fixo no topo, a tela da rota
+// atual (no lugar do Outlet) e o rodape.
 function LayoutPrincipal() {
   return (
     <div className="app">
-      <main className="app__conteudo">
+      <PularConteudo />
+      <Menu />
+      <main className="app__conteudo" id={ID_CONTEUDO_PRINCIPAL} tabIndex={-1}>
         <Outlet />
       </main>
+      <Rodape />
     </div>
   )
 }

@@ -1,0 +1,39 @@
+.secao-chamada {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(40px, 7vw, 88px) clamp(24px, 6vw, 80px);
+  border-radius: var(--raio-quadro);
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+}
+
+/* O italico em vermelho mais claro sobre o preto (o vermelho do modo escuro do bible.com). */
+.secao-chamada__titulo em {
+  color: #f04c59;
+}
+
+.secao-chamada__texto {
+  margin-top: 20px;
+  max-width: 46ch;
+  color: var(--color-on-inverse-muted);
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+/* Botao branco sobre o preto. */
+.secao-chamada__botao {
+  margin-top: clamp(28px, 4vw, 40px);
+  background: var(--color-on-inverse);
+  color: var(--color-text);
+}
+
+.secao-chamada__botao:focus-visible {
+  outline-color: var(--color-on-inverse);
+}
+
+@media (max-width: 480px) {
+  .secao-chamada__botao {
+    width: 100%;
+  }
+}

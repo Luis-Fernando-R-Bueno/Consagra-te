@@ -1,0 +1,42 @@
+.licoes-vazias {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: clamp(32px, 6vw, 64px);
+  border-radius: var(--raio-quadro);
+  background: var(--cor-fundo);
+}
+
+.licoes-vazias__icone {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--cor-destaque);
+  color: #ffffff;
+}
+
+.licoes-vazias__titulo {
+  margin-top: 8px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.licoes-vazias__texto {
+  max-width: 52ch;
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+.licoes-vazias__botao {
+  margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+  .licoes-vazias__botao {
+    width: 100%;
+  }
+}

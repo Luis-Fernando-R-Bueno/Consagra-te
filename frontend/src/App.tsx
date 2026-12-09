@@ -1,17 +1,25 @@
 import { Route, Routes } from 'react-router-dom'
 import LayoutPrincipal from './componentes/compartilhado/layoutPrincipal'
-import { ROTA_INICIO } from './rotas'
+import useRolagemNavegacao from './componentes/compartilhado/useRolagemNavegacao'
+import { ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES } from './rotas'
 import Inicio from './telas/inicio'
+import Licoes from './telas/licoes'
 import NaoEncontrada from './telas/naoEncontrada'
+import Oracoes from './telas/oracoes'
 
 // Rotas do site. Tudo e publico: nao ha login nem area interna (ver "Site público, sem conta" em
-// docs/decisoes.md). Quando as telas crescerem, cada uma passa a ser baixada so quando aberta
-// (lazy), como no Divulga.
+// docs/decisoes.md). Com poucas telas, todas vao no mesmo arquivo; quando crescerem (as 34
+// licoes), cada tela passa a ser baixada so quando aberta (lazy), como no Divulga.
 function App() {
+  // A cada navegacao: o topo, a ancora (ex.: /oracoes#ave-maria) ou, ao voltar, onde estava.
+  useRolagemNavegacao()
+
   return (
     <Routes>
       <Route element={<LayoutPrincipal />}>
         <Route path={ROTA_INICIO} element={<Inicio />} />
+        <Route path={ROTA_LICOES} element={<Licoes />} />
+        <Route path={ROTA_ORACOES} element={<Oracoes />} />
         <Route path="*" element={<NaoEncontrada />} />
       </Route>
     </Routes>

@@ -1,0 +1,75 @@
+/* Barra fixa no topo, quase opaca, com o conteudo passando desfocado por baixo (como no Divulga). */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-menu-fundo);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.menu__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--menu-altura);
+}
+
+.menu__marca {
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.menu__navegacao {
+  display: flex;
+  gap: 4px;
+}
+
+.menu__item {
+  padding: 10px 16px;
+  border-radius: var(--raio-pilula);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.menu__item:hover {
+  background: var(--color-surface-subtle);
+}
+
+/* Item da tela aberta: preto, como o botao principal. */
+.menu__item--atual,
+.menu__item--atual:hover {
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+}
+
+/* Celular: a marca mostra so o simbolo (o nome continua para o leitor de tela, pelo aria-label do
+   link), e os itens ficam mais justos, para os tres caberem. */
+@media (max-width: 520px) {
+  .menu__barra {
+    gap: 8px;
+  }
+
+  .menu .marca__nome {
+    display: none;
+  }
+
+  .menu__navegacao {
+    gap: 2px;
+  }
+
+  .menu__item {
+    padding: 9px 12px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__item {
+    transition: none;
+  }
+}

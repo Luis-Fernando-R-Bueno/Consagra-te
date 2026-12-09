@@ -1,0 +1,4 @@
+/* A lista fica numa coluna de leitura, mais estreita que o conteudo. */
+.pagina-oracoes {
+  max-width: calc(820px + 2 * var(--conteudo-margem));
+}

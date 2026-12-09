@@ -1,6 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
+// Fontes servidas pelo proprio site (o navegador nao acessa o Google): Instrument Serif nos
+// titulos (normal e italico), Inter no texto e Source Serif 4 na leitura das oracoes e licoes.
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/source-serif-4'
 // O CSS global vem antes do App para que o CSS de cada componente possa sobrescreve-lo.
 import './estilos/global.css'
 import App from './App'

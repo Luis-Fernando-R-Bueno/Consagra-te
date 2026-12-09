@@ -1,0 +1,108 @@
+.lista-oracoes {
+  display: grid;
+  gap: 12px;
+}
+
+/* Cada oracao e um cartao cinza-quente; aberta, ganha o fundo branco com a borda. */
+.oracao {
+  border: 1px solid transparent;
+  border-radius: var(--raio-cartao);
+  background: var(--color-surface-subtle);
+  /* A ancora (/oracoes#...) para abaixo do menu fixo, e nao escondida atras dele. */
+  scroll-margin-top: calc(var(--menu-altura) + 16px);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.oracao--aberta {
+  border-color: var(--color-border);
+  background: var(--color-background);
+}
+
+.oracao__botao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 22px clamp(20px, 3vw, 28px);
+  border: 0;
+  border-radius: var(--raio-cartao);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.oracao__cabecalho {
+  display: grid;
+  gap: 4px;
+}
+
+.oracao__nome {
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.oracao__descricao {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* A seta num circulo, que gira ao abrir. */
+.oracao__seta {
+  flex: none;
+  box-sizing: content-box;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--color-background);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+.oracao--aberta .oracao__seta {
+  background: var(--color-surface-subtle);
+  transform: rotate(180deg);
+}
+
+/* Abrir e fechar com animacao da altura: a linha da grade vai de 0fr (fechada) a 1fr (aberta), e
+   a dobra corta o texto enquanto isso. */
+.oracao__corpo {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.oracao--aberta .oracao__corpo {
+  grid-template-rows: 1fr;
+}
+
+.oracao__dobra {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* O texto da oracao na fonte de leitura (Source Serif 4, a do texto biblico do bible.com), grande
+   e com linhas folgadas, para rezar lendo no celular. */
+.oracao__texto {
+  display: grid;
+  gap: 16px;
+  max-width: 62ch;
+  padding: 0 clamp(20px, 3vw, 28px) 28px;
+  font-family: var(--fonte-leitura);
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oracao,
+  .oracao__seta,
+  .oracao__corpo {
+    transition: none;
+  }
+}
