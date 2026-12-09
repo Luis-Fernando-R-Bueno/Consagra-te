@@ -1,27 +1,18 @@
-import type { CSSProperties } from 'react'
-import { Star } from 'lucide-react'
+import coroaAnimada from './coroa.svg'
+import coroaParada from './coroa-parada.svg'
 import './styles.css'
 
-// "Uma mulher vestida de sol, com a lua debaixo dos pes e, sobre a cabeca, uma coroa de doze
-// estrelas" (Ap 12,1).
-const QUANTAS_ESTRELAS = 12
-
 // Arte da abertura, no lugar das ilustracoes do bible.com: o monograma de Maria (M) num circulo
-// vermelho e a coroa de doze estrelas em volta, que acendem uma depois da outra ao abrir a pagina.
-// So decoracao: fica fora do leitor de tela.
+// vermelho e a coroa de doze estrelas em volta ("Uma mulher [...] e, sobre a cabeca, uma coroa de
+// doze estrelas", Ap 12,1). E um SVG animado (como o banner do awesome-healthcare-brasil): as estrelas acendem uma
+// depois da outra, uma onda de brilho da a volta na coroa, a aura vermelha respira e faiscas piscam. Quem pede menos movimento no sistema recebe a versao parada. So decoracao: fica fora do
+// leitor de tela.
 function CoroaEstrelas() {
   return (
-    <div className="coroa" aria-hidden="true">
-      <div className="coroa__fundo" />
-      <div className="coroa__circulo">
-        <span className="coroa__monograma">M</span>
-      </div>
-      {Array.from({ length: QUANTAS_ESTRELAS }, (_, indice) => (
-        <span key={indice} className="coroa__estrela" style={{ '--indice': indice } as CSSProperties}>
-          <Star strokeWidth={0} fill="currentColor" />
-        </span>
-      ))}
-    </div>
+    <picture className="coroa" aria-hidden="true">
+      <source srcSet={coroaParada} media="(prefers-reduced-motion: reduce)" />
+      <img className="coroa__imagem" src={coroaAnimada} alt="" width={460} height={460} decoding="async" />
+    </picture>
   )
 }
 

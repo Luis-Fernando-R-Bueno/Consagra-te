@@ -13,7 +13,7 @@ function SecaoConteudos() {
   return (
     <section className="conteudo secao-conteudos" id="no-site" aria-labelledby="secao-conteudos-titulo">
       <h2 className="titulo-secao" id="secao-conteudos-titulo">
-        Tudo o que a apostila traz, num só lugar.
+        Tudo da consagração, num só lugar.
       </h2>
       <p className="texto-secao">O material da consagração, para ler e rezar onde você estiver.</p>
 

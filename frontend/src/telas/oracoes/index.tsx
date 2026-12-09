@@ -21,7 +21,7 @@ function Oracoes() {
             Orações para <em>cada dia.</em>
           </>
         }
-        texto="As orações básicas da vida cristã e as de Nossa Senhora. Toque numa oração para abrir o texto."
+        texto="As orações básicas da vida cristã e as de Nossa Senhora."
       />
       <ListaOracoes key={hash} oracoes={ORACOES} idInicial={idDaAncora} />
     </div>

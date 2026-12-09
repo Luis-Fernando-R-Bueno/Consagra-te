@@ -85,7 +85,7 @@ Consagra-te/
 │   ├── tsconfig.json
 │   ├── vercel.json
 │   └── vite.config.js
-├── scripts/                    o acerto do computador e o npm run dev
+├── scripts/                    o acerto do computador, o npm run dev e o gerador da arte (npm run arte)
 ├── .gitattributes
 ├── .gitignore
 ├── LICENSE
@@ -129,9 +129,9 @@ As variáveis estão em `frontend/src/estilos/global.css` e no `dicionário de d
 
 Longa, de apresentação, no formato da do Divulga. Rolagem suave com a roda do mouse (Lenis, desligada em telas de toque e com menos movimento), e os textos de cada seção (título, frase e botões) sobem um depois do outro quando a seção entra na tela; na abertura, também chegam desfocados. As seções:
 
-1. **Abertura:** o título `A Jesus, por Maria.` (com `por Maria.` em itálico vermelho), a frase sobre o site e os botões `Ver as lições` (branco) e `Rezar as orações` (contorno), com as letras que rolam no hover, como nos do topo do Divulga: cada letra sobe e uma cópia dela entra por baixo, uma depois da outra. À direita, a arte: o monograma `M` num círculo vermelho e a coroa de doze estrelas brancas em volta (Ap 12,1), que acendem uma depois da outra ao abrir. Até 860px, tudo centralizado, com a arte embaixo.
-2. **O caminho** (`#caminho`): `Um caminho de preparação, passo a passo.`, o que é a consagração e os três passos (`Ler`, `Rezar` e `Consagrar-se`), em cartões iguais, no fundo cinza e com o ícone num círculo vermelho, que sobem um depois do outro.
-3. **No site** (`#no-site`): `Tudo o que a apostila traz, num só lugar.`, com dois cartões grandes lado a lado, no fundo cinza e com o número em vermelho: `34 Lições` e `8 Orações`, que levam à tela e sobem um pouco no hover. Os números vêm dos próprios dados e ficam em algarismos alinhados. Sem setas nem etiquetas.
+1. **Abertura:** o título `A Jesus, por Maria.` (com `por Maria.` em itálico vermelho), a frase sobre o site e os botões `Ver as lições` (branco) e `Rezar as orações` (contorno), com as letras que rolam no hover, como nos do topo do Divulga: cada letra sobe e uma cópia dela entra por baixo, uma depois da outra. À direita, a arte, um SVG animado (Ap 12,1: "[...] e, sobre a cabeça, uma coroa de doze estrelas"): o monograma `M` num círculo vermelho com reflexo de luz, uma aura vermelha que respira em volta dele, faíscas que piscam e as doze estrelas brancas, que acendem uma depois da outra ao abrir; depois, uma onda de brilho dá a volta na coroa. Com menos movimento pedido no sistema, entra a versão parada. Até 860px, tudo centralizado, com a arte embaixo.
+2. **O caminho** (`#caminho`): `Um caminho de preparação, passo a passo.`, o que é a consagração e os três passos da preparação (`Ler`, `Meditar` e `Rezar`), em cartões iguais, no fundo cinza e com o ícone num círculo vermelho, que sobem um depois do outro. O título fica a uma distância fixa do ícone e os três textos têm o mesmo tamanho (três linhas no computador), para os títulos e os textos ficarem alinhados.
+3. **No site** (`#no-site`): `Tudo da consagração, num só lugar.`, com dois cartões grandes lado a lado, no fundo cinza e com o número em vermelho: `34 Lições` e `8 Orações`, que levam à tela e sobem um pouco no hover. Os números vêm dos próprios dados e ficam em algarismos alinhados. Sem setas nem etiquetas.
 4. **Citação:** faixa na superfície mais forte, de borda a borda, com `“Fazei tudo o que ele vos disser.”` em serifa itálica grande e a fonte (`Maria, nas bodas de Caná · João 2,5`).
 5. **Chamada** (`#comece`): o quadro que é o modelo do tema escuro, na superfície um pouco mais clara e com borda, que entra pela esquerda ao rolar até ele: `Comece hoje, pela oração.` (com `pela oração.` em itálico vermelho), o convite para rezar enquanto as lições chegam e o botão branco `Ir para as orações`.
 
@@ -204,6 +204,9 @@ npm run dev
 
 # Só o acerto, sem subir nada
 npm run preparar
+
+# Gera de novo a arte (a coroa da página inicial e o ícone da aba), depois de mudar o gerador
+npm run arte
 ```
 
 O `npm run dev` instala as dependências de novo quando o `package-lock.json` mudou (por exemplo, depois de um `git pull` com mudanças feitas no outro computador) e avisa quando este computador está atrás, à frente ou separado do GitHub. A porta `5190` é só do Consagra-te; se estiver ocupada, o Vite para e avisa.
@@ -223,5 +226,5 @@ No PowerShell, se a política de execução bloquear o `npm`, use `npm.cmd` (ex.
 
 - `npm run test`, na raiz, roda os testes do frontend (Vitest) e os dos scripts (`node --test scripts/*.test.mjs`).
 - Frontend: o título da aba, a marcação do item do menu, os dados das orações (ids únicos e que servem de âncora, todas terminando em `Amém.`), a lista das orações (fechadas no começo, abrir e fechar uma sem mexer nas outras, a da âncora já aberta), os dados das lições (números únicos de 1 a 34, as orações pelo id existem, o número do endereço e as vizinhas), a grade das lições (com link só nas que estão no site), a tela de cada lição (o texto, as orações, a troca pela caixa e pelos cartões, só as lições no site na caixa, o que a pessoa escreveu guardado por lição, a lição ainda não digitada e o número fora das 34), a tela Quem somos (as seções, o autor e os contatos), as letras que rolam (o leitor de tela ouve a frase inteira), o rodapé (os links do Explorar e do Saiba mais, o Instagram em outra aba e o e-mail) e a página não encontrada.
-- Scripts: a comparação da versão do Node, a quebra de linha do `package-lock` e o aviso do git.
+- Scripts: a comparação da versão do Node, a quebra de linha do `package-lock`, o aviso do git e a arte (os SVGs no repositório são os que o gerador produz, e a coroa animada tem as doze estrelas, sem `<style>` nem script).
 - A página inicial (rolagem suave, animações e a arte) é conferida no navegador.

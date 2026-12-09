@@ -14,7 +14,7 @@ function Licoes() {
             Uma lição <em>de cada vez.</em>
           </>
         }
-        texto="O caminho da consagração, na ordem da apostila: leia cada lição com calma e leve para a oração do dia."
+        texto="O caminho da consagração, passo a passo: leia cada lição com calma e reze com ela ao longo do dia."
       />
       <ListaLicoes />
     </div>

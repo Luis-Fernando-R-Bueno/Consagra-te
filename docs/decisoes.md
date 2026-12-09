@@ -82,7 +82,7 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 - **Descartado:** o cartão `Curiosidades` na seção `No site`, que ainda não tinha tela: saiu a pedido do usuário ("retire o card de curiosidades"), e a seção ficou com os dois cartões, Lições e Orações.
 - **Por quê:** pedido do usuário ("uma página inicial de apresentação como a do Divulga (menu, seções e mecânica de css)"; "A tela inicial é longa e de apresentação").
 - **Escolhas da implementação:**
-  - a arte da abertura, no lugar das ilustrações do bible.com, é feita só com CSS: o monograma `M` num círculo vermelho e a coroa de doze estrelas brancas (Ap 12,1), que acendem uma a uma ao abrir. Não depende de imagem, que o projeto ainda não tem;
+  - a arte da abertura, no lugar das ilustrações do bible.com, é um SVG animado (`apresentacao/coroaEstrelas/coroa.svg`), como o banner do awesome-healthcare-brasil, a pedido do usuário ("um gif detalhado"): o monograma `M` num círculo vermelho com reflexo de luz, a coroa de doze estrelas brancas (Ap 12,1), uma aura vermelha que respira em volta do círculo e faíscas que piscam. As estrelas acendem uma a uma ao abrir, e depois uma onda de brilho dá a volta na coroa. É SVG, e não GIF de verdade, porque fica nítido em qualquer tamanho, mantém as cores e os degradês sem perda (o GIF só tem 256 cores) e pesa 18 kB (2,4 kB comprimido). As animações são do próprio SVG (SMIL), sem `<style>` nem script, para funcionarem dentro de `<img>` e com a política de conteúdo do site. O `M` é o contorno da `Playfair Display` 600, porque a fonte da web não carrega dentro de uma imagem. Quem pede menos movimento no sistema recebe a versão parada (`coroa-parada.svg`), pelo `<picture>`;
   - os textos são escritos sobre a consagração em geral, sem citar o conteúdo da apostila, que ainda não foi digitado;
   - a citação do meio é `Fazei tudo o que ele vos disser.` (Jo 2,5), a frase de Maria em Caná;
   - todo movimento para com o `menos movimento` do sistema, e a rolagem suave fica desligada em telas de toque, como no Divulga.
@@ -149,8 +149,10 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
   - o vermelho da marca fica no itálico dos títulos grandes, na arte da abertura e no destaque dos cartões, nunca em texto corrido nem em botões, que são brancos ou de contorno, como os principais do bible.com no escuro;
   - só as cores e as fontes vêm do bible.com: o nome, o logo, as ilustrações e os textos dele não são usados;
   - o símbolo do site é o monograma de Maria: o `M` branco em `Playfair Display` seminegrito num círculo vermelho com luz no alto à esquerda, igual ao da arte da página inicial, no ícone da aba (`favicon.svg`) e no topo do README (pedido do usuário: "mude o ícone da guia e do readme para uma logo igual a da imagem fixada (print da tela inicial)");
-  - o `M` do ícone é o contorno da própria letra da fonte, convertido em desenho, porque o ícone da aba não carrega a fonte do site.
+  - o `M` do ícone é o contorno da própria letra da fonte, convertido em desenho, porque o ícone da aba não carrega a fonte do site;
+  - a coroa e o ícone saem do mesmo gerador, `scripts/gerar-arte.mjs` (`npm run arte`), que lê a `Playfair Display` 600 com o `opentype.js` (os dois nas dependências de desenvolvimento do frontend). Para mudar a arte, muda-se o gerador e roda-se o comando; um teste confere que os SVGs do repositório são os que ele gera.
 - **Descartado:** a `Instrument Serif` nos títulos, a primeira versão: só tem o peso normal, e os títulos ficavam finos. O usuário pediu os títulos "mais volumosos".
+- **Descartado:** a arte da abertura feita só com CSS (o círculo, o `M` e as estrelas), trocada pelo SVG animado, mais detalhado, a pedido do usuário. No SVG, a lua crescente debaixo do círculo e os raios de sol em volta dele saíram, também a pedido do usuário.
 - **Descartado:** a estrela branca num quadrado vermelho, o símbolo provisório da primeira versão: trocada pelo `M` da arte da página inicial, a pedido do usuário.
 - **Em aberto:** a imagem da prévia ao compartilhar (ver `Identidade visual` em `docs/ideias.md`).
 - **Data:** 09/12/2026.

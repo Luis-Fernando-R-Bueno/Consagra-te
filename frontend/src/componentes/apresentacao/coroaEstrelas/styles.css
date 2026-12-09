@@ -1,71 +1,23 @@
-/* Tudo medido pela largura da propria arte (cqi), para a coroa ficar igual em qualquer tamanho. */
+/* A arte e um SVG quadrado de 460px (coroa.svg); aqui so o tamanho e a entrada ao abrir a pagina. */
 .coroa {
-  position: relative;
+  display: block;
   width: min(100%, 460px);
   aspect-ratio: 1;
-  container-type: inline-size;
 }
 
-/* Disco cinza de fundo. */
-.coroa__fundo {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--color-surface-forte);
-  animation: coroa-cresce 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Circulo vermelho do centro (o vermelho da marca), com luz no alto a esquerda e mais escuro
-   embaixo, e o M em serifa branca. */
-.coroa__circulo {
-  position: absolute;
-  inset: 21%;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 34% 28%,
-    color-mix(in srgb, var(--color-marca), #ffffff 12%),
-    var(--color-marca) 45%,
-    color-mix(in srgb, var(--color-marca), #000000 55%)
-  );
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-  animation: coroa-cresce 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-}
-
-.coroa__monograma {
-  color: #ffffff;
-  font-family: var(--fonte-titulo);
-  font-size: 34cqi;
-  font-weight: 600;
-  line-height: 1;
-  transform: translateY(4%);
-}
-
-/* Cada estrela vai para o seu lugar no anel (30 graus entre uma e outra) e volta a ficar de pe.
-   Acendem uma depois da outra, depois de o circulo chegar. */
-.coroa__estrela {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 7cqi;
-  height: 7cqi;
-  margin: -3.5cqi 0 0 -3.5cqi;
-  color: var(--color-text);
-  transform: rotate(calc(var(--indice) * 30deg)) translateY(-39cqi) rotate(calc(var(--indice) * -30deg));
-  animation: estrela-acende 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(550ms + var(--indice) * 80ms);
-}
-
-.coroa__estrela svg {
+.coroa__imagem {
+  display: block;
   width: 100%;
   height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
+  animation: coroa-cresce 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes coroa-cresce {
   from {
     opacity: 0;
-    scale: 0.85;
+    scale: 0.88;
   }
 
   to {
@@ -74,23 +26,9 @@
   }
 }
 
-@keyframes estrela-acende {
-  from {
-    opacity: 0;
-    scale: 0.2;
-  }
-
-  to {
-    opacity: 1;
-    scale: 1;
-  }
-}
-
-/* Com menos movimento: tudo ja no lugar (sem a espera das estrelas). */
+/* Com menos movimento: a arte ja no lugar (e a versao parada do SVG, pelo <picture>). */
 @media (prefers-reduced-motion: reduce) {
-  .coroa__fundo,
-  .coroa__circulo,
-  .coroa__estrela {
+  .coroa__imagem {
     animation: none;
   }
 }

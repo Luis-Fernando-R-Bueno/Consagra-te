@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
-import { BookOpen, Flame, Heart } from 'lucide-react'
+import { BookOpen, Flame, Sprout } from 'lucide-react'
 import { ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
 import { TOTAL_LICOES } from '../../licoes/licoesDados'
 import { ORACOES } from '../../oracoes/oracoesDados'
@@ -10,22 +10,23 @@ export type PassoCaminho = {
   Icone: LucideIcon
 }
 
-// Os tres passos da consagracao, na secao "O caminho".
+// Os tres passos da preparacao, na secao "O caminho". Os textos tem o mesmo tamanho (tres linhas
+// no computador), para ficarem alinhados nos cartoes lado a lado.
 export const PASSOS_CAMINHO: PassoCaminho[] = [
   {
     titulo: 'Ler',
-    texto: 'Cada lição da apostila traz um tema para meditar. Uma de cada vez, sem pressa.',
+    texto: 'Uma lição por dia, lida com calma e sem pressa. Cada uma traz um passo do caminho de São Luís de Montfort.',
     Icone: BookOpen,
   },
   {
-    titulo: 'Rezar',
-    texto: 'As orações acompanham cada dia do caminho e ficam sempre à mão, no celular.',
-    Icone: Flame,
+    titulo: 'Meditar',
+    texto: 'Depois da leitura, um tempo de silêncio para guardar no coração o que tocou você e escrever o que sentiu.',
+    Icone: Sprout,
   },
   {
-    titulo: 'Consagrar-se',
-    texto: 'No fim da preparação, o ato de consagração: a entrega de tudo nas mãos de Maria.',
-    Icone: Heart,
+    titulo: 'Rezar',
+    texto: 'Cada lição termina com uma oração, e as orações de todo dia ficam sempre à mão, no celular, para rezar.',
+    Icone: Flame,
   },
 ]
 
@@ -42,7 +43,7 @@ export type ConteudoSite = {
 export const CONTEUDOS_SITE: ConteudoSite[] = [
   {
     titulo: 'Lições',
-    texto: 'O caminho inteiro da consagração, na ordem da apostila.',
+    texto: 'O caminho inteiro da consagração, uma lição de cada vez.',
     numero: TOTAL_LICOES,
     destino: ROTA_LICOES,
   },

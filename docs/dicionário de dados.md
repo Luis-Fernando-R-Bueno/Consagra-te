@@ -149,3 +149,4 @@ A classe `.cor-cartao`, a mesma em todos os cartões, define `--cor-fundo` (a su
 | `src/configuracaoTestes.ts` | O que o jsdom não tem, para os testes das telas. |
 | `scripts/preparar.mjs` | O acerto do computador: git, Node e dependências. |
 | `scripts/dev.mjs` | O acerto e o site no ar (`npm run dev`). |
+| `scripts/gerar-arte.mjs` | Gera a arte a partir do `M` da `Playfair Display` 600 (`npm run arte`): a coroa animada e a parada (`apresentacao/coroaEstrelas`) e o ícone da aba (`public/favicon.svg`). |

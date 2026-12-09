@@ -5,10 +5,11 @@
   margin-top: clamp(32px, 5vw, 56px);
 }
 
+/* O titulo fica a uma distancia fixa do icone, e os textos tem o mesmo tamanho: titulos e textos
+   alinhados nos tres cartoes. */
 .secao-caminho__passo {
   display: flex;
   flex-direction: column;
-  min-height: 260px;
   padding: 28px;
   border-radius: var(--raio-cartao);
   background: var(--cor-fundo);
@@ -25,8 +26,7 @@
 }
 
 .secao-caminho__titulo {
-  margin-top: auto;
-  padding-top: 40px;
+  padding-top: 56px;
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.02em;

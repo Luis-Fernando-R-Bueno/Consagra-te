@@ -7,7 +7,7 @@ import './styles.css'
 // Atraso entre um cartao e o seguinte ao subirem.
 const ATRASO_ENTRE_CARTOES_MS = 120
 
-// Secao "O caminho": o que e a consagracao e os tres passos (ler, rezar e consagrar-se), em
+// Secao "O caminho": o que e a consagracao e os tres passos (ler, meditar e rezar), em
 // cartoes (fundo cinza e icone vermelho, .cor-cartao) que sobem um depois do outro ao rolar ate eles.
 function SecaoCaminho() {
   return (
@@ -17,7 +17,7 @@ function SecaoCaminho() {
       </h2>
       <p className="texto-secao">
         Consagrar-se a Nossa Senhora é entregar-se inteiramente a ela, para pertencer mais inteiramente a Jesus. Antes do
-        ato de consagração vem um tempo de preparação: ler, rezar e deixar o coração mudar.
+        ato de consagração vem um tempo de preparação: ler, meditar e rezar, deixando o coração mudar.
       </p>
 
       <ol className="secao-caminho__passos">

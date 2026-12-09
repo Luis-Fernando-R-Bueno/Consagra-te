@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <img src="./frontend/assets/tela-inicio.png" width="100%" alt="Página inicial do Consagra-te no tema escuro, com o título A Jesus, por Maria., os botões Ver as lições e Rezar as orações e a arte do M num círculo vermelho com a coroa de doze estrelas">
+  <img src="./frontend/assets/tela-inicio.png" width="100%" alt="Página inicial do Consagra-te no tema escuro, com o título A Jesus, por Maria., os botões Ver as lições e Rezar as orações e a arte do M num círculo vermelho, com a aura vermelha e a coroa de doze estrelas">
 </p>
 
 ---
@@ -65,8 +65,8 @@ O site **não cria a formação nem muda o conteúdo dela**: só leva o mesmo ma
 Longa e de apresentação: a abertura com a arte da coroa de doze estrelas (Ap 12,1), os três passos da consagração, o que o site reúne, a frase de Maria em Caná e o convite para começar pelas orações.
 
 <p align="center">
-  <img src="./frontend/assets/tela-caminho.png" width="49%" alt="Seção Um caminho de preparação, passo a passo, com os cartões 1. Ler, 2. Rezar e 3. Consagrar-se, no fundo cinza e com o ícone num círculo vermelho">
-  <img src="./frontend/assets/tela-no-site.png" width="49%" alt="Seção Tudo o que a apostila traz, num só lugar, com os cartões 34 Lições e 8 Orações">
+  <img src="./frontend/assets/tela-caminho.png" width="49%" alt="Seção Um caminho de preparação, passo a passo, com os cartões 1. Ler, 2. Meditar e 3. Rezar, no fundo cinza e com o ícone num círculo vermelho">
+  <img src="./frontend/assets/tela-no-site.png" width="49%" alt="Seção Tudo da consagração, num só lugar, com os cartões 34 Lições e 8 Orações">
 </p>
 
 <p align="center">
@@ -84,7 +84,7 @@ As orações básicas da vida cristã e as de Nossa Senhora, em cartões que abr
 
 ### 📖 Lições
 
-A grade das 34 lições, na ordem da apostila: as que já estão no site em cartões cinza com o número em vermelho, e as outras tracejadas, `Em breve`. Por enquanto, as lições 1 a 3 são **exemplos**, com texto escrito só para mostrar o formato, até as lições da apostila serem digitadas.
+A grade das 34 lições: as que já estão no site em cartões cinza com o número em vermelho, e as outras tracejadas, `Em breve`. Por enquanto, as lições 1 a 3 são **exemplos**, com texto escrito só para mostrar o formato, até as lições da apostila serem digitadas.
 
 <p align="center">
   <img src="./frontend/assets/tela-licoes.png" width="90%" alt="Tela Uma lição de cada vez., com o aviso das lições de exemplo e a grade das lições: 1, 2 e 3 em cartões cinza com o número vermelho e as outras tracejadas, Em breve">
@@ -134,14 +134,14 @@ A origem da consagração no Tratado de Montfort, a formação Consagra-te, de o
 * 🙏 **Orações que abrem e fecham:** Sinal da Cruz, Pai-Nosso, Ave-Maria, Glória ao Pai, Creio, Salve-Rainha, Lembrai-vos e Ó Senhora minha, nos textos usados no Brasil (o Pai-Nosso na 3ª edição do Missal Romano). A altura abre com animação, e a âncora do endereço abre a oração dela, para as lições poderem apontar para uma oração.
 * 🌹 **Quem somos** com a origem da consagração em Montfort, a formação, de onde vem o conteúdo e quem faz o site.
 * 🌑 **Tema escuro** em preto, branco, cinza e vermelho, com títulos grandes em serifa e uma palavra em itálico vermelho.
-* ⭐ **Coroa de doze estrelas** feita só com CSS: o monograma `M` num círculo vermelho e as estrelas que acendem uma depois da outra ao abrir a página.
+* ⭐ **Coroa de doze estrelas** num SVG animado (Ap 12,1): o monograma `M` num círculo vermelho com reflexo de luz, uma aura vermelha que respira, faíscas que piscam e as estrelas que acendem uma depois da outra ao abrir a página; depois, uma onda de brilho dá a volta na coroa. Leve (18 kB), nítido em qualquer tela e parado para quem pede menos movimento no sistema.
 * 🔤 **Letras que rolam** no hover dos botões do topo: cada letra sobe e uma cópia dela entra por baixo, da esquerda para a direita (o mesmo efeito do Divulga).
 * 🌊 **Rolagem suave e animações de entrada:** a roda do mouse desliza a página inicial e freia aos poucos, os textos de cada seção aparecem em sequência, os cartões sobem um depois do outro e o quadro do fim entra deslizando pela esquerda.
 * ➡️ **Seta no hover** nos outros botões que levam a outra tela.
 * 📱 **Pensado para o celular:** layout que se reorganiza até 320px, sem rolagem lateral, com o menu de três itens que cabe na barra (em duas linhas, nas telas bem estreitas).
 * ♿ **Acessível:** link para pular direto ao conteúdo, navegação por teclado, contornos de foco visíveis, o acordeão no padrão da WAI-ARIA e todas as animações desligadas para quem pede menos movimento no sistema.
 * 🔒 **Sem conta e sem rastreio:** nada de login, cadastro ou cookies; as fontes são servidas pelo próprio site, sem acessar o Google, e o `vercel.json` define cabeçalhos de segurança.
-* 🧪 **Testes automatizados** no título da aba, no menu, nos dados das orações e das lições, na lista que abre e fecha, na grade e na tela de cada lição (a troca de lição e o que fica guardado), nas telas Quem somos e 404, no rodapé, nas letras que rolam e no acerto do computador.
+* 🧪 **Testes automatizados** no título da aba, no menu, nos dados das orações e das lições, na lista que abre e fecha, na grade e na tela de cada lição (a troca de lição e o que fica guardado), nas telas Quem somos e 404, no rodapé, nas letras que rolam, no acerto do computador e no gerador da arte.
 
 ---
 
@@ -179,7 +179,7 @@ As cores e as fontes foram inspiradas no **bible.com**, no tema escuro, com a pa
         🌹 Abertura ─ "A Jesus, por Maria." + coroa de doze estrelas
                                │
                                ▼
-        👣 O caminho ─ Ler · Rezar · Consagrar-se
+        👣 O caminho ─ Ler · Meditar · Rezar
                                │
                                ▼
         📚 No site ─ 34 lições · 8 orações
@@ -224,8 +224,9 @@ Consagra-te/
 │
 ├── scripts/
 │   ├── dev.mjs                acerta o computador e sobe o site (npm run dev)
-│   └── preparar.mjs           o acerto: git, versão do Node e dependências (npm run preparar)
-└── package.json               scripts da raiz (dev, preparar, build, lint, typecheck, test)
+│   ├── preparar.mjs           o acerto: git, versão do Node e dependências (npm run preparar)
+│   └── gerar-arte.mjs         a coroa da página inicial e o ícone da aba, a partir do M da fonte (npm run arte)
+└── package.json               scripts da raiz (dev, preparar, arte, build, lint, typecheck, test)
 ```
 
 Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (lições, orações, seções da página inicial e Quem somos) ficam em arquivos de dados tipados, separados da interface. Cada lição é uma lista de blocos (parágrafo, citação e oração), e uma oração da lição pode vir da tela Orações, pelo id.
@@ -279,6 +280,7 @@ Outros comandos:
 
 ```bash
 npm run preparar                    # só o acerto do computador, sem subir nada
+npm run arte                        # gera de novo a coroa e o ícone da aba, depois de mudar o gerador
 npm run build                       # o site pronto para publicar, em frontend/dist
 npm --prefix frontend run preview   # abre o build em http://localhost:4173
 ```
