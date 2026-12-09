@@ -1,0 +1,5 @@
+# Rastreamento liberado de proposito: os buscadores precisam abrir a pagina para ler o
+# "noindex" do index.html, que deixa o site fora das buscas enquanto as licoes nao estao nele.
+# Quando estiverem, tirar o "noindex" do index.html (ver docs/decisoes.md).
+User-agent: *
+Allow: /
