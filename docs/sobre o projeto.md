@@ -64,7 +64,7 @@ Consagra-te/
 ├── docs/
 ├── frontend/
 │   ├── assets/                 imagens do README da raiz (capturas das telas)
-│   ├── public/                 favicon.svg e robots.txt
+│   ├── public/                 favicon.svg (o M num círculo vermelho) e robots.txt
 │   ├── src/
 │   │   ├── componentes/
 │   │   │   ├── apresentacao/   dados, seções e o aparecer em sequência da página inicial
@@ -120,7 +120,7 @@ As variáveis estão em `frontend/src/estilos/global.css` e no `dicionário de d
 
 ## Menu e rodapé
 
-- **Menu:** fixo no topo, quase opaco e com o conteúdo passando desfocado por baixo. O nome `Consagra-te`, escrito em serifa, à esquerda, leva ao início; os três itens (`Início`, `Lições` e `Orações`) ficam no centro da barra, em pílulas; o da tela aberta fica branco (e também nas subpáginas, como as futuras `/licoes/1`). O símbolo (a estrela no quadrado vermelho) fica só no ícone da aba. Não há gaveta no celular: até 640px, o nome fica à esquerda e os itens à direita, mais justos; até 380px, o nome fica em cima e os itens embaixo, centralizados.
+- **Menu:** fixo no topo, quase opaco e com o conteúdo passando desfocado por baixo. O nome `Consagra-te`, escrito em serifa, à esquerda, leva ao início; os três itens (`Início`, `Lições` e `Orações`) ficam no centro da barra, em pílulas; o da tela aberta fica branco (e também nas subpáginas, como as futuras `/licoes/1`). O símbolo (o `M` branco num círculo vermelho, o mesmo da arte da página inicial) fica só no ícone da aba. Não há gaveta no celular: até 640px, o nome fica à esquerda e os itens à direita, mais justos; até 380px, o nome fica em cima e os itens embaixo, centralizados.
 - **Rodapé:** organizado como o do Divulga, na superfície um pouco mais clara. À esquerda, o nome `Consagra-te` em serifa, uma linha sobre o site e os contatos: o Instagram (`luisnanddo`, abre em outra aba) e o e-mail (`77luisnando@gmail.com`), com o ícone de cada um. À direita, os grupos `Explorar` (`Início`, `Lições` e `Orações`) e `Saiba mais` (`Quem somos`). Embaixo, `© ano Consagra-te`. No hover, o sublinhado dos links sobe aos poucos, e o contato desliza um pouco para a direita.
 - **Pular para o conteúdo:** o primeiro item do Tab, escondido até receber o foco, leva o foco direto à tela.
 

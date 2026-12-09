@@ -52,9 +52,8 @@ A tela tem uma versão inicial (ver `Tela Quem somos` em `docs/decisoes.md`). Fa
 
 ## Identidade visual
 
-As cores e as fontes estão decididas (ver `Visual inspirado no bible.com` em `docs/decisoes.md`). Faltam:
+As cores, as fontes e o símbolo (o `M` num círculo vermelho) estão decididos (ver `Visual inspirado no bible.com` em `docs/decisoes.md`). Faltam:
 
-- o símbolo definitivo do ícone da aba (hoje, uma estrela branca num quadrado vermelho, provisória); o menu e o rodapé mostram só o nome escrito (ver `Menu com Início, Lições e Orações` em `docs/decisoes.md`);
 - a imagem da prévia ao compartilhar no WhatsApp (1200 × 630), com o endereço completo do site publicado;
 - os ícones para o celular (`apple-touch-icon` e o manifesto), se o site for instalado na tela inicial.
 
@@ -74,4 +73,4 @@ As cores e as fontes estão decididas (ver `Visual inspirado no bible.com` em `d
 3. Os direitos sobre o texto da apostila, antes de publicar as lições.
 4. O andamento da consagração, se for decidido.
 5. A revisão do texto de Quem somos.
-6. O símbolo da aba, a prévia ao compartilhar e, com as lições no site, tirar o `noindex`.
+6. A prévia ao compartilhar e, com as lições no site, tirar o `noindex`.

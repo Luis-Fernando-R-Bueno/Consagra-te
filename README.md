@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./frontend/public/favicon.svg" width="110" alt="Símbolo do Consagra-te: uma estrela branca num quadrado vermelho">
+  <img src="./frontend/public/favicon.svg" width="110" alt="Logo do Consagra-te: um M branco em serifa num círculo vermelho">
 </p>
 
 <h1 align="center">🌹 Consagra-te</h1>
@@ -153,7 +153,7 @@ As cores e as fontes foram inspiradas no **bible.com**, no tema escuro, com a pa
 | 🔴 Vermelho | Só nos detalhes: a palavra em itálico dos títulos, os números e os ícones dos cartões e a arte da abertura |
 | 💊 Botões | Pílula: branco para a ação principal, contorno para a secundária |
 | 🟥 Cartões | Cantos de `24px`, fundo cinza e destaque vermelho, iguais em todo o site |
-| 🌹 Marca | O nome `Consagra-te` escrito em serifa; a estrela no quadrado vermelho fica só no ícone da aba |
+| 🌹 Marca | O monograma de Maria, um `M` branco em serifa num círculo vermelho (o mesmo da arte da página inicial), no ícone da aba; no menu e no rodapé, o nome `Consagra-te` escrito em serifa |
 
 ---
 
@@ -284,26 +284,6 @@ npm run build
 ```
 
 O `test` roda os testes do frontend e os dos scripts da raiz. No PowerShell, se a política de execução bloquear o `npm`, use `npm.cmd` (ex.: `npm.cmd run build`).
-
----
-
-## 🗺️ Próximos passos
-
-- [x] Ambiente com React, TypeScript e Vite, no modelo do Divulga
-- [x] Página inicial de apresentação, com rolagem suave e animações de entrada
-- [x] Visual inspirado no bible.com, no tema escuro, em preto, branco, cinza e vermelho
-- [x] Menu com Início, Lições e Orações, e rodapé com os contatos
-- [x] Tela **Orações**, com oito orações que abrem e fecham
-- [x] Tela **Lições**, ainda vazia, com o aviso de que as lições estão a caminho
-- [x] Tela **Quem somos** (versão inicial), com a origem da consagração em Montfort
-- [x] Testes automatizados com Vitest
-- [ ] Publicar na Vercel
-- [ ] Digitar a primeira lição, que define o formato das outras, a tela de cada uma e a lista
-- [ ] Confirmar com a organização da formação o uso do nome e do material
-- [ ] Os créditos da apostila em Quem somos
-- [ ] As curiosidades da apostila
-- [ ] O andamento de cada pessoa na consagração, guardado no próprio navegador
-- [ ] O símbolo definitivo, a prévia ao compartilhar o link e, com as lições no site, entrar nas buscas
 
 ---
 

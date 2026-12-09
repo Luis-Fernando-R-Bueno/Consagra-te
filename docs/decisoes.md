@@ -41,7 +41,7 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 
 ### Menu com Início, Lições e Orações
 
-- **Decisão:** um menu "extremamente básico", fixo no topo: o nome `Consagra-te`, só escrito, à esquerda, e três itens (`Início`, `Lições` e `Orações`) no centro, o da tela aberta em branco. O símbolo do site (a estrela no quadrado vermelho) fica só no ícone da aba.
+- **Decisão:** um menu "extremamente básico", fixo no topo: o nome `Consagra-te`, só escrito, à esquerda, e três itens (`Início`, `Lições` e `Orações`) no centro, o da tela aberta em branco. O símbolo do site (o `M` branco num círculo vermelho) fica só no ícone da aba.
 - **Por quê:** pedido do usuário ("um menu extremamente básico com a tela inicial, lições e orações"; "Centralize as opções de tela no menu"; "Remova o logo tipo, deixe apenas na guia"; "Eu pedi para tirar a logo, mas era para manter a parte escrita Consagra-te").
 - **Descartado:**
   - o símbolo com o nome à esquerda e os itens à direita, a primeira versão: o usuário pediu os itens no centro e o símbolo só na aba;
@@ -140,9 +140,11 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
   - os títulos grandes ficam em seminegrito (`600`), para ficarem mais encorpados;
   - o vermelho da marca fica no itálico dos títulos grandes, na arte da abertura e no destaque dos cartões, nunca em texto corrido nem em botões, que são brancos ou de contorno, como os principais do bible.com no escuro;
   - só as cores e as fontes vêm do bible.com: o nome, o logo, as ilustrações e os textos dele não são usados;
-  - o símbolo do site é provisório: uma estrela branca num quadrado vermelho, só no ícone da aba (`favicon.svg`).
+  - o símbolo do site é o monograma de Maria: o `M` branco em `Playfair Display` seminegrito num círculo vermelho com luz no alto à esquerda, igual ao da arte da página inicial, no ícone da aba (`favicon.svg`) e no topo do README (pedido do usuário: "mude o ícone da guia e do readme para uma logo igual a da imagem fixada (print da tela inicial)");
+  - o `M` do ícone é o contorno da própria letra da fonte, convertido em desenho, porque o ícone da aba não carrega a fonte do site.
 - **Descartado:** a `Instrument Serif` nos títulos, a primeira versão: só tem o peso normal, e os títulos ficavam finos. O usuário pediu os títulos "mais volumosos".
-- **Em aberto:** o símbolo definitivo e a imagem da prévia ao compartilhar (ver `Identidade visual` em `docs/ideias.md`).
+- **Descartado:** a estrela branca num quadrado vermelho, o símbolo provisório da primeira versão: trocada pelo `M` da arte da página inicial, a pedido do usuário.
+- **Em aberto:** a imagem da prévia ao compartilhar (ver `Identidade visual` em `docs/ideias.md`).
 - **Data:** 09/12/2026.
 
 ### Tema escuro como padrão
