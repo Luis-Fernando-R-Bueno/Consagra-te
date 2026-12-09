@@ -24,7 +24,7 @@ Ficam **fora** daqui e no próprio código (nos comentários): props, classes CS
 
 ## O que o site guarda
 
-Nada. O site não tem servidor, não guarda nada no navegador e não acessa nenhum serviço de fora: as fontes e os ícones vêm do próprio site. Quais orações estão abertas vale só enquanto a página está aberta.
+O site não tem servidor e não acessa nenhum serviço de fora: as fontes e os ícones vêm do próprio site. A única coisa que ele guarda é o que a pessoa escreve em `O que senti`, em cada lição, no navegador dela (`localStorage`; ver `Lições`, abaixo), e isso não sai do aparelho. Quais orações estão abertas vale só enquanto a página está aberta.
 
 ## Conteúdos
 

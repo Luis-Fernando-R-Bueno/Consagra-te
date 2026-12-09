@@ -3,7 +3,8 @@
   gap: 12px;
 }
 
-/* Cada oracao e um cartao cinza-quente; aberta, ganha o fundo branco com a borda. */
+/* Cada oracao e um cartao na superficie um pouco mais clara; aberta, passa para o fundo da pagina,
+   com a borda. */
 .oracao {
   border: 1px solid transparent;
   border-radius: var(--raio-cartao);

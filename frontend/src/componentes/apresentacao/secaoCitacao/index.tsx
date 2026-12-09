@@ -1,8 +1,8 @@
 import { CITACAO } from '../apresentacaoDados'
 import './styles.css'
 
-// Faixa do meio da pagina, de borda a borda, no neutro rosado: a frase de Nossa Senhora em serifa
-// grande, centralizada, com a fonte embaixo.
+// Faixa do meio da pagina, de borda a borda, no cinza da superficie mais forte: a frase de Nossa
+// Senhora em serifa grande, centralizada, com a fonte embaixo.
 function SecaoCitacao() {
   return (
     <section className="secao-citacao" aria-label="Uma palavra de Maria">

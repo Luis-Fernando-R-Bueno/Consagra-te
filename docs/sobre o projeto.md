@@ -14,6 +14,7 @@
 - [Tela Lições](#tela-lições)
 - [Tela de cada lição](#tela-de-cada-lição)
 - [Tela Orações](#tela-orações)
+- [Tela Quem somos](#tela-quem-somos)
 - [Página não encontrada](#página-não-encontrada)
 - [Rotas e páginas](#rotas-e-páginas)
 - [Publicação](#publicação)
@@ -69,12 +70,12 @@ Consagra-te/
 │   ├── src/
 │   │   ├── componentes/
 │   │   │   ├── apresentacao/   dados, seções e o aparecer em sequência da página inicial
-│   │   │   ├── licoes/         total de lições e o aviso de lições vazias
+│   │   │   ├── licoes/         dados das lições, a grade, a caixa de troca, o texto, a oração da lição, o O que senti e a anterior e a próxima
 │   │   │   ├── oracoes/        textos das orações e a lista que abre e fecha
 │   │   │   ├── quemSomos/      textos de Quem somos, as seções e o cartão de quem faz
 │   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, ícone do Instagram, topo das telas, pular para o conteúdo e hooks de rolagem
 │   │   ├── estilos/            tema e regras globais
-│   │   ├── telas/              inicio, licoes, oracoes, quemSomos e naoEncontrada
+│   │   ├── telas/              inicio, licoes, licao, oracoes, quemSomos e naoEncontrada
 │   │   ├── App.tsx             rotas do site
 │   │   ├── configuracaoTestes.ts
 │   │   ├── main.tsx            fontes, CSS global e o App
@@ -98,7 +99,7 @@ Consagra-te/
 - Tudo em português: pastas, arquivos, componentes, funções, variáveis e comentários.
 - Cada tela fica em `src/telas/<tela>/`, com `index.tsx` e `styles.css`. O `index.tsx` da tela só compõe componentes.
 - Estado, efeitos, regras, formatadores e dados ficam em hooks e módulos em `src/componentes/<área>/<nome>/` (`index.tsx` ou `index.ts`, `styles.css` quando tem visual). O que é usado por mais de uma área vai para `componentes/compartilhado`.
-- Os conteúdos (orações, e depois as lições) ficam como dados tipados em TypeScript, nos módulos `*Dados` de cada área.
+- Os conteúdos (as orações, as lições e os textos da página inicial e de Quem somos) ficam como dados tipados em TypeScript, nos módulos `*Dados` de cada área.
 - Os caminhos das rotas ficam em `src/rotas.ts`, e os itens do menu, em `compartilhado/marcacaoMenu`, usados também pelo rodapé.
 - Os testes ficam ao lado do código: `index.test.ts` para funções puras (rodam no Node) e `index.test.tsx` para telas e componentes (pedem o jsdom no topo do arquivo). `describe`, `it` e `expect` são globais.
 - O título da aba vem de `useTituloPagina`, no formato `Título · Consagra-te`.
@@ -156,7 +157,7 @@ Um número de lição que ainda não está no site mostra o título `Lição N`,
 
 O topo (`Orações para cada dia.` e a frase) e a lista das orações, numa coluna de leitura. Cada oração é um cartão na superfície um pouco mais clara, com o nome e uma frase; o toque no cartão abre o texto inteiro, em `Source Serif 4`, e o cartão passa para o fundo da página, com borda e a seta girada. Várias podem ficar abertas ao mesmo tempo. O texto fechado fica fora do Tab e do leitor de tela, e a altura abre e fecha com animação.
 
-A ancora do endereço abre a oração dela e rola até ela, abaixo do menu (ex.: `/oracoes#ave-maria`), para as lições poderem apontar para uma oração.
+A âncora do endereço abre a oração dela e rola até ela, abaixo do menu (ex.: `/oracoes#ave-maria`), para as lições poderem apontar para uma oração.
 
 As orações, na ordem: Sinal da Cruz, Pai-Nosso, Ave-Maria, Glória ao Pai, Creio, Salve-Rainha, Lembrai-vos e Ó Senhora minha.
 
@@ -183,6 +184,7 @@ Para qualquer endereço que não existe: o aviso `Página não encontrada.` e o 
 | `/licoes` | Lições |
 | `/licoes/1` até `/licoes/34` | Cada lição |
 | `/oracoes` | Orações (com `#id` para abrir uma) |
+| `/quem-somos` | Quem somos (aberta pelo rodapé) |
 | qualquer outra | Página não encontrada |
 
 Todas as telas são públicas (ver `Site público, sem conta` em `docs/decisoes.md`) e usam o mesmo layout (`compartilhado/layoutPrincipal`). A cada navegação, a página vai para o topo ou para a âncora; ao voltar pelo navegador, ele mesmo devolve a posição.

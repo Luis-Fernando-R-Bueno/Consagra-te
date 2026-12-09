@@ -67,7 +67,7 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 - **Por quê:** pedido do usuário ("faça a tela quem somos (versão inicial)").
 - **Escolhas da implementação:**
   - o formato segue o `Quem somos` do Divulga (a história, depois o cartão do autor com as iniciais e os contatos em pílulas), sem a missão, os valores e a chamada final, para uma primeira versão curta;
-  - os textos foram escritos a partir do que o usuário contou do projeto (a formação Consagra-te que está fazendo, a apostila física e a vontade de levá-la a mais pessoas); a tela diz que o Consagra-te é uma formação e que o site não a criou, e o cartão do autor diz que ele fez o site (`Fez o site do Consagra-te`), e não a formação e ficam em `quemSomos/quemSomosDados`, para ele revisar;
+  - os textos foram escritos a partir do que o usuário contou do projeto (a formação Consagra-te que está fazendo, a apostila física e a vontade de levá-la a mais pessoas) e ficam em `quemSomos/quemSomosDados`, para ele revisar. A tela diz que o Consagra-te é uma formação e que o site não a criou, e o cartão do autor diz que ele fez o site (`Fez o site do Consagra-te`), e não a formação;
   - a `Nossa história` começa pela origem da consagração, a partir de um texto de referência que o usuário passou sobre o Tratado da Verdadeira Devoção, de São Luís Maria Grignion de Montfort ("Adicione apenas o que for útil para o consagra-te na história"). Entrou o que explica a consagração: o livro e o manuscrito redescoberto em 1842, a devoção a Maria como caminho para Jesus, a preparação de 33 dias e o `Totus Tuus` de São João Paulo II. Ficaram de fora as outras obras de Montfort, a Legião de Maria, a profecia dos "animais ferozes" e os detalhes da vida de João Paulo II;
   - a tela diz que a formação Consagra-te segue o caminho de Montfort (confirmado pelo usuário: "sim, segue o Montfort"), sem dizer como as 34 lições se dividem nos 33 dias do Tratado, que ainda não foi visto na apostila;
   - o autor é o mesmo do Divulga, com o nome completo, como no `Quem somos` de lá;
@@ -177,7 +177,6 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
   - os cartões em três tons (cinza, branco e vermelho), um por cartão: o usuário pediu todos no cinza, com o destaque vermelho;
   - o neutro quente `#373231` do bible.com na faixa da citação: puxa para o marrom, fora da paleta pedida, e entrou um cinza (`#232121`).
 - **Escolhas da implementação:**
-  - a cor de cada cartão fica no número e no círculo do ícone, com o ícone escuro por cima, e o fundo é a superfície escura misturada com 14% dela (`color-mix`);
   - uma só classe de cor (`.cor-cartao`) para todos os cartões: o fundo é a superfície escura misturada com 14% do cinza `#828080` (o mesmo do contorno do botão secundário), e o destaque é o vermelho da marca, com o ícone escuro por cima;
   - o aviso da tela Lições segue o mesmo padrão dos cartões da página inicial.
 - **Data:** 09/12/2026.
