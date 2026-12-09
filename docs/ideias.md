@@ -63,10 +63,6 @@ As cores e as fontes estão decididas (ver `Visual inspirado no bible.com` em `d
 - Criar o projeto na Vercel (conta do usuário), ligado ao repositório do GitHub, com a pasta `frontend/` como raiz.
 - Escolher o endereço (`consagra-te.vercel.app`, se estiver livre, ou um domínio próprio).
 
-## README da raiz
-
-- A apresentação pública do projeto, a estrutura e os comandos, quando o usuário pedir (ver `README só quando pedido` em `docs/decisoes.md`).
-
 ## ESLint e o typescript-eslint
 
 - Trocar o parser do Babel pelo `typescript-eslint` quando ele aceitar o TypeScript 7 (ver `ESLint nos arquivos TypeScript` em `docs/decisoes.md`).

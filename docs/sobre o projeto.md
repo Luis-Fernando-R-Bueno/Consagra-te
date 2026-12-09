@@ -63,6 +63,7 @@ Hoje existem a página inicial, a tela Orações, com 8 orações, a tela Liçõ
 Consagra-te/
 ├── docs/
 ├── frontend/
+│   ├── assets/                 imagens do README da raiz (capturas das telas)
 │   ├── public/                 favicon.svg e robots.txt
 │   ├── src/
 │   │   ├── componentes/

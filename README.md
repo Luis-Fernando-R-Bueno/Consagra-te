@@ -1,1 +1,351 @@
-# Consagra-te
+<p align="center">
+  <img src="./frontend/public/favicon.svg" width="110" alt="Símbolo do Consagra-te: uma estrela branca num quadrado vermelho">
+</p>
+
+<h1 align="center">🌹 Consagra-te</h1>
+
+<p align="center">
+  <strong>A Jesus, por Maria.</strong>
+</p>
+
+<p align="center">
+  A apostila da formação Consagra-te, de consagração a Nossa Senhora no caminho de São Luís Maria Grignion de Montfort,<br>
+  levada para a internet: as lições, as orações e as curiosidades, gratuitas, abertas a todos e no celular.
+</p>
+
+<p align="center">
+  🌐 <strong>No ar:</strong> ainda não publicado (a publicação na Vercel é o próximo passo)
+</p>
+
+<p align="center">
+  <a href="#-telas">
+    <img src="https://img.shields.io/badge/Ver%20as%20telas-f04c59?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Ver as telas">
+  </a>
+  <a href="#-como-executar">
+    <img src="https://img.shields.io/badge/Executar%20localmente-121212?style=for-the-badge&logo=vite&logoColor=f04c59" alt="Executar localmente">
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react&logoColor=121212" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-7-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 7">
+  <img src="https://img.shields.io/badge/Vite-8-646cff?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8">
+  <img src="https://img.shields.io/badge/Node.js-24-5fa04e?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js 24">
+  <img src="https://img.shields.io/badge/Vercel-s%C3%B3%20frontend-121212?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel, só frontend">
+  <img src="https://img.shields.io/badge/status-em%20constru%C3%A7%C3%A3o-f04c59?style=for-the-badge&labelColor=121212" alt="Status: em construção">
+  <img src="https://img.shields.io/badge/aberto%20a-todos-ffffff?style=for-the-badge&labelColor=121212" alt="Aberto a todos">
+</p>
+
+<p align="center">
+  <img src="./frontend/assets/tela-inicio.png" width="100%" alt="Página inicial do Consagra-te no tema escuro, com o título A Jesus, por Maria., os botões Ver as lições e Rezar as orações e a arte do M num círculo vermelho com a coroa de doze estrelas">
+</p>
+
+---
+
+## 💡 Por que o Consagra-te existe
+
+O **Consagra-te** é uma formação de consagração a Nossa Senhora que segue o **Tratado da Verdadeira Devoção à Santíssima Virgem**, de São Luís Maria Grignion de Montfort. A preparação é guiada por uma apostila com **34 lições**, além de orações e curiosidades, que acompanham cada dia do caminho.
+
+A apostila é **de papel**: para seguir as lições, é preciso tê-la em mãos. Este site nasceu durante a formação, da ideia de levar a apostila para a internet, para que qualquer pessoa, em qualquer lugar, possa se preparar e se consagrar pelo celular.
+
+O site **não cria a formação nem muda o conteúdo dela**: só leva o mesmo material para a tela.
+
+| | Para quem | O que muda |
+|:---:|---|---|
+| 📖 | **Quem está fazendo a formação** | As lições e as orações sempre à mão, no celular, sem depender da apostila de papel. |
+| 🌍 | **Quem quer se consagrar** | O caminho inteiro aberto a qualquer pessoa, de graça e sem cadastro. |
+| 🙏 | **A formação** | O material chega a mais gente, do mesmo jeito que está na apostila. |
+
+---
+
+## 📸 Telas
+
+### 🏠 Página inicial
+
+Longa e de apresentação: a abertura com a arte da coroa de doze estrelas (Ap 12,1), os três passos da consagração, o que o site reúne, a frase de Maria em Caná e o convite para começar pelas orações.
+
+<p align="center">
+  <img src="./frontend/assets/tela-caminho.png" width="49%" alt="Seção Um caminho de preparação, passo a passo, com os cartões 1. Ler, 2. Rezar e 3. Consagrar-se, no fundo cinza e com o ícone num círculo vermelho">
+  <img src="./frontend/assets/tela-no-site.png" width="49%" alt="Seção Tudo o que a apostila traz, num só lugar, com os cartões 34 Lições e 8 Orações">
+</p>
+
+<p align="center">
+  <img src="./frontend/assets/tela-citacao.png" width="49%" alt="Faixa com a frase Fazei tudo o que ele vos disser., de Maria nas bodas de Caná, em serifa itálica">
+  <img src="./frontend/assets/tela-chamada.png" width="49%" alt="Quadro Comece hoje, pela oração., com o botão branco Ir para as orações">
+</p>
+
+### 🙏 Orações
+
+As orações básicas da vida cristã e as de Nossa Senhora, em cartões que abrem e fecham. O texto aparece em serifa de leitura, várias podem ficar abertas ao mesmo tempo, e um link como `/oracoes#ave-maria` já abre a oração dele.
+
+<p align="center">
+  <img src="./frontend/assets/tela-oracoes.png" width="90%" alt="Tela Orações para cada dia., com a lista das orações e a Ave-Maria aberta">
+</p>
+
+### 📖 Lições
+
+A tela das 34 lições. Enquanto a apostila é digitada, ela avisa que as lições estão a caminho e leva às orações.
+
+<p align="center">
+  <img src="./frontend/assets/tela-licoes.png" width="90%" alt="Tela Uma lição de cada vez., com o aviso As lições estão a caminho. e o botão Ir para as orações">
+</p>
+
+### 🌹 Quem somos
+
+A origem da consagração no Tratado de Montfort, a formação Consagra-te, de onde vem o conteúdo e quem faz o site, com os contatos. Fica no `Saiba mais` do rodapé.
+
+<p align="center">
+  <img src="./frontend/assets/tela-quem-somos.png" width="90%" alt="Tela Quem somos., com Nossa história, De onde vem o conteúdo e o cartão Quem faz">
+</p>
+
+### 📬 Rodapé
+
+<p align="center">
+  <img src="./frontend/assets/tela-rodape.png" width="90%" alt="Rodapé com o nome Consagra-te, os contatos do Instagram e do e-mail e os grupos Explorar e Saiba mais">
+</p>
+
+### 📱 No celular
+
+<p align="center">
+  <img src="./frontend/assets/celular-inicio.png" width="23%" alt="Página inicial no celular">
+  &nbsp;
+  <img src="./frontend/assets/celular-caminho.png" width="23%" alt="Os passos da consagração no celular">
+  &nbsp;
+  <img src="./frontend/assets/celular-oracoes.png" width="23%" alt="Orações no celular, com a Ave-Maria aberta">
+  &nbsp;
+  <img src="./frontend/assets/celular-quem-somos.png" width="23%" alt="Cartão Quem faz no celular">
+</p>
+
+---
+
+## ✨ Destaques
+
+* 🙏 **Orações que abrem e fecham:** Sinal da Cruz, Pai-Nosso, Ave-Maria, Glória ao Pai, Creio, Salve-Rainha, Lembrai-vos e Ó Senhora minha, nos textos usados no Brasil (o Pai-Nosso na 3ª edição do Missal Romano). A altura abre com animação, e a âncora do endereço abre a oração dela, para as lições poderem apontar para uma oração.
+* 🌹 **Quem somos** com a origem da consagração em Montfort, a formação, de onde vem o conteúdo e quem faz o site.
+* 🌑 **Tema escuro** em preto, branco, cinza e vermelho, com títulos grandes em serifa e uma palavra em itálico vermelho.
+* ⭐ **Coroa de doze estrelas** feita só com CSS: o monograma `M` num círculo vermelho e as estrelas que acendem uma depois da outra ao abrir a página.
+* 🔤 **Letras que rolam** no hover dos botões do topo: cada letra sobe e uma cópia dela entra por baixo, da esquerda para a direita (o mesmo efeito do Divulga).
+* 🌊 **Rolagem suave e animações de entrada:** a roda do mouse desliza a página inicial e freia aos poucos, os textos de cada seção aparecem em sequência, os cartões sobem um depois do outro e o quadro do fim entra deslizando pela esquerda.
+* ➡️ **Seta no hover** nos outros botões que levam a outra tela.
+* 📱 **Pensado para o celular:** layout que se reorganiza até 320px, sem rolagem lateral, com o menu de três itens que cabe na barra (em duas linhas, nas telas bem estreitas).
+* ♿ **Acessível:** link para pular direto ao conteúdo, navegação por teclado, contornos de foco visíveis, o acordeão no padrão da WAI-ARIA e todas as animações desligadas para quem pede menos movimento no sistema.
+* 🔒 **Sem conta e sem rastreio:** nada de login, cadastro ou cookies; as fontes são servidas pelo próprio site, sem acessar o Google, e o `vercel.json` define cabeçalhos de segurança.
+* 🧪 **Testes automatizados** no título da aba, no menu, nos dados das orações, na lista que abre e fecha, nas telas Lições, Quem somos e 404, no rodapé, nas letras que rolam e no acerto do computador.
+
+---
+
+## 🎨 Identidade visual
+
+As cores e as fontes foram inspiradas no **bible.com**, no tema escuro, com a paleta reduzida ao preto, branco, cinza e vermelho.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Preto-%23121212-121212?style=for-the-badge&labelColor=121212" alt="Preto #121212">
+  <img src="https://img.shields.io/badge/Superf%C3%ADcie-%231C1A1A-1c1a1a?style=for-the-badge&labelColor=121212" alt="Superfície #1C1A1A">
+  <img src="https://img.shields.io/badge/Cinza-%23828080-828080?style=for-the-badge&labelColor=121212" alt="Cinza #828080">
+  <img src="https://img.shields.io/badge/Branco-%23FFFFFF-ffffff?style=for-the-badge&labelColor=121212" alt="Branco #FFFFFF">
+  <img src="https://img.shields.io/badge/Vermelho-%23F04C59-f04c59?style=for-the-badge&labelColor=121212" alt="Vermelho #F04C59">
+</p>
+
+| Elemento | Escolha |
+|---|---|
+| ✍️ Fontes | **Playfair Display** seminegrito nos títulos grandes, **Inter** no texto e **Source Serif 4** na leitura das orações |
+| ⚫ Base | Fundo `#121212`, texto branco, texto secundário `#BFBDBD` e superfície `#1C1A1A` nos cartões e no rodapé |
+| 🔴 Vermelho | Só nos detalhes: a palavra em itálico dos títulos, os números e os ícones dos cartões e a arte da abertura |
+| 💊 Botões | Pílula: branco para a ação principal, contorno para a secundária |
+| 🟥 Cartões | Cantos de `24px`, fundo cinza e destaque vermelho, iguais em todo o site |
+| 🌹 Marca | O nome `Consagra-te` escrito em serifa; a estrela no quadrado vermelho fica só no ícone da aba |
+
+---
+
+## 🧭 Como a página está organizada
+
+```text
+  ┌──────────────────────────────────────────────────────────────┐
+  │  Consagra-te            [Início]  Lições  Orações            │
+  └──────────────────────────────────────────────────────────────┘
+                               │
+                               ▼
+        🌹 Abertura ─ "A Jesus, por Maria." + coroa de doze estrelas
+                               │
+                               ▼
+        👣 O caminho ─ Ler · Rezar · Consagrar-se
+                               │
+                               ▼
+        📚 No site ─ 34 lições · 8 orações
+                               │
+                               ▼
+        💬 Citação ─ "Fazei tudo o que ele vos disser." (Jo 2,5)
+                               │
+                               ▼
+        🙏 Chamada ─ "Comece hoje, pela oração."
+                               │
+                               ▼
+        📬 Rodapé ─ contatos · Explorar · Saiba mais
+```
+
+---
+
+## 🏗️ Arquitetura
+
+O projeto é um **monorepositório** no mesmo modelo do Divulga, só com o frontend: um site estático, publicado na Vercel, sem servidor nem banco.
+
+```text
+Consagra-te/
+│
+├── docs/                      documentação: visão geral, dicionário de dados, decisões e ideias
+│
+├── frontend/
+│   ├── assets/                imagens deste README
+│   ├── public/                ícone da aba e robots.txt
+│   ├── vercel.json            rotas do site e cabeçalhos de segurança
+│   └── src/
+│       ├── componentes/
+│       │   ├── apresentacao/  textos, seções, arte da coroa e hooks da página inicial
+│       │   ├── licoes/        total de lições e o aviso de lições vazias
+│       │   ├── oracoes/       textos das orações e a lista que abre e fecha
+│       │   ├── quemSomos/     textos de Quem somos, as seções e o cartão de quem faz
+│       │   └── compartilhado/ layout, menu, rodapé, contatos, letras que rolam, topo das telas e hooks de rolagem
+│       ├── estilos/           tema e regras globais
+│       ├── telas/             uma pasta por tela: inicio, licoes, oracoes, quemSomos e naoEncontrada
+│       ├── App.tsx            rotas do site
+│       ├── rotas.ts           caminhos das rotas
+│       └── main.tsx           fontes, CSS global e o roteador
+│
+├── scripts/
+│   ├── dev.mjs                acerta o computador e sobe o site (npm run dev)
+│   └── preparar.mjs           o acerto: git, versão do Node e dependências (npm run preparar)
+└── package.json               scripts da raiz (dev, preparar, build, lint, typecheck, test)
+```
+
+Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (orações, seções da página inicial e Quem somos) ficam em arquivos de dados tipados, separados da interface. Quando as lições forem digitadas, elas entram do mesmo jeito.
+
+---
+
+## ⚙️ Tecnologias
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=react,ts,vite,css,html,nodejs,vercel,git,github,vscode" alt="React, TypeScript, Vite, CSS, HTML, Node.js, Vercel, Git, GitHub e VS Code">
+</p>
+
+* **React 19** para a interface
+* **TypeScript 7** em modo estrito
+* **Vite 8** para desenvolvimento e build
+* **React Router** para as rotas (`/`, `/licoes`, `/oracoes` e `/quem-somos`)
+* **CSS puro**, separado por componente, com variáveis de tema
+* **lucide-react** para os ícones
+* **Lenis** para a rolagem suave da página inicial
+* **Playfair Display**, **Inter** e **Source Serif 4**, hospedadas no próprio site (Fontsource)
+* **Vitest** e **Testing Library** para os testes automatizados
+* **ESLint 10** para padronização
+* **Vercel** para a publicação
+
+---
+
+## 🚀 Como executar
+
+> Requer **Node.js 24.15** ou mais novo e **npm**. Não há banco nem servidor: é só o site.
+
+```bash
+git clone https://github.com/Luis-Fernando-R-Bueno/Consagra-te.git
+cd Consagra-te
+npm run dev
+```
+
+Depois, é só abrir:
+
+```text
+http://localhost:5190
+```
+
+**O que o `npm run dev` faz sozinho**, a cada vez, para cada computador ficar igual aos outros depois de um `git pull`:
+
+* avisa quando este computador está atrás, à frente ou separado do GitHub (só avisa: nunca puxa nem manda nada);
+* avisa quando a versão do Node é anterior à do projeto;
+* instala as dependências de novo quando o `package-lock` mudou;
+* sobe o site na porta `5190`, só do Consagra-te (fora da `5173`, a padrão do Vite, e da `5180`, a do Divulga, para não bater com outros projetos abertos).
+
+Outros comandos:
+
+```bash
+npm run preparar                    # só o acerto do computador, sem subir nada
+npm run build                       # o site pronto para publicar, em frontend/dist
+npm --prefix frontend run preview   # abre o build em http://localhost:4173
+```
+
+---
+
+## ✅ Validação
+
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+```
+
+O `test` roda os testes do frontend e os dos scripts da raiz. No PowerShell, se a política de execução bloquear o `npm`, use `npm.cmd` (ex.: `npm.cmd run build`).
+
+---
+
+## 🗺️ Próximos passos
+
+- [x] Ambiente com React, TypeScript e Vite, no modelo do Divulga
+- [x] Página inicial de apresentação, com rolagem suave e animações de entrada
+- [x] Visual inspirado no bible.com, no tema escuro, em preto, branco, cinza e vermelho
+- [x] Menu com Início, Lições e Orações, e rodapé com os contatos
+- [x] Tela **Orações**, com oito orações que abrem e fecham
+- [x] Tela **Lições**, ainda vazia, com o aviso de que as lições estão a caminho
+- [x] Tela **Quem somos** (versão inicial), com a origem da consagração em Montfort
+- [x] Testes automatizados com Vitest
+- [ ] Publicar na Vercel
+- [ ] Digitar a primeira lição, que define o formato das outras, a tela de cada uma e a lista
+- [ ] Confirmar com a organização da formação o uso do nome e do material
+- [ ] Os créditos da apostila em Quem somos
+- [ ] As curiosidades da apostila
+- [ ] O andamento de cada pessoa na consagração, guardado no próprio navegador
+- [ ] O símbolo definitivo, a prévia ao compartilhar o link e, com as lições no site, entrar nas buscas
+
+---
+
+## 🚦 Estado do projeto
+
+🟡 **Em construção.** Já estão prontas a página inicial, a tela Orações, a tela Lições (vazia, com o aviso) e a tela Quem somos. As lições estão sendo digitadas a partir da apostila de papel e vão entrar aos poucos. O site ainda não foi publicado e, quando for, fica fora das buscas do Google de propósito até as lições estarem nele.
+
+---
+
+## 📚 Documentação
+
+A documentação descreve o site como ele está hoje.
+
+* [`docs/sobre o projeto.md`](./docs/sobre%20o%20projeto.md): visão geral, convenções, rotas, tema visual e cada tela como está hoje.
+* [`docs/dicionário de dados.md`](./docs/dicion%C3%A1rio%20de%20dados.md): os conteúdos (orações, lições e textos), as regras em constantes, as rotas, as variáveis de tema e um mapa curto dos módulos.
+* [`docs/decisoes.md`](./docs/decisoes.md): debates já fechados, com o que foi decidido, o porquê e o que foi descartado.
+* [`docs/ideias.md`](./docs/ideias.md): pendências, debates abertos e próximas ideias.
+
+---
+
+## 📄 Licença
+
+O código é distribuído sob a licença MIT. Veja o arquivo [`LICENSE`](./LICENSE). A licença vale para o código do site: o nome Consagra-te e o conteúdo da apostila pertencem à formação.
+
+---
+
+## 👨‍💻 Autor
+
+Site desenvolvido por **Luis Fernando Rodrigues Bueno**, que está fazendo a formação Consagra-te. A formação e a apostila não são de autoria dele: o site só leva o material para a internet.
+
+<p>
+  <a href="https://instagram.com/luisnanddo">
+    <img src="https://img.shields.io/badge/luisnanddo-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram luisnanddo">
+  </a>
+  <a href="mailto:77luisnando@gmail.com">
+    <img src="https://img.shields.io/badge/77luisnando@gmail.com-121212?style=for-the-badge&logo=gmail&logoColor=white" alt="E-mail 77luisnando@gmail.com">
+  </a>
+</p>
+
+Se o projeto chamou sua atenção, deixe uma ⭐ no repositório. Ela ajuda a mostrar que vale a pena continuar!
+
+<p align="center">
+  <br>
+  <strong>Feito com ❤️. A Jesus, por Maria.</strong>
+</p>
