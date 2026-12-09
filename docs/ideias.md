@@ -20,11 +20,13 @@ O objetivo é que `docs/ideias.md` funcione como lista viva de trabalho futuro e
 
 A apostila é física, e o usuário vai digitar as lições aos poucos (ver `A apostila da consagração como site` em `docs/decisoes.md`). Falta decidir:
 
-- **Direitos sobre o texto:** quem escreveu ou organizou a apostila (uma comunidade, uma paróquia, um autor ou uma editora) e se o site pode publicá-la. Se a base for um texto antigo em domínio público (como o de São Luís Maria Grignion de Montfort), a tradução e a organização da apostila ainda podem ter dono. Caminhos: pedir autorização, citar a fonte, ou escrever o site com texto próprio, a partir das mesmas fontes.
+- **Nome e direitos:** o site usa o nome da formação, Consagra-te. Vale confirmar com quem organiza a formação se o site pode usar o nome e publicar o material.
+- **Direitos sobre o texto:** quem escreveu ou organizou a apostila (uma comunidade, uma paróquia, um autor ou uma editora) e se o site pode publicá-la. A base é o Tratado de São Luís Maria Grignion de Montfort, um texto antigo em domínio público, mas a tradução e a organização da apostila ainda podem ter dono. Caminhos: pedir autorização, citar a fonte, ou escrever o site com texto próprio, a partir das mesmas fontes.
+- **As 34 lições e os 33 dias:** a formação segue o Tratado de Montfort, que tem 33 dias de preparação em quatro etapas (doze dias, depois três semanas). Falta ver na apostila como as 34 lições se dividem nessas etapas, o que pode agrupar as lições no site.
 - **Formato de cada lição:** o que toda lição tem (por exemplo, título, leitura, reflexão, oração do dia e propósito) e se as lições se agrupam em etapas. A primeira lição digitada define o formato; daí, as lições entram como dados tipados em TypeScript, como as orações.
 - **Como digitar:** um arquivo de texto por lição (Markdown, por exemplo), que o site lê, deixa a digitação mais fácil que escrever direto em TypeScript; a escolha vem com a primeira lição.
 - **Orações das lições:** as que a apostila traz e ainda não estão no site entram em `Orações`; as lições podem apontar para elas pela âncora (`/oracoes#id`).
-- **Curiosidades:** se ficam numa tela própria (`/curiosidades`, hoje um cartão `Em breve` na página inicial), dentro das lições ou nos dois lugares.
+- **Curiosidades:** se ficam numa tela própria (`/curiosidades`; hoje, as curiosidades não aparecem no site, nem na página inicial), dentro das lições ou nos dois lugares.
 - Com as lições no site, sai o `noindex` do `index.html` (ver `Fora das buscas até as lições estarem no site` em `docs/decisoes.md`), e as telas passam a ser baixadas só quando abertas.
 
 ## Andamento da consagração
@@ -35,11 +37,18 @@ A apostila é física, e o usuário vai digitar as lições aos poucos (ver `A a
 
 ## Telas que faltam
 
-Já existem `/` (página inicial), `/licoes` (vazia) e `/oracoes`. Faltam, a confirmar com o usuário:
+Já existem `/` (página inicial), `/licoes` (vazia), `/oracoes` e `/quem-somos` (versão inicial). Faltam, a confirmar com o usuário:
 
 - `/licoes/:numero` (cada lição, com a anterior e a seguinte), e a lista em `/licoes`;
 - `/curiosidades`;
-- `/quem-somos` (quem faz o site, de onde vem o conteúdo e a fonte da apostila): o rodapé já mostra `Quem somos` com a etiqueta `em breve` (ver `Rodapé como o do Divulga` em `docs/decisoes.md`).
+
+## Quem somos
+
+A tela tem uma versão inicial (ver `Tela Quem somos` em `docs/decisoes.md`). Faltam:
+
+- a revisão do texto pelo autor (`quemSomos/quemSomosDados`), que foi escrito a partir do que ele contou do projeto;
+- a fonte e os créditos da apostila, quando os direitos sobre o texto estiverem resolvidos (ver `Conteúdo da apostila`);
+- se a tela ganha mais seções, como as do `Quem somos` do Divulga (missão, valores e uma chamada no fim).
 
 ## Identidade visual
 
@@ -68,5 +77,5 @@ As cores e as fontes estão decididas (ver `Visual inspirado no bible.com` em `d
 2. A primeira lição digitada, que define o formato das lições, a tela de cada uma e a lista.
 3. Os direitos sobre o texto da apostila, antes de publicar as lições.
 4. O andamento da consagração, se for decidido.
-5. A página Quem somos.
+5. A revisão do texto de Quem somos.
 6. O símbolo da aba, a prévia ao compartilhar e, com as lições no site, tirar o `noindex`.

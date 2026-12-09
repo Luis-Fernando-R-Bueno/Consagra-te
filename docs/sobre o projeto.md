@@ -22,7 +22,7 @@
 
 ## Visão geral
 
-O Consagra-te é um site para acompanhar a consagração a Nossa Senhora. Ele leva para a internet a apostila usada no processo de consagração: as 34 lições, as orações e as curiosidades, abertas a qualquer pessoa, sem cadastro.
+Consagra-te é o nome de uma formação de consagração a Nossa Senhora, que o usuário está fazendo e não criou. Este é o site dela: leva para a internet a apostila da formação: as 34 lições, as orações e as curiosidades, abertas a qualquer pessoa, sem cadastro.
 
 O projeto começou em 09/12/2026. A apostila é física e será digitada aos poucos pelo usuário; por isso, o site já tem a página inicial, a tela Orações (com as orações básicas) e a tela Lições, ainda vazia (ver `Conteúdo da apostila` em `docs/ideias.md`).
 
@@ -41,7 +41,7 @@ Objetivos iniciais, a refinar conforme as telas forem criadas:
 - ajudar a pessoa a seguir o processo lição por lição;
 - levar a consagração a mais pessoas, com links fáceis de compartilhar.
 
-Hoje existem a página inicial, a tela Orações, com 8 orações, e a tela Lições, com o aviso de que as lições estão a caminho.
+Hoje existem a página inicial, a tela Orações, com 8 orações, a tela Lições, com o aviso de que as lições estão a caminho, e a tela Quem somos (versão inicial), aberta pelo rodapé.
 
 ## Tecnologias
 
@@ -69,9 +69,10 @@ Consagra-te/
 │   │   │   ├── apresentacao/   dados, seções e o aparecer em sequência da página inicial
 │   │   │   ├── licoes/         total de lições e o aviso de lições vazias
 │   │   │   ├── oracoes/        textos das orações e a lista que abre e fecha
+│   │   │   ├── quemSomos/      textos de Quem somos, as seções e o cartão de quem faz
 │   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, ícone do Instagram, topo das telas, pular para o conteúdo e hooks de rolagem
 │   │   ├── estilos/            tema e regras globais
-│   │   ├── telas/              inicio, licoes, oracoes e naoEncontrada
+│   │   ├── telas/              inicio, licoes, oracoes, quemSomos e naoEncontrada
 │   │   ├── App.tsx             rotas do site
 │   │   ├── configuracaoTestes.ts
 │   │   ├── main.tsx            fontes, CSS global e o App
@@ -109,17 +110,17 @@ Inspirado no bible.com (ver `Visual inspirado no bible.com` em `docs/decisoes.md
 - **a paleta é só preto, branco, cinza e vermelho**, sem outras cores;
 - **tema escuro como padrão** (o único tema), no estilo do quadro da chamada: fundo `#121212`, texto branco, texto secundário `#bfbdbd`, bordas `#353333` e uma superfície um pouco mais clara (`#1c1a1a`) nos cartões das orações, no quadro da chamada e no rodapé;
 - uma superfície mais forte (`#232121`) na faixa da citação e no fundo da arte da abertura;
-- o vermelho da marca no escuro (`#f04c59`) na palavra em itálico dos títulos grandes, no círculo da arte e no cartão vermelho;
-- os cartões em três tons: cinza, branco e vermelho. A cor fica no número e no círculo do ícone, e o fundo de cada cartão é a superfície tingida com 14% dela;
+- o vermelho da marca no escuro (`#f04c59`) na palavra em itálico dos títulos grandes, no círculo da arte e no destaque dos cartões;
+- todos os cartões iguais: o fundo é a superfície tingida com 14% de cinza, e o número ou o círculo do ícone fica em vermelho, com o ícone escuro;
 - botões em pílula de 48px, em negrito: o principal branco com o texto escuro, o secundário com contorno;
-- títulos grandes em `Playfair Display` seminegrito (44px no celular, até 80px na abertura), com uma palavra em itálico vermelho; o nome do site, os números dos cartões e a citação na mesma serifa; títulos de seção em `Inter` negrito; o texto das orações em `Source Serif 4`, grande e com linhas folgadas.
+- títulos grandes em `Playfair Display` seminegrito (44px no celular, até 80px na abertura), com uma palavra em itálico vermelho; o nome do site, os números dos cartões e a citação na mesma serifa; títulos de seção em `Inter` negrito, grandes (36px no celular, 56px no computador); o texto das orações em `Source Serif 4`, grande e com linhas folgadas.
 
 As variáveis estão em `frontend/src/estilos/global.css` e no `dicionário de dados.md`.
 
 ## Menu e rodapé
 
 - **Menu:** fixo no topo, quase opaco e com o conteúdo passando desfocado por baixo. O nome `Consagra-te`, escrito em serifa, à esquerda, leva ao início; os três itens (`Início`, `Lições` e `Orações`) ficam no centro da barra, em pílulas; o da tela aberta fica branco (e também nas subpáginas, como as futuras `/licoes/1`). O símbolo (a estrela no quadrado vermelho) fica só no ícone da aba. Não há gaveta no celular: até 640px, o nome fica à esquerda e os itens à direita, mais justos; até 380px, o nome fica em cima e os itens embaixo, centralizados.
-- **Rodapé:** organizado como o do Divulga, na superfície um pouco mais clara. À esquerda, o nome `Consagra-te` em serifa, uma linha sobre o site e os contatos: o Instagram (`luisnanddo`, abre em outra aba) e o e-mail (`77luisnando@gmail.com`), com o ícone de cada um. À direita, os grupos `Explorar` (`Início`, `Lições` e `Orações`) e `Saiba mais` (`Quem somos`, com a etiqueta `em breve`, sem link). Embaixo, `© ano Consagra-te`. No hover, o sublinhado dos links sobe aos poucos, e o contato desliza um pouco para a direita.
+- **Rodapé:** organizado como o do Divulga, na superfície um pouco mais clara. À esquerda, o nome `Consagra-te` em serifa, uma linha sobre o site e os contatos: o Instagram (`luisnanddo`, abre em outra aba) e o e-mail (`77luisnando@gmail.com`), com o ícone de cada um. À direita, os grupos `Explorar` (`Início`, `Lições` e `Orações`) e `Saiba mais` (`Quem somos`). Embaixo, `© ano Consagra-te`. No hover, o sublinhado dos links sobe aos poucos, e o contato desliza um pouco para a direita.
 - **Pular para o conteúdo:** o primeiro item do Tab, escondido até receber o foco, leva o foco direto à tela.
 
 ## Página inicial
@@ -127,14 +128,14 @@ As variáveis estão em `frontend/src/estilos/global.css` e no `dicionário de d
 Longa, de apresentação, no formato da do Divulga. Rolagem suave com a roda do mouse (Lenis, desligada em telas de toque e com menos movimento), e os textos de cada seção (título, frase e botões) sobem um depois do outro quando a seção entra na tela; na abertura, também chegam desfocados. As seções:
 
 1. **Abertura:** o título `A Jesus, por Maria.` (com `por Maria.` em itálico vermelho), a frase sobre o site e os botões `Ver as lições` (branco) e `Rezar as orações` (contorno), com as letras que rolam no hover, como nos do topo do Divulga: cada letra sobe e uma cópia dela entra por baixo, uma depois da outra. À direita, a arte: o monograma `M` num círculo vermelho e a coroa de doze estrelas brancas em volta (Ap 12,1), que acendem uma depois da outra ao abrir. Até 860px, tudo centralizado, com a arte embaixo.
-2. **O caminho** (`#caminho`): `Um caminho de preparação, passo a passo.`, o que é a consagração e os três passos (`Ler`, `Rezar` e `Consagrar-se`), em cartões coloridos que sobem um depois do outro.
-3. **No site** (`#no-site`): `Tudo o que a apostila traz, num só lugar.`, com três cartões grandes: `34 Lições` (leva à tela, com a etiqueta `Chegando aos poucos`), `8 Orações` (leva à tela) e `Curiosidades` (`Em breve`, sem link). Os números vêm dos próprios dados.
+2. **O caminho** (`#caminho`): `Um caminho de preparação, passo a passo.`, o que é a consagração e os três passos (`Ler`, `Rezar` e `Consagrar-se`), em cartões iguais, no fundo cinza e com o ícone num círculo vermelho, que sobem um depois do outro.
+3. **No site** (`#no-site`): `Tudo o que a apostila traz, num só lugar.`, com dois cartões grandes lado a lado, no fundo cinza e com o número em vermelho: `34 Lições` e `8 Orações`, que levam à tela e sobem um pouco no hover. Os números vêm dos próprios dados e ficam em algarismos alinhados. Sem setas nem etiquetas.
 4. **Citação:** faixa na superfície mais forte, de borda a borda, com `“Fazei tudo o que ele vos disser.”` em serifa itálica grande e a fonte (`Maria, nas bodas de Caná · João 2,5`).
 5. **Chamada** (`#comece`): o quadro que é o modelo do tema escuro, na superfície um pouco mais clara e com borda, que entra pela esquerda ao rolar até ele: `Comece hoje, pela oração.` (com `pela oração.` em itálico vermelho), o convite para rezar enquanto as lições chegam e o botão branco `Ir para as orações`.
 
 ## Tela Lições
 
-O topo (`Uma lição de cada vez.` e a frase) e, enquanto nenhuma lição está no site, o aviso num quadro no tom branco dos cartões: `As lições estão a caminho.`, que as 34 lições estão sendo digitadas e o botão `Ir para as orações`.
+O topo (`Uma lição de cada vez.` e a frase) e, enquanto nenhuma lição está no site, o aviso num quadro como os cartões da página inicial (fundo cinza e ícone vermelho): `As lições estão a caminho.`, que as 34 lições estão sendo digitadas e o botão `Ir para as orações`.
 
 ## Tela Orações
 
@@ -143,6 +144,17 @@ O topo (`Orações para cada dia.` e a frase) e a lista das orações, numa colu
 A ancora do endereço abre a oração dela e rola até ela, abaixo do menu (ex.: `/oracoes#ave-maria`), para as lições poderem apontar para uma oração.
 
 As orações, na ordem: Sinal da Cruz, Pai-Nosso, Ave-Maria, Glória ao Pai, Creio, Salve-Rainha, Lembrai-vos e Ó Senhora minha.
+
+## Tela Quem somos
+
+Versão inicial, aberta pelo `Quem somos` do rodapé (`/quem-somos`), no formato do `Quem somos` do Divulga, numa coluna de leitura:
+
+- o topo: `Quem somos.` e a frase (o site da formação Consagra-te, feito por quem também está fazendo a consagração);
+- `Nossa história`: a origem da consagração no Tratado da Verdadeira Devoção, de São Luís Maria Grignion de Montfort (o manuscrito escondido e redescoberto, a consagração como caminho para Jesus e renovação das promessas do Batismo, a preparação de 33 dias e o Totus Tuus de São João Paulo II); depois, o Consagra-te como uma formação de consagração que segue o caminho de Montfort, o site que nasceu durante ela para levar a apostila de papel para a internet, sem criar a formação nem mudar o conteúdo dela, as lições que chegam aos poucos e o fecho `Tudo aqui é gratuito e aberto a todos, sem cadastro. A Jesus, por Maria.`, em serifa itálica, com uma linha vermelha ao lado;
+- `De onde vem o conteúdo`: as lições e as curiosidades vêm da apostila da formação, que segue o Tratado de Montfort (a fonte e os créditos ainda vão entrar), as orações são as tradicionais da Igreja, e o convite para mandar correções pelos contatos;
+- `Quem faz`: um cartão com as iniciais `LF` num círculo vermelho, o nome do autor, `Fez o site do Consagra-te`, uma frase (está fazendo a formação e transformou a apostila em site) e os contatos (Instagram e e-mail) em pílulas de contorno, que ficam brancas no hover.
+
+Os textos ficam em `quemSomos/quemSomosDados`, para o autor revisar.
 
 ## Página não encontrada
 
@@ -194,6 +206,6 @@ No PowerShell, se a política de execução bloquear o `npm`, use `npm.cmd` (ex.
 ## Testes
 
 - `npm run test`, na raiz, roda os testes do frontend (Vitest) e os dos scripts (`node --test scripts/*.test.mjs`).
-- Frontend: o título da aba, a marcação do item do menu, os dados das orações (ids únicos e que servem de âncora, todas terminando em `Amém.`), a lista das orações (fechadas no começo, abrir e fechar uma sem mexer nas outras, a da âncora já aberta), a tela Lições vazia, as letras que rolam (o leitor de tela ouve a frase inteira), o rodapé (os links do Explorar, `Quem somos` ainda sem link, o Instagram em outra aba e o e-mail) e a página não encontrada.
+- Frontend: o título da aba, a marcação do item do menu, os dados das orações (ids únicos e que servem de âncora, todas terminando em `Amém.`), a lista das orações (fechadas no começo, abrir e fechar uma sem mexer nas outras, a da âncora já aberta), a tela Lições vazia, a tela Quem somos (as seções, o autor e os contatos), as letras que rolam (o leitor de tela ouve a frase inteira), o rodapé (os links do Explorar e do Saiba mais, o Instagram em outra aba e o e-mail) e a página não encontrada.
 - Scripts: a comparação da versão do Node, a quebra de linha do `package-lock` e o aviso do git.
 - A página inicial (rolagem suave, animações e a arte) é conferida no navegador.

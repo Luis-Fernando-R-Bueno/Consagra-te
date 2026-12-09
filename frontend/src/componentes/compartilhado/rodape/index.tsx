@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { ROTA_QUEM_SOMOS } from '../../../rotas'
 import { CONTATOS } from '../contatos'
 import Marca from '../marca'
 import { ITENS_MENU } from '../marcacaoMenu'
@@ -6,8 +7,7 @@ import './styles.css'
 
 type LinkRodape = {
   rotulo: string
-  // Sem destino: pagina ainda nao criada, mostrada como "em breve".
-  destino?: string
+  destino: string
 }
 
 type GrupoRodape = {
@@ -18,7 +18,7 @@ type GrupoRodape = {
 // Os grupos, como no rodape do Divulga: Explorar (as telas do menu) e Saiba mais.
 const GRUPOS_RODAPE: GrupoRodape[] = [
   { titulo: 'Explorar', links: ITENS_MENU },
-  { titulo: 'Saiba mais', links: [{ rotulo: 'Quem somos' }] },
+  { titulo: 'Saiba mais', links: [{ rotulo: 'Quem somos', destino: ROTA_QUEM_SOMOS }] },
 ]
 
 // Rodape organizado como o do Divulga: o nome do site, uma frase e os contatos (Instagram e
@@ -59,13 +59,7 @@ function Rodape() {
             <ul className="rodape__links">
               {grupo.links.map(({ rotulo, destino }) => (
                 <li key={rotulo}>
-                  {destino ? (
-                    <Link to={destino}>{rotulo}</Link>
-                  ) : (
-                    <span className="rodape__em-breve">
-                      {rotulo} <small>em breve</small>
-                    </span>
-                  )}
+                  <Link to={destino}>{rotulo}</Link>
                 </li>
               ))}
             </ul>

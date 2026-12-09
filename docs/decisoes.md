@@ -25,8 +25,8 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 
 ### A apostila da consagração como site
 
-- **Decisão:** transformar a apostila usada na consagração a Nossa Senhora (34 lições, além de orações e curiosidades) num site. A apostila é física: o usuário vai digitar as lições aos poucos, e o site vai ao ar antes, com a página inicial e as orações.
-- **Por quê:** facilitar o acesso à apostila e levar a consagração a mais pessoas (pedido do usuário, que está fazendo o processo com ela). Sobre o texto: "A apostila é física e provavelmente eu vou digitalizar com o tempo as lições".
+- **Decisão:** transformar a apostila da formação Consagra-te, de consagração a Nossa Senhora no caminho de São Luís Maria Grignion de Montfort (34 lições, além de orações e curiosidades), num site com o nome dela. O usuário está fazendo a formação, mas não a criou: o site só leva o material dela para a internet, e nenhum texto do site o apresenta como criador do Consagra-te. A apostila é física: o usuário vai digitar as lições aos poucos, e o site vai ao ar antes, com a página inicial e as orações.
+- **Por quê:** facilitar o acesso à apostila e levar a consagração a mais pessoas (pedido do usuário, que está fazendo o processo com ela). Sobre o texto: "A apostila é física e provavelmente eu vou digitalizar com o tempo as lições". Sobre o nome: "Vale dizer que 'Consagra-te' é uma formação, eu não estipulei ela, apenas tornei como um site".
 - **Em aberto:** quem tem os direitos sobre o texto e como cada lição é organizada (ver `Conteúdo da apostila` em `docs/ideias.md`).
 - **Data:** 09/12/2026.
 
@@ -58,14 +58,28 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 - **Escolhas da implementação:**
   - no lugar do logotipo do Divulga entra o nome `Consagra-te` escrito, o mesmo do menu;
   - os contatos são o Instagram `luisnanddo` (abre em outra aba) e o e-mail `77luisnando@gmail.com`; o `lucide-react` não tem ícones de marcas, então o do Instagram é desenhado no mesmo traço dos outros ícones (`compartilhado/iconeInstagram`);
-  - a página `Quem somos` ainda não existe: o item aparece com a etiqueta `em breve`, sem link, em vez de levar a uma página vazia;
   - o grupo `Suporte` do Divulga ficou de fora: o pedido citou só explorar, quem somos e os contatos.
-- **Em aberto:** o texto e a página `Quem somos` (ver `Telas que faltam` em `docs/ideias.md`).
+- **Data:** 09/12/2026.
+
+### Tela Quem somos
+
+- **Decisão:** a tela `Quem somos` (`/quem-somos`), aberta pelo rodapé, numa versão inicial: `Nossa história`, `De onde vem o conteúdo` e `Quem faz` (o autor, com os contatos).
+- **Por quê:** pedido do usuário ("faça a tela quem somos (versão inicial)").
+- **Escolhas da implementação:**
+  - o formato segue o `Quem somos` do Divulga (a história, depois o cartão do autor com as iniciais e os contatos em pílulas), sem a missão, os valores e a chamada final, para uma primeira versão curta;
+  - os textos foram escritos a partir do que o usuário contou do projeto (a formação Consagra-te que está fazendo, a apostila física e a vontade de levá-la a mais pessoas); a tela diz que o Consagra-te é uma formação e que o site não a criou, e o cartão do autor diz que ele fez o site (`Fez o site do Consagra-te`), e não a formação e ficam em `quemSomos/quemSomosDados`, para ele revisar;
+  - a `Nossa história` começa pela origem da consagração, a partir de um texto de referência que o usuário passou sobre o Tratado da Verdadeira Devoção, de São Luís Maria Grignion de Montfort ("Adicione apenas o que for útil para o consagra-te na história"). Entrou o que explica a consagração: o livro e o manuscrito redescoberto em 1842, a devoção a Maria como caminho para Jesus, a preparação de 33 dias e o `Totus Tuus` de São João Paulo II. Ficaram de fora as outras obras de Montfort, a Legião de Maria, a profecia dos "animais ferozes" e os detalhes da vida de João Paulo II;
+  - a tela diz que a formação Consagra-te segue o caminho de Montfort (confirmado pelo usuário: "sim, segue o Montfort"), sem dizer como as 34 lições se dividem nos 33 dias do Tratado, que ainda não foi visto na apostila;
+  - o autor é o mesmo do Divulga, com o nome completo, como no `Quem somos` de lá;
+  - a fonte e os créditos da apostila ainda não entram: a tela diz que vão aparecer junto com as lições (ver `Conteúdo da apostila` em `docs/ideias.md`);
+  - a tela não entra no menu, que continua com três itens: fica no `Saiba mais` do rodapé, como no Divulga.
+- **Em aberto:** a revisão do texto pelo autor e os créditos da apostila (ver `Quem somos` em `docs/ideias.md`).
 - **Data:** 09/12/2026.
 
 ### Página inicial no formato do Divulga
 
 - **Decisão:** a página inicial é longa e de apresentação, com a mesma mecânica da do Divulga: o menu fixo com desfoque, os textos de cada seção subindo em sequência (desfocados na abertura), os cartões que sobem ao rolar, o quadro escuro que entra pela esquerda, a rolagem suave com a roda do mouse (Lenis), as letras que rolam nos botões do topo (ver `Letras que rolam nos botões`) e o botão com a seta no hover nos outros. As seções: a abertura, `O caminho`, `No site`, a citação e a chamada (ver `Página inicial` em `docs/sobre o projeto.md`).
+- **Descartado:** o cartão `Curiosidades` na seção `No site`, que ainda não tinha tela: saiu a pedido do usuário ("retire o card de curiosidades"), e a seção ficou com os dois cartões, Lições e Orações.
 - **Por quê:** pedido do usuário ("uma página inicial de apresentação como a do Divulga (menu, seções e mecânica de css)"; "A tela inicial é longa e de apresentação").
 - **Escolhas da implementação:**
   - a arte da abertura, no lugar das ilustrações do bible.com, é feita só com CSS: o monograma `M` num círculo vermelho e a coroa de doze estrelas brancas (Ap 12,1), que acendem uma a uma ao abrir. Não depende de imagem, que o projeto ainda não tem;
@@ -86,11 +100,14 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
   - os outros botões (`Ir para as orações`, na chamada e na tela Lições) continuam com a seta no hover: o pedido foi para os dois do topo.
 - **Data:** 09/12/2026.
 
-### Títulos sem selo
+### Sem selos nem etiquetas
 
-- **Decisão:** os títulos não têm o selo (a etiqueta pequena com o ponto vermelho) acima deles: saíram o `Consagração a Nossa Senhora` da abertura, o `34 lições` da tela Lições e o `8 orações` da tela Orações.
-- **Por quê:** pedido do usuário ("Remova 'Consagração a Nossa Senhora', '34 lições' e '8 orações'").
-- **Escolhas da implementação:** eram os únicos selos do site, então o estilo deles saiu também. Os números dos cartões da seção `No site` (`34` e `8`) continuam.
+- **Decisão:** os títulos não têm o selo (a etiqueta pequena com o ponto vermelho) acima deles, e os cartões da seção `No site` não têm etiquetas nem setas: saíram o `Consagração a Nossa Senhora` da abertura, o `34 lições` da tela Lições, o `8 orações` da tela Orações, as etiquetas `Chegando aos poucos` e `Em breve` e as setas brancas no canto dos cartões com link.
+- **Por quê:** pedidos do usuário ("Remova 'Consagração a Nossa Senhora', '34 lições' e '8 orações'"; "remova as setas brancas dos cards"; "remova os selos também", sobre as etiquetas dos cartões).
+- **Escolhas da implementação:**
+  - eram os únicos selos e etiquetas do site, então o estilo deles saiu também. Os números grandes dos cartões (`34` e `8`) continuam;
+  - sem a seta, o cartão com link mostra que é clicável só por subir um pouco no hover;
+  - os números grandes usam algarismos alinhados: a `Playfair Display` usa, por padrão, algarismos que descem abaixo da linha, e o `34` ficava mais baixo que o `8` (pedido do usuário: "Alinhe o número 34 com o 8").
 - **Data:** 09/12/2026.
 
 ### Orações que abrem e fecham
@@ -121,7 +138,7 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
   - as cores são as do CSS do próprio bible.com (lido em 09/12/2026), com os mesmos tons, e não aproximações;
   - o bible.com usa fontes pagas da Adobe (a `IvyPresto Headline` nos títulos e a `Aktiv Grotesk` no texto). No lugar delas entram fontes livres parecidas: a `Playfair Display`, uma serifa de títulos de alto contraste, com itálico e todos os pesos, e a `Inter`, uma sans do mesmo estilo. A `Source Serif 4`, que o bible.com usa no texto bíblico, é livre e é a mesma. As três são servidas pelo próprio site (Fontsource), sem acessar o Google;
   - os títulos grandes ficam em seminegrito (`600`), para ficarem mais encorpados;
-  - o vermelho da marca fica no itálico dos títulos grandes, na arte da abertura e nos cartões vermelhos, nunca em texto corrido nem em botões, que são brancos ou de contorno, como os principais do bible.com no escuro;
+  - o vermelho da marca fica no itálico dos títulos grandes, na arte da abertura e no destaque dos cartões, nunca em texto corrido nem em botões, que são brancos ou de contorno, como os principais do bible.com no escuro;
   - só as cores e as fontes vêm do bible.com: o nome, o logo, as ilustrações e os textos dele não são usados;
   - o símbolo do site é provisório: uma estrela branca num quadrado vermelho, só no ícone da aba (`favicon.svg`).
 - **Descartado:** a `Instrument Serif` nos títulos, a primeira versão: só tem o peso normal, e os títulos ficavam finos. O usuário pediu os títulos "mais volumosos".
@@ -141,15 +158,16 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 
 ### Paleta em preto, branco, cinza e vermelho
 
-- **Decisão:** a paleta do site é só preto, branco, cinza e vermelho. Os cartões ficam em três tons, cinza, branco e vermelho, e a arte da abertura tem o círculo vermelho e as estrelas brancas.
-- **Por quê:** pedido do usuário ("procure deixar entre cores de branco, preto, cinza e vermelho (essa deve ser a paleta de cores do site)").
+- **Decisão:** a paleta do site é só preto, branco, cinza e vermelho. Todos os cartões ficam iguais, no fundo cinza com o destaque (o número ou o círculo do ícone) em vermelho, e a arte da abertura tem o círculo vermelho e as estrelas brancas.
+- **Por quê:** pedido do usuário ("procure deixar entre cores de branco, preto, cinza e vermelho (essa deve ser a paleta de cores do site)"; depois, para os cartões: "ajuste para os 3 cards ficarem com a cor do primeiro e o ícone vermelho igual do terceiro", e "faça o mesmo para esses cards", nos de `No site`).
 - **Descartado:**
   - a paleta "expressiva" do bible.com (azul, amarelo, roxo e magenta) nos cartões e na arte, a primeira versão: trocada pela paleta do site;
+  - os cartões em três tons (cinza, branco e vermelho), um por cartão: o usuário pediu todos no cinza, com o destaque vermelho;
   - o neutro quente `#373231` do bible.com na faixa da citação: puxa para o marrom, fora da paleta pedida, e entrou um cinza (`#232121`).
 - **Escolhas da implementação:**
   - a cor de cada cartão fica no número e no círculo do ícone, com o ícone escuro por cima, e o fundo é a superfície escura misturada com 14% dela (`color-mix`);
-  - a ordem dos cartões vai do mais neutro ao vermelho: em `O caminho`, `Ler` em cinza, `Rezar` em branco e `Consagrar-se`, o ponto alto, em vermelho; em `No site`, `Lições` em branco, `Orações` em vermelho e `Curiosidades` (ainda em breve) em cinza; o aviso da tela Lições fica no branco, como o cartão das lições;
-  - o cinza dos cartões é o mesmo do contorno do botão secundário (`#828080`).
+  - uma só classe de cor (`.cor-cartao`) para todos os cartões: o fundo é a superfície escura misturada com 14% do cinza `#828080` (o mesmo do contorno do botão secundário), e o destaque é o vermelho da marca, com o ícone escuro por cima;
+  - o aviso da tela Lições segue o mesmo padrão dos cartões da página inicial.
 - **Data:** 09/12/2026.
 
 ## Técnica e organização

@@ -149,12 +149,13 @@ button {
   color: var(--color-marca);
 }
 
-/* Titulo de secao em sans, negrito, como os h2 do bible.com. */
+/* Titulo de secao em sans, negrito, como os h2 do bible.com, grande (36px no celular, 56px no
+   computador). */
 .titulo-secao {
-  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-size: clamp(2.25rem, 4.8vw, 3.5rem);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   max-width: 22ch;
   text-wrap: balance;
 }
@@ -243,23 +244,11 @@ button {
   transform: translate(0, -50%);
 }
 
-/* Cores dos cartoes, so na paleta do site: o destaque (numero e circulo do icone) e o fundo, a
-   superficie escura tingida com 14% dele. Do mais claro ao mais forte: cinza, branco e vermelho. */
-.cor-cinza,
-.cor-branco,
-.cor-vermelho {
-  --cor-fundo: color-mix(in srgb, var(--cor-destaque) 14%, var(--color-surface-subtle));
-}
-
-.cor-cinza {
-  --cor-destaque: var(--color-border-strong);
-}
-
-.cor-branco {
-  --cor-destaque: var(--color-text);
-}
-
-.cor-vermelho {
+/* Cor dos cartoes, igual em todos: o fundo cinza (a superficie escura tingida com 14% do cinza
+   #828080) e o destaque vermelho (numero e circulo do icone). Ver "Paleta em preto, branco, cinza e
+   vermelho" em docs/decisoes.md. */
+.cor-cartao {
+  --cor-fundo: color-mix(in srgb, var(--color-border-strong) 14%, var(--color-surface-subtle));
   --cor-destaque: var(--color-marca);
 }
 

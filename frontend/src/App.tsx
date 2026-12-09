@@ -1,11 +1,12 @@
 import { Route, Routes } from 'react-router-dom'
 import LayoutPrincipal from './componentes/compartilhado/layoutPrincipal'
 import useRolagemNavegacao from './componentes/compartilhado/useRolagemNavegacao'
-import { ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES } from './rotas'
+import { ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES, ROTA_QUEM_SOMOS } from './rotas'
 import Inicio from './telas/inicio'
 import Licoes from './telas/licoes'
 import NaoEncontrada from './telas/naoEncontrada'
 import Oracoes from './telas/oracoes'
+import QuemSomos from './telas/quemSomos'
 
 // Rotas do site. Tudo e publico: nao ha login nem area interna (ver "Site público, sem conta" em
 // docs/decisoes.md). Com poucas telas, todas vao no mesmo arquivo; quando crescerem (as 34
@@ -20,6 +21,7 @@ function App() {
         <Route path={ROTA_INICIO} element={<Inicio />} />
         <Route path={ROTA_LICOES} element={<Licoes />} />
         <Route path={ROTA_ORACOES} element={<Oracoes />} />
+        <Route path={ROTA_QUEM_SOMOS} element={<QuemSomos />} />
         <Route path="*" element={<NaoEncontrada />} />
       </Route>
     </Routes>

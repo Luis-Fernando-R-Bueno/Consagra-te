@@ -88,22 +88,6 @@
   text-underline-offset: 4px;
 }
 
-.rodape__em-breve {
-  color: var(--color-text-muted);
-}
-
-.rodape__em-breve small {
-  margin-left: 4px;
-  padding: 2px 8px;
-  border-radius: var(--raio-pilula);
-  background: var(--color-border);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
 .rodape__base {
   margin-top: clamp(40px, 6vw, 64px);
   padding-block: 24px 32px;

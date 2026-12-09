@@ -1,0 +1,8 @@
+/* Coluna de leitura, como a das oracoes. A primeira secao fica mais perto do topo. */
+.pagina-quem-somos {
+  max-width: calc(820px + 2 * var(--conteudo-margem));
+}
+
+.pagina-quem-somos .cabecalho-tela + .secao-quem-somos {
+  margin-top: clamp(16px, 3vw, 32px);
+}

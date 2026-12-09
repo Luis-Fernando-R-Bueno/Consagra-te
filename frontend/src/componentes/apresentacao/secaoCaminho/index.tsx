@@ -8,7 +8,7 @@ import './styles.css'
 const ATRASO_ENTRE_CARTOES_MS = 120
 
 // Secao "O caminho": o que e a consagracao e os tres passos (ler, rezar e consagrar-se), em
-// cartoes coloridos que sobem um depois do outro ao rolar ate eles.
+// cartoes (fundo cinza e icone vermelho, .cor-cartao) que sobem um depois do outro ao rolar ate eles.
 function SecaoCaminho() {
   return (
     <section className="conteudo secao-caminho" id="caminho" aria-labelledby="secao-caminho-titulo">
@@ -29,13 +29,13 @@ function SecaoCaminho() {
   )
 }
 
-function CartaoPasso({ passo: { titulo, texto, cor, Icone }, numero }: { passo: PassoCaminho; numero: number }) {
+function CartaoPasso({ passo: { titulo, texto, Icone }, numero }: { passo: PassoCaminho; numero: number }) {
   const { referencia, visivel } = useRevelarAoRolar<HTMLLIElement>()
 
   return (
     <li
       ref={referencia}
-      className={`secao-caminho__passo cor-${cor} cartao-sobe${visivel ? '' : ' cartao-sobe--escondido'}`}
+      className={`secao-caminho__passo cor-cartao cartao-sobe${visivel ? '' : ' cartao-sobe--escondido'}`}
       style={{ '--atraso': `${(numero - 1) * ATRASO_ENTRE_CARTOES_MS}ms` } as CSSProperties}
     >
       <span className="secao-caminho__icone" aria-hidden="true">

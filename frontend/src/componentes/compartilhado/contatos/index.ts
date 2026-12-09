@@ -15,7 +15,7 @@ export type Contato = {
 // E-mail do projeto.
 export const EMAIL_CONTATO = '77luisnando@gmail.com'
 
-// Contatos do projeto, os mesmos do Divulga. Usados pelo rodape.
+// Contatos do projeto, os mesmos do Divulga. Usados pelo rodape e pelo cartao do autor em Quem somos.
 export const CONTATOS: Contato[] = [
   {
     rotulo: 'luisnanddo',

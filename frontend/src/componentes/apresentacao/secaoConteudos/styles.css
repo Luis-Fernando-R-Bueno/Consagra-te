@@ -1,6 +1,6 @@
 .secao-conteudos__cartoes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-top: clamp(32px, 5vw, 56px);
 }
@@ -18,48 +18,24 @@
   border-radius: var(--raio-cartao);
   background: var(--cor-fundo);
   text-decoration: none;
-}
-
-/* O cartao com tela sobe um pouco no hover, e a seta vai para o canto. */
-.secao-conteudos__cartao--link {
   transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-.secao-conteudos__cartao--link:hover {
+/* O cartao sobe um pouco no hover. */
+.secao-conteudos__cartao:hover {
   transform: translateY(-6px);
 }
 
-.secao-conteudos__topo {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-}
-
-/* O numero grande em serifa, na cor do cartao. */
+/* O numero grande em serifa, no vermelho do destaque. Com os algarismos alinhados (a Playfair usa,
+   por padrao, os "de texto", que descem abaixo da linha, e o 34 ficava mais baixo que o 8). */
 .secao-conteudos__numero {
+  align-self: flex-start;
   color: var(--cor-destaque);
+  font-variant-numeric: lining-nums;
   font-family: var(--fonte-titulo);
   font-size: clamp(4rem, 8vw, 5.5rem);
   font-weight: 600;
   line-height: 0.9;
-}
-
-.secao-conteudos__icone {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--cor-destaque);
-  color: var(--color-sobre-destaque);
-}
-
-.secao-conteudos__seta {
-  transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.secao-conteudos__cartao--link:hover .secao-conteudos__seta {
-  transform: translate(3px, -3px);
 }
 
 .secao-conteudos__titulo {
@@ -74,16 +50,6 @@
   margin-top: 8px;
   color: var(--color-text-muted);
   text-wrap: pretty;
-}
-
-.secao-conteudos__etiqueta {
-  align-self: flex-start;
-  margin-top: 16px;
-  padding: 4px 12px;
-  border-radius: var(--raio-pilula);
-  background: var(--color-background);
-  font-size: 0.8125rem;
-  font-weight: 600;
 }
 
 @media (max-width: 860px) {
@@ -101,8 +67,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .secao-conteudos__cartao--link,
-  .secao-conteudos__seta {
+  .secao-conteudos__cartao {
     transition: none;
   }
 }

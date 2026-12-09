@@ -47,9 +47,16 @@ Ainda não há lições no site. `TOTAL_LICOES` (`licoes/licoesDados`) guarda qu
 
 | Constante | Conteúdo |
 |---|---|
-| `PASSOS_CAMINHO` | Os três passos da seção "O caminho": `titulo`, `texto`, `cor` (`cinza`, `branco` ou `vermelho`) e `Icone`. |
-| `CONTEUDOS_SITE` | Os três cartões da seção "No site": `titulo`, `texto`, `cor`, `Icone` e, quando há, `numero` (de `TOTAL_LICOES` e de `ORACOES.length`), `destino` (a tela; sem ele, o cartão não é link) e `etiqueta` (ex.: `Em breve`). |
+| `PASSOS_CAMINHO` | Os três passos da seção "O caminho": `titulo`, `texto` e `Icone` (os três cartões têm a mesma cor). |
+| `CONTEUDOS_SITE` | Os dois cartões da seção "No site" (Lições e Orações): `titulo`, `texto`, `numero` (de `TOTAL_LICOES` e de `ORACOES.length`) e `destino` (a tela). |
 | `CITACAO` | A frase da faixa do meio (`frase`) e a fonte dela (`fonte`). |
+
+### Textos de Quem somos (`quemSomos/quemSomosDados`)
+
+| Constante | Conteúdo |
+|---|---|
+| `SECOES_QUEM_SOMOS` | As seções de texto, na ordem: `id` (único, usado no id do título), `titulo`, `paragrafos` e, quando há, `fecho` (a frase final, em destaque). |
+| `AUTOR` | Quem faz o site: `nome`, `iniciais` (no círculo), `papel` e `texto`. |
 
 ## Regras em constantes
 
@@ -57,9 +64,9 @@ Ainda não há lições no site. `TOTAL_LICOES` (`licoes/licoesDados`) guarda qu
 |---|---|---|---|
 | `TOTAL_LICOES` | `34` | `licoes/licoesDados` | Quantas lições a apostila tem (aviso da tela Lições e cartão da página inicial). |
 | `ITENS_MENU` | Início, Lições e Orações | `compartilhado/marcacaoMenu` | Os itens do menu e do rodapé, na ordem. |
-| `CONTATOS` | Instagram (`luisnanddo`) e e-mail | `compartilhado/contatos` | As formas de contato do rodapé, na ordem, com o endereço de cada uma. |
+| `CONTATOS` | Instagram (`luisnanddo`) e e-mail | `compartilhado/contatos` | As formas de contato do rodapé e de Quem somos, na ordem, com o endereço de cada uma. |
 | `EMAIL_CONTATO` | `77luisnando@gmail.com` | `compartilhado/contatos` | O e-mail do contato (link `mailto:`). |
-| `GRUPOS_RODAPE` | Explorar e Saiba mais | `compartilhado/rodape` | Os grupos de links do rodapé; um link sem destino aparece com `em breve`. |
+| `GRUPOS_RODAPE` | Explorar e Saiba mais | `compartilhado/rodape` | Os grupos de links do rodapé (cada link com a sua tela). |
 | `NOME_DO_SITE` | `Consagra-te` | `compartilhado/useTituloPagina` | O nome no título da aba (`Título · Consagra-te`). |
 | `PORTA_DO_SITE` | `5190` | `frontend/vite.config.js` | A porta do `npm run dev`, só do Consagra-te. |
 | `engines.node` | `>=24.15.0` | `package.json` da raiz | A versão do Node que todos os computadores usam; o `npm run dev` avisa quando é anterior. |
@@ -71,6 +78,7 @@ Ainda não há lições no site. `TOTAL_LICOES` (`licoes/licoesDados`) guarda qu
 | `ROTA_INICIO` | `/` | Página inicial (`telas/inicio`) |
 | `ROTA_LICOES` | `/licoes` | Lições (`telas/licoes`) |
 | `ROTA_ORACOES` | `/oracoes` | Orações (`telas/oracoes`); `rotaDaOracao(id)` monta `/oracoes#id` |
+| `ROTA_QUEM_SOMOS` | `/quem-somos` | Quem somos (`telas/quemSomos`), aberta pelo rodapé |
 | — | qualquer outro | Página não encontrada (`telas/naoEncontrada`) |
 
 Âncoras da página inicial: `#caminho`, `#no-site` e `#comece`.
@@ -91,7 +99,7 @@ Em `frontend/src/estilos/global.css`, com os valores do tema escuro do CSS do bi
 | `--color-inverse` / `--color-on-inverse` | `#ffffff` / `#121212` | Botão principal e item atual do menu |
 | `--color-focus` | `#ffffff` | Contorno do foco do teclado |
 | `--color-menu-fundo` | `#121212` a 86% | Fundo do menu fixo, com desfoque |
-| `--color-marca` | `#f04c59` | Itálico dos títulos grandes, círculo da arte da abertura e cartões vermelhos (5:1 com o fundo) |
+| `--color-marca` | `#f04c59` | Itálico dos títulos grandes, círculo da arte da abertura e destaque dos cartões (5:1 com o fundo) |
 | `--color-sobre-destaque` | `#121212` | O ícone sobre o círculo do destaque |
 | `--raio-pilula` / `--raio-cartao` / `--raio-quadro` | `999px` / `24px` / `32px` | Botões e pílulas, cartões, quadros grandes |
 | `--conteudo-largura` / `--conteudo-margem` | `1140px` / `clamp(16px, 4vw, 40px)` | Largura e margem do conteúdo |
@@ -100,7 +108,7 @@ Em `frontend/src/estilos/global.css`, com os valores do tema escuro do CSS do bi
 | `--fonte-base` | `Inter Variable` | Texto do site |
 | `--fonte-leitura` | `Source Serif 4 Variable` | Texto das orações (e das lições) |
 
-As classes `.cor-cinza`, `.cor-branco` e `.cor-vermelho` definem `--cor-destaque` (`--color-border-strong`, `--color-text` e `--color-marca`) e `--cor-fundo` (a superfície `#1c1a1a` misturada com 14% do destaque, por `color-mix`) de cada cartão.
+A classe `.cor-cartao`, a mesma em todos os cartões, define `--cor-fundo` (a superfície `#1c1a1a` misturada com 14% do cinza `#828080`, por `color-mix`) e `--cor-destaque` (o vermelho da marca, no número e no círculo do ícone).
 
 ## Mapa dos módulos
 
@@ -113,6 +121,7 @@ As classes `.cor-cinza`, `.cor-branco` e `.cor-vermelho` definem `--cor-destaque
 | `componentes/apresentacao` | Os textos, as seções, a arte da coroa de estrelas e o aparecer em sequência da página inicial. |
 | `componentes/licoes` | O total de lições e o aviso de lições vazias. |
 | `componentes/oracoes` | Os textos das orações, a lista que abre e fecha e quais estão abertas. |
+| `componentes/quemSomos` | Os textos de Quem somos, as seções de texto e o cartão do autor com os contatos. |
 | `componentes/compartilhado` | Layout, menu (e a regra do item atual), nome do site (`marca`), letras que rolam (`textoQueRola`), rodapé, contatos, ícone do Instagram, topo das telas, pular para o conteúdo, título da aba, revelar ao rolar, rolagem suave e rolagem a cada navegação. |
 | `src/configuracaoTestes.ts` | O que o jsdom não tem, para os testes das telas. |
 | `scripts/preparar.mjs` | O acerto do computador: git, Node e dependências. |
