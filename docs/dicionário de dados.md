@@ -47,7 +47,7 @@ Ainda não há lições no site. `TOTAL_LICOES` (`licoes/licoesDados`) guarda qu
 
 | Constante | Conteúdo |
 |---|---|
-| `PASSOS_CAMINHO` | Os três passos da seção "O caminho": `titulo`, `texto`, `cor` (da paleta expressiva) e `Icone`. |
+| `PASSOS_CAMINHO` | Os três passos da seção "O caminho": `titulo`, `texto`, `cor` (`cinza`, `branco` ou `vermelho`) e `Icone`. |
 | `CONTEUDOS_SITE` | Os três cartões da seção "No site": `titulo`, `texto`, `cor`, `Icone` e, quando há, `numero` (de `TOTAL_LICOES` e de `ORACOES.length`), `destino` (a tela; sem ele, o cartão não é link) e `etiqueta` (ex.: `Em breve`). |
 | `CITACAO` | A frase da faixa do meio (`frase`) e a fonte dela (`fonte`). |
 
@@ -55,8 +55,11 @@ Ainda não há lições no site. `TOTAL_LICOES` (`licoes/licoesDados`) guarda qu
 
 | Constante | Valor | Onde | Para quê |
 |---|---|---|---|
-| `TOTAL_LICOES` | `34` | `licoes/licoesDados` | Quantas lições a apostila tem (selo da tela Lições, aviso e cartão da página inicial). |
+| `TOTAL_LICOES` | `34` | `licoes/licoesDados` | Quantas lições a apostila tem (aviso da tela Lições e cartão da página inicial). |
 | `ITENS_MENU` | Início, Lições e Orações | `compartilhado/marcacaoMenu` | Os itens do menu e do rodapé, na ordem. |
+| `CONTATOS` | Instagram (`luisnanddo`) e e-mail | `compartilhado/contatos` | As formas de contato do rodapé, na ordem, com o endereço de cada uma. |
+| `EMAIL_CONTATO` | `77luisnando@gmail.com` | `compartilhado/contatos` | O e-mail do contato (link `mailto:`). |
+| `GRUPOS_RODAPE` | Explorar e Saiba mais | `compartilhado/rodape` | Os grupos de links do rodapé; um link sem destino aparece com `em breve`. |
 | `NOME_DO_SITE` | `Consagra-te` | `compartilhado/useTituloPagina` | O nome no título da aba (`Título · Consagra-te`). |
 | `PORTA_DO_SITE` | `5190` | `frontend/vite.config.js` | A porta do `npm run dev`, só do Consagra-te. |
 | `engines.node` | `>=24.15.0` | `package.json` da raiz | A versão do Node que todos os computadores usam; o `npm run dev` avisa quando é anterior. |
@@ -74,34 +77,30 @@ Ainda não há lições no site. `TOTAL_LICOES` (`licoes/licoesDados`) guarda qu
 
 ## Variáveis de tema
 
-Em `frontend/src/estilos/global.css`, com os valores do CSS do bible.com.
+Em `frontend/src/estilos/global.css`, com os valores do tema escuro do CSS do bible.com (as versões `dm`, quando há). O tema escuro é o único.
 
 | Variável | Valor | Uso |
 |---|---|---|
-| `--color-background` | `#ffffff` | Fundo da página |
-| `--color-surface-subtle` | `#f6f4f4` | Cartões das orações, selos e hover do menu |
-| `--color-surface-quente` | `#f6efee` | Faixa da citação e fundo da arte da abertura |
-| `--color-text` | `#121212` | Texto principal |
-| `--color-text-muted` | `#636161` | Texto secundário |
-| `--color-border` | `#edebeb` | Bordas e linhas |
-| `--color-border-strong` | `#828080` | Contorno do botão secundário (3:1 com o branco) |
-| `--color-inverse` / `--color-on-inverse` | `#121212` / `#ffffff` | Botão principal, item atual do menu e quadro da chamada |
-| `--color-focus` | `#121212` | Contorno do foco do teclado |
-| `--color-menu-fundo` | branco a 86% | Fundo do menu fixo, com desfoque |
-| `--color-marca` | `#ff3d4d` | Símbolo da marca, ponto dos selos e itálico dos títulos grandes |
-| `--color-azul-10` a `--color-azul-50` | `#e7f2fd` a `#1c2a3b` | Cartões azuis e o círculo da arte |
-| `--color-amarelo-10` / `-30` | `#fef5eb` / `#f19c33` | Cartões amarelos e as estrelas da arte |
-| `--color-roxo-10` / `-30` | `#f2eef3` / `#79518a` | Cartões roxos |
-| `--color-magenta-10` / `-30` | `#f5eaee` / `#992c55` | Cartões magenta |
-| `--color-verde-10` / `-30` | `#eef6f0` / `#57a16c` | Reservado para cartões verdes |
+| `--color-background` | `#121212` | Fundo da página |
+| `--color-surface-subtle` | `#1c1a1a` | Cartões das orações, quadro da chamada, rodapé e hover do menu |
+| `--color-surface-forte` | `#232121` | Faixa da citação e fundo da arte da abertura |
+| `--color-text` | `#ffffff` | Texto principal |
+| `--color-text-muted` | `#bfbdbd` | Texto secundário (10:1 com o fundo) |
+| `--color-border` | `#353333` | Bordas e linhas |
+| `--color-border-strong` | `#828080` | Contorno do botão secundário (3:1 com o fundo) |
+| `--color-inverse` / `--color-on-inverse` | `#ffffff` / `#121212` | Botão principal e item atual do menu |
+| `--color-focus` | `#ffffff` | Contorno do foco do teclado |
+| `--color-menu-fundo` | `#121212` a 86% | Fundo do menu fixo, com desfoque |
+| `--color-marca` | `#f04c59` | Itálico dos títulos grandes, círculo da arte da abertura e cartões vermelhos (5:1 com o fundo) |
+| `--color-sobre-destaque` | `#121212` | O ícone sobre o círculo do destaque |
 | `--raio-pilula` / `--raio-cartao` / `--raio-quadro` | `999px` / `24px` / `32px` | Botões e pílulas, cartões, quadros grandes |
 | `--conteudo-largura` / `--conteudo-margem` | `1140px` / `clamp(16px, 4vw, 40px)` | Largura e margem do conteúdo |
-| `--menu-altura` | `68px` | Altura do menu (e o espaço acima das âncoras) |
-| `--fonte-titulo` | `Instrument Serif` | Títulos grandes, marca, números e citação |
+| `--menu-altura` | `68px` (`104px` até 380px, com o menu em duas linhas) | Altura do menu (e o espaço acima das âncoras) |
+| `--fonte-titulo` | `Playfair Display Variable` | Títulos grandes (seminegrito), nome do site, números e citação |
 | `--fonte-base` | `Inter Variable` | Texto do site |
 | `--fonte-leitura` | `Source Serif 4 Variable` | Texto das orações (e das lições) |
 
-As classes `.cor-azul`, `.cor-amarelo`, `.cor-roxo`, `.cor-magenta` e `.cor-verde` definem `--cor-fundo` (o tom claro) e `--cor-destaque` (o tom médio) de cada cartão.
+As classes `.cor-cinza`, `.cor-branco` e `.cor-vermelho` definem `--cor-destaque` (`--color-border-strong`, `--color-text` e `--color-marca`) e `--cor-fundo` (a superfície `#1c1a1a` misturada com 14% do destaque, por `color-mix`) de cada cartão.
 
 ## Mapa dos módulos
 
@@ -114,7 +113,7 @@ As classes `.cor-azul`, `.cor-amarelo`, `.cor-roxo`, `.cor-magenta` e `.cor-verd
 | `componentes/apresentacao` | Os textos, as seções, a arte da coroa de estrelas e o aparecer em sequência da página inicial. |
 | `componentes/licoes` | O total de lições e o aviso de lições vazias. |
 | `componentes/oracoes` | Os textos das orações, a lista que abre e fecha e quais estão abertas. |
-| `componentes/compartilhado` | Layout, menu (e a regra do item atual), marca, rodapé, topo das telas, pular para o conteúdo, título da aba, revelar ao rolar, rolagem suave e rolagem a cada navegação. |
+| `componentes/compartilhado` | Layout, menu (e a regra do item atual), nome do site (`marca`), letras que rolam (`textoQueRola`), rodapé, contatos, ícone do Instagram, topo das telas, pular para o conteúdo, título da aba, revelar ao rolar, rolagem suave e rolagem a cada navegação. |
 | `src/configuracaoTestes.ts` | O que o jsdom não tem, para os testes das telas. |
 | `scripts/preparar.mjs` | O acerto do computador: git, Node e dependências. |
 | `scripts/dev.mjs` | O acerto e o site no ar (`npm run dev`). |

@@ -1,18 +1,10 @@
-import { Star } from 'lucide-react'
 import './styles.css'
 
-// A marca do site (provisoria, ate o logo ser decidido): uma estrela branca num quadrado vermelho
-// e o nome em serifa. A estrela lembra a coroa de doze estrelas de Nossa Senhora (Ap 12,1), a mesma
-// da abertura da pagina inicial. Usada no menu e no rodape; quem usa da o nome acessivel.
+// O nome do site escrito em serifa, no lugar de um logotipo: o simbolo (a estrela no quadrado
+// vermelho) fica so no icone da aba. Usado no menu e no rodape (ver "Menu com Início, Lições e
+// Orações" em docs/decisoes.md).
 function Marca() {
-  return (
-    <span className="marca" aria-hidden="true">
-      <span className="marca__simbolo">
-        <Star size={18} strokeWidth={0} fill="currentColor" />
-      </span>
-      <span className="marca__nome">Consagra-te</span>
-    </span>
-  )
+  return <span className="marca">Consagra-te</span>
 }
 
 export default Marca

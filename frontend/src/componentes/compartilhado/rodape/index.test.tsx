@@ -1,0 +1,39 @@
+// @vitest-environment jsdom
+import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
+import { EMAIL_CONTATO } from '../contatos'
+import Rodape from '.'
+
+describe('Rodape', () => {
+  it('tem o Explorar com as telas do menu e o Quem somos ainda em breve', () => {
+    render(
+      <MemoryRouter>
+        <Rodape />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('heading', { name: 'Explorar' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Início' })).toHaveAttribute('href', ROTA_INICIO)
+    expect(screen.getByRole('link', { name: 'Lições' })).toHaveAttribute('href', ROTA_LICOES)
+    expect(screen.getByRole('link', { name: 'Orações' })).toHaveAttribute('href', ROTA_ORACOES)
+    expect(screen.getByText(/^Quem somos/)).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Quem somos/ })).toBeNull()
+  })
+
+  it('leva ao Instagram em outra aba e ao e-mail', () => {
+    render(
+      <MemoryRouter>
+        <Rodape />
+      </MemoryRouter>,
+    )
+
+    const instagram = screen.getByRole('link', { name: 'Instagram: luisnanddo' })
+    expect(instagram).toHaveAttribute('href', 'https://instagram.com/luisnanddo')
+    expect(instagram).toHaveAttribute('target', '_blank')
+    expect(screen.getByRole('link', { name: `E-mail: ${EMAIL_CONTATO}` })).toHaveAttribute(
+      'href',
+      `mailto:${EMAIL_CONTATO}`,
+    )
+  })
+})

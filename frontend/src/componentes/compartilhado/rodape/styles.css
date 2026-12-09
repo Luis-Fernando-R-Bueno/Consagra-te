@@ -1,55 +1,135 @@
+/* Rodape como o do Divulga: superficie um pouco mais clara que a pagina, o nome do site e os
+   contatos a esquerda e os grupos de links a direita. */
 .rodape {
   margin-top: clamp(64px, 9vw, 120px);
-  padding-block: 48px 32px;
+  padding-top: clamp(48px, 7vw, 80px);
   border-top: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
 }
 
-.rodape__conteudo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 32px;
+.rodape__grade {
+  display: grid;
+  grid-template-columns: 2fr repeat(2, 1fr);
+  gap: 40px 24px;
 }
 
 .rodape__marca {
-  display: grid;
-  gap: 12px;
+  font-size: 1.75rem;
 }
 
-.rodape__link-marca {
-  justify-self: start;
-  border-radius: 12px;
-  text-decoration: none;
-}
-
-.rodape__frase {
+.rodape__descricao {
+  margin-top: 12px;
+  max-width: 32ch;
   color: var(--color-text-muted);
-  font-family: var(--fonte-titulo);
-  font-size: 1.25rem;
-  font-style: italic;
+}
+
+.rodape__contatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 20px;
+}
+
+/* Como no Divulga: cor mais forte e um leve deslize para a direita no hover. */
+.rodape__contato {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.rodape__contato:hover {
+  color: var(--color-text);
+  transform: translateX(2px);
+}
+
+.rodape__titulo {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .rodape__links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
 }
 
-.rodape__link {
-  font-weight: 600;
+.rodape__links a {
   text-decoration: none;
 }
 
-.rodape__link:hover {
+/* Hover dos links e dos contatos (como no Divulga): o sublinhado sobe de baixo para cima (de 10px
+   ate 4px do texto) e aparece aos poucos. Tambem no foco pelo teclado. */
+.rodape__links a,
+.rodape__contato span {
   text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 10px;
+  transition:
+    text-underline-offset 0.25s cubic-bezier(0.22, 0.61, 0.36, 1),
+    text-decoration-color 0.25s ease;
+}
+
+.rodape__links a:hover,
+.rodape__links a:focus-visible,
+.rodape__contato:hover span,
+.rodape__contato:focus-visible span {
+  text-decoration-color: currentColor;
   text-underline-offset: 4px;
 }
 
-.rodape__direitos {
-  margin-top: 40px;
-  padding-top: 24px;
+.rodape__em-breve {
+  color: var(--color-text-muted);
+}
+
+.rodape__em-breve small {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: var(--raio-pilula);
+  background: var(--color-border);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rodape__base {
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-block: 24px 32px;
   border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
   font-size: 0.875rem;
+}
+
+@media (max-width: 860px) {
+  .rodape__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rodape__sobre {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rodape__contato,
+  .rodape__links a,
+  .rodape__contato span {
+    transition: none;
+  }
+
+  .rodape__contato:hover {
+    transform: none;
+  }
 }

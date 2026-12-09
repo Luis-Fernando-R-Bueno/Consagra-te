@@ -13,8 +13,7 @@
 }
 
 .secao-hero__titulo {
-  margin-top: 24px;
-  font-size: clamp(3rem, 7.4vw, 5.5rem);
+  font-size: clamp(2.75rem, 6.8vw, 5rem);
 }
 
 .secao-hero__descricao {

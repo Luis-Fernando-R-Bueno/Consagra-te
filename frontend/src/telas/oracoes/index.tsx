@@ -16,7 +16,6 @@ function Oracoes() {
   return (
     <div className="conteudo pagina-oracoes">
       <CabecalhoTela
-        selo={`${ORACOES.length} orações`}
         titulo={
           <>
             Orações para <em>cada dia.</em>

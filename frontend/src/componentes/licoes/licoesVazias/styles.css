@@ -14,7 +14,7 @@
   height: 56px;
   border-radius: 50%;
   background: var(--cor-destaque);
-  color: #ffffff;
+  color: var(--color-sobre-destaque);
 }
 
 .licoes-vazias__titulo {

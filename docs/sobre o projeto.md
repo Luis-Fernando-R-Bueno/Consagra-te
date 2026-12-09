@@ -51,7 +51,7 @@ Hoje existem a página inicial, a tela Orações, com 8 orações, e a tela Liç
 - `react-router-dom` 7 para as rotas
 - `lucide-react` para os ícones
 - `lenis` 1.3 para a rolagem suave da página inicial
-- fontes servidas pelo próprio site: `Instrument Serif` (títulos), `Inter` variável (texto) e `Source Serif 4` variável (leitura), pelos pacotes do Fontsource
+- fontes servidas pelo próprio site: `Playfair Display` variável (títulos), `Inter` variável (texto) e `Source Serif 4` variável (leitura), pelos pacotes do Fontsource
 - ESLint 10 com `eslint-plugin-react-hooks` e `eslint-plugin-react-refresh`, lendo o TypeScript pelo parser do Babel (ver `ESLint nos arquivos TypeScript` em `docs/decisoes.md`)
 - Vitest 5, com Testing Library e jsdom para as telas
 - CSS separado por tela e componente, com variáveis de tema em `estilos/global.css`
@@ -69,7 +69,7 @@ Consagra-te/
 │   │   │   ├── apresentacao/   dados, seções e o aparecer em sequência da página inicial
 │   │   │   ├── licoes/         total de lições e o aviso de lições vazias
 │   │   │   ├── oracoes/        textos das orações e a lista que abre e fecha
-│   │   │   └── compartilhado/  layout, menu, marca, rodapé, topo das telas, pular para o conteúdo e hooks de rolagem
+│   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, ícone do Instagram, topo das telas, pular para o conteúdo e hooks de rolagem
 │   │   ├── estilos/            tema e regras globais
 │   │   ├── telas/              inicio, licoes, oracoes e naoEncontrada
 │   │   ├── App.tsx             rotas do site
@@ -106,38 +106,39 @@ Consagra-te/
 
 Inspirado no bible.com (ver `Visual inspirado no bible.com` em `docs/decisoes.md`), com as cores tiradas do CSS do próprio site:
 
-- fundo branco, texto `#121212`, texto secundário `#636161`, bordas `#edebeb` e blocos no cinza quente `#f6f4f4`;
-- o neutro rosado `#f6efee` na faixa da citação e no fundo da arte da abertura;
-- o vermelho da marca `#ff3d4d` só em detalhes: o símbolo da marca, o ponto dos selos e a palavra em itálico dos títulos grandes (texto grande, onde o contraste de 3,3:1 basta);
-- a paleta expressiva (azul, amarelo, roxo e magenta, nos tons claro e médio) nos cartões;
-- botões em pílula de 48px, em negrito: o principal preto, o secundário com contorno;
-- títulos grandes em `Instrument Serif` (48px no celular, até 88px na abertura), com uma palavra em itálico vermelho; títulos de seção em `Inter` negrito; o texto das orações em `Source Serif 4`, grande e com linhas folgadas.
+- **a paleta é só preto, branco, cinza e vermelho**, sem outras cores;
+- **tema escuro como padrão** (o único tema), no estilo do quadro da chamada: fundo `#121212`, texto branco, texto secundário `#bfbdbd`, bordas `#353333` e uma superfície um pouco mais clara (`#1c1a1a`) nos cartões das orações, no quadro da chamada e no rodapé;
+- uma superfície mais forte (`#232121`) na faixa da citação e no fundo da arte da abertura;
+- o vermelho da marca no escuro (`#f04c59`) na palavra em itálico dos títulos grandes, no círculo da arte e no cartão vermelho;
+- os cartões em três tons: cinza, branco e vermelho. A cor fica no número e no círculo do ícone, e o fundo de cada cartão é a superfície tingida com 14% dela;
+- botões em pílula de 48px, em negrito: o principal branco com o texto escuro, o secundário com contorno;
+- títulos grandes em `Playfair Display` seminegrito (44px no celular, até 80px na abertura), com uma palavra em itálico vermelho; o nome do site, os números dos cartões e a citação na mesma serifa; títulos de seção em `Inter` negrito; o texto das orações em `Source Serif 4`, grande e com linhas folgadas.
 
 As variáveis estão em `frontend/src/estilos/global.css` e no `dicionário de dados.md`.
 
 ## Menu e rodapé
 
-- **Menu:** fixo no topo, quase opaco e com o conteúdo passando desfocado por baixo. A marca (`Consagra-te`, com uma estrela branca num quadrado vermelho) à esquerda leva ao início, e os três itens (`Início`, `Lições` e `Orações`) ficam à direita, em pílulas; o da tela aberta fica preto (e também nas subpáginas, como as futuras `/licoes/1`). Até 520px, a marca mostra só o símbolo, e os itens ficam mais justos; não há gaveta.
-- **Rodapé:** a marca com a frase `A Jesus, por Maria.`, os mesmos três links do menu e `© ano Consagra-te`.
+- **Menu:** fixo no topo, quase opaco e com o conteúdo passando desfocado por baixo. O nome `Consagra-te`, escrito em serifa, à esquerda, leva ao início; os três itens (`Início`, `Lições` e `Orações`) ficam no centro da barra, em pílulas; o da tela aberta fica branco (e também nas subpáginas, como as futuras `/licoes/1`). O símbolo (a estrela no quadrado vermelho) fica só no ícone da aba. Não há gaveta no celular: até 640px, o nome fica à esquerda e os itens à direita, mais justos; até 380px, o nome fica em cima e os itens embaixo, centralizados.
+- **Rodapé:** organizado como o do Divulga, na superfície um pouco mais clara. À esquerda, o nome `Consagra-te` em serifa, uma linha sobre o site e os contatos: o Instagram (`luisnanddo`, abre em outra aba) e o e-mail (`77luisnando@gmail.com`), com o ícone de cada um. À direita, os grupos `Explorar` (`Início`, `Lições` e `Orações`) e `Saiba mais` (`Quem somos`, com a etiqueta `em breve`, sem link). Embaixo, `© ano Consagra-te`. No hover, o sublinhado dos links sobe aos poucos, e o contato desliza um pouco para a direita.
 - **Pular para o conteúdo:** o primeiro item do Tab, escondido até receber o foco, leva o foco direto à tela.
 
 ## Página inicial
 
-Longa, de apresentação, no formato da do Divulga. Rolagem suave com a roda do mouse (Lenis, desligada em telas de toque e com menos movimento), e os textos de cada seção (selo, título, frase e botões) sobem um depois do outro quando a seção entra na tela; na abertura, também chegam desfocados. As seções:
+Longa, de apresentação, no formato da do Divulga. Rolagem suave com a roda do mouse (Lenis, desligada em telas de toque e com menos movimento), e os textos de cada seção (título, frase e botões) sobem um depois do outro quando a seção entra na tela; na abertura, também chegam desfocados. As seções:
 
-1. **Abertura:** o selo `Consagração a Nossa Senhora`, o título `A Jesus, por Maria.` (com `por Maria.` em itálico vermelho), a frase sobre o site e os botões `Ver as lições` (preto, com a seta no hover) e `Rezar as orações` (contorno). À direita, a arte: o monograma `M` num círculo azul e a coroa de doze estrelas em volta (Ap 12,1), que acendem uma depois da outra ao abrir. Até 860px, tudo centralizado, com a arte embaixo.
+1. **Abertura:** o título `A Jesus, por Maria.` (com `por Maria.` em itálico vermelho), a frase sobre o site e os botões `Ver as lições` (branco) e `Rezar as orações` (contorno), com as letras que rolam no hover, como nos do topo do Divulga: cada letra sobe e uma cópia dela entra por baixo, uma depois da outra. À direita, a arte: o monograma `M` num círculo vermelho e a coroa de doze estrelas brancas em volta (Ap 12,1), que acendem uma depois da outra ao abrir. Até 860px, tudo centralizado, com a arte embaixo.
 2. **O caminho** (`#caminho`): `Um caminho de preparação, passo a passo.`, o que é a consagração e os três passos (`Ler`, `Rezar` e `Consagrar-se`), em cartões coloridos que sobem um depois do outro.
 3. **No site** (`#no-site`): `Tudo o que a apostila traz, num só lugar.`, com três cartões grandes: `34 Lições` (leva à tela, com a etiqueta `Chegando aos poucos`), `8 Orações` (leva à tela) e `Curiosidades` (`Em breve`, sem link). Os números vêm dos próprios dados.
-4. **Citação:** faixa rosada de borda a borda com `“Fazei tudo o que ele vos disser.”` em serifa itálica grande e a fonte (`Maria, nas bodas de Caná · João 2,5`).
-5. **Chamada** (`#comece`): quadro preto que entra pela esquerda ao rolar até ele, com `Comece hoje, pela oração.`, o convite para rezar enquanto as lições chegam e o botão branco `Ir para as orações`.
+4. **Citação:** faixa na superfície mais forte, de borda a borda, com `“Fazei tudo o que ele vos disser.”` em serifa itálica grande e a fonte (`Maria, nas bodas de Caná · João 2,5`).
+5. **Chamada** (`#comece`): o quadro que é o modelo do tema escuro, na superfície um pouco mais clara e com borda, que entra pela esquerda ao rolar até ele: `Comece hoje, pela oração.` (com `pela oração.` em itálico vermelho), o convite para rezar enquanto as lições chegam e o botão branco `Ir para as orações`.
 
 ## Tela Lições
 
-O topo (`34 lições`, `Uma lição de cada vez.` e a frase) e, enquanto nenhuma lição está no site, o aviso num quadro azul: `As lições estão a caminho.`, que as 34 lições estão sendo digitadas e o botão `Ir para as orações`.
+O topo (`Uma lição de cada vez.` e a frase) e, enquanto nenhuma lição está no site, o aviso num quadro no tom branco dos cartões: `As lições estão a caminho.`, que as 34 lições estão sendo digitadas e o botão `Ir para as orações`.
 
 ## Tela Orações
 
-O topo (`8 orações`, `Orações para cada dia.` e a frase) e a lista das orações, numa coluna de leitura. Cada oração é um cartão cinza com o nome e uma frase; o toque no cartão abre o texto inteiro, em `Source Serif 4`, e o cartão fica branco, com a seta girada. Várias podem ficar abertas ao mesmo tempo. O texto fechado fica fora do Tab e do leitor de tela, e a altura abre e fecha com animação.
+O topo (`Orações para cada dia.` e a frase) e a lista das orações, numa coluna de leitura. Cada oração é um cartão na superfície um pouco mais clara, com o nome e uma frase; o toque no cartão abre o texto inteiro, em `Source Serif 4`, e o cartão passa para o fundo da página, com borda e a seta girada. Várias podem ficar abertas ao mesmo tempo. O texto fechado fica fora do Tab e do leitor de tela, e a altura abre e fecha com animação.
 
 A ancora do endereço abre a oração dela e rola até ela, abaixo do menu (ex.: `/oracoes#ave-maria`), para as lições poderem apontar para uma oração.
 
@@ -193,6 +194,6 @@ No PowerShell, se a política de execução bloquear o `npm`, use `npm.cmd` (ex.
 ## Testes
 
 - `npm run test`, na raiz, roda os testes do frontend (Vitest) e os dos scripts (`node --test scripts/*.test.mjs`).
-- Frontend: o título da aba, a marcação do item do menu, os dados das orações (ids únicos e que servem de âncora, todas terminando em `Amém.`), a lista das orações (fechadas no começo, abrir e fechar uma sem mexer nas outras, a da âncora já aberta), a tela Lições vazia e a página não encontrada.
+- Frontend: o título da aba, a marcação do item do menu, os dados das orações (ids únicos e que servem de âncora, todas terminando em `Amém.`), a lista das orações (fechadas no começo, abrir e fechar uma sem mexer nas outras, a da âncora já aberta), a tela Lições vazia, as letras que rolam (o leitor de tela ouve a frase inteira), o rodapé (os links do Explorar, `Quem somos` ainda sem link, o Instagram em outra aba e o e-mail) e a página não encontrada.
 - Scripts: a comparação da versão do Node, a quebra de linha do `package-lock` e o aviso do git.
 - A página inicial (rolagem suave, animações e a arte) é conferida no navegador.

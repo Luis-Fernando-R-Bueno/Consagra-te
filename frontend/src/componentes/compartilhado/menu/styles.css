@@ -8,16 +8,20 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+/* Tres colunas: o nome a esquerda, os itens no centro da barra (e nao no centro do espaco que
+   sobra) e uma coluna vazia do mesmo tamanho a direita. */
 .menu__barra {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
   min-height: var(--menu-altura);
 }
 
 .menu__marca {
-  border-radius: 12px;
+  justify-self: start;
+  border-radius: 8px;
+  font-size: 1.5rem;
   text-decoration: none;
 }
 
@@ -27,7 +31,7 @@
 }
 
 .menu__item {
-  padding: 10px 16px;
+  padding: 10px 18px;
   border-radius: var(--raio-pilula);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -40,22 +44,23 @@
   background: var(--color-surface-subtle);
 }
 
-/* Item da tela aberta: preto, como o botao principal. */
+/* Item da tela aberta: branco com o texto escuro, como o botao principal. */
 .menu__item--atual,
 .menu__item--atual:hover {
   background: var(--color-inverse);
   color: var(--color-on-inverse);
 }
 
-/* Celular: a marca mostra so o simbolo (o nome continua para o leitor de tela, pelo aria-label do
-   link), e os itens ficam mais justos, para os tres caberem. */
-@media (max-width: 520px) {
+/* Celular: o nome a esquerda e os itens a direita, mais justos. */
+@media (max-width: 640px) {
   .menu__barra {
-    gap: 8px;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 12px;
   }
 
-  .menu .marca__nome {
-    display: none;
+  .menu__marca {
+    font-size: 1.25rem;
   }
 
   .menu__navegacao {
@@ -63,8 +68,24 @@
   }
 
   .menu__item {
-    padding: 9px 12px;
+    padding: 8px 12px;
     font-size: 0.875rem;
+  }
+}
+
+/* Celular muito estreito: o nome em cima e os itens embaixo, centralizados (o menu fica mais
+   alto, e --menu-altura acompanha, no CSS global). */
+@media (max-width: 380px) {
+  .menu__barra {
+    grid-template-columns: auto;
+    justify-content: center;
+    justify-items: center;
+    align-content: center;
+    gap: 8px;
+  }
+
+  .menu__marca {
+    justify-self: center;
   }
 }
 

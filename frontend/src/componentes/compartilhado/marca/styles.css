@@ -1,22 +1,8 @@
+/* O tamanho vem de quem usa (menu e rodape). */
 .marca {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  white-space: nowrap;
-}
-
-.marca__simbolo {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--color-marca);
-  color: #ffffff;
-}
-
-.marca__nome {
   font-family: var(--fonte-titulo);
-  font-size: 1.625rem;
+  font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }

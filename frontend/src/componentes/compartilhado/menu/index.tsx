@@ -4,16 +4,16 @@ import Marca from '../marca'
 import { ITENS_MENU, marcacaoDoItem } from '../marcacaoMenu'
 import './styles.css'
 
-// Menu fixo no topo, o mais simples possivel: a marca a esquerda e os tres itens (Inicio, Licoes e
-// Oracoes) a direita, em pilulas. O item da tela aberta fica preto. Com tres itens curtos, nao ha
-// gaveta no celular: no estreito, a marca mostra so o simbolo e os itens ficam mais justos.
+// Menu fixo no topo, o mais simples possivel: o nome do site a esquerda (leva ao inicio) e os tres
+// itens (Inicio, Licoes e Oracoes) no centro, em pilulas. O item da tela aberta fica branco. Sem o
+// simbolo, que fica so no icone da aba (ver "Menu com Início, Lições e Orações" em docs/decisoes.md).
 function Menu() {
   const { pathname } = useLocation()
 
   return (
     <header className="menu">
       <div className="conteudo menu__barra">
-        <Link className="menu__marca" to={ROTA_INICIO} aria-label="Consagra-te, início">
+        <Link className="menu__marca" to={ROTA_INICIO}>
           <Marca />
         </Link>
 

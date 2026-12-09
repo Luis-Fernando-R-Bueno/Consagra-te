@@ -4,8 +4,8 @@ import { ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
 import { TOTAL_LICOES } from '../../licoes/licoesDados'
 import { ORACOES } from '../../oracoes/oracoesDados'
 
-// Cores da paleta expressiva (classes .cor-* do CSS global).
-export type CorCartao = 'azul' | 'roxo' | 'amarelo' | 'verde' | 'magenta'
+// Cores dos cartoes, so na paleta do site (classes .cor-* do CSS global).
+export type CorCartao = 'cinza' | 'branco' | 'vermelho'
 
 export type PassoCaminho = {
   titulo: string
@@ -14,24 +14,24 @@ export type PassoCaminho = {
   Icone: LucideIcon
 }
 
-// Os tres passos da consagracao, na secao "O caminho".
+// Os tres passos da consagracao, na secao "O caminho", do cinza ao vermelho (o ponto alto).
 export const PASSOS_CAMINHO: PassoCaminho[] = [
   {
     titulo: 'Ler',
     texto: 'Cada lição da apostila traz um tema para meditar. Uma de cada vez, sem pressa.',
-    cor: 'azul',
+    cor: 'cinza',
     Icone: BookOpen,
   },
   {
     titulo: 'Rezar',
     texto: 'As orações acompanham cada dia do caminho e ficam sempre à mão, no celular.',
-    cor: 'amarelo',
+    cor: 'branco',
     Icone: Flame,
   },
   {
     titulo: 'Consagrar-se',
     texto: 'No fim da preparação, o ato de consagração: a entrega de tudo nas mãos de Maria.',
-    cor: 'magenta',
+    cor: 'vermelho',
     Icone: Heart,
   },
 ]
@@ -54,7 +54,7 @@ export const CONTEUDOS_SITE: ConteudoSite[] = [
   {
     titulo: 'Lições',
     texto: 'O caminho inteiro da consagração, na ordem da apostila.',
-    cor: 'azul',
+    cor: 'branco',
     numero: TOTAL_LICOES,
     Icone: BookOpen,
     destino: ROTA_LICOES,
@@ -63,7 +63,7 @@ export const CONTEUDOS_SITE: ConteudoSite[] = [
   {
     titulo: 'Orações',
     texto: 'Do Sinal da Cruz à consagração de cada dia, prontas para rezar.',
-    cor: 'amarelo',
+    cor: 'vermelho',
     numero: ORACOES.length,
     Icone: Flame,
     destino: ROTA_ORACOES,
@@ -71,7 +71,7 @@ export const CONTEUDOS_SITE: ConteudoSite[] = [
   {
     titulo: 'Curiosidades',
     texto: 'Histórias e detalhes sobre Nossa Senhora e a consagração.',
-    cor: 'roxo',
+    cor: 'cinza',
     Icone: Sparkles,
     etiqueta: 'Em breve',
   },

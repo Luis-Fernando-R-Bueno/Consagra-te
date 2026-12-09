@@ -7,7 +7,7 @@ import './styles.css'
 const QUANTAS_ESTRELAS = 12
 
 // Arte da abertura, no lugar das ilustracoes do bible.com: o monograma de Maria (M) num circulo
-// azul e a coroa de doze estrelas em volta, que acendem uma depois da outra ao abrir a pagina.
+// vermelho e a coroa de doze estrelas em volta, que acendem uma depois da outra ao abrir a pagina.
 // So decoracao: fica fora do leitor de tela.
 function CoroaEstrelas() {
   return (

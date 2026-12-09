@@ -8,7 +8,7 @@ import './styles.css'
 // oracoes ja podem ser rezadas.
 function LicoesVazias() {
   return (
-    <section className="licoes-vazias cor-azul" aria-labelledby="licoes-vazias-titulo">
+    <section className="licoes-vazias cor-branco" aria-labelledby="licoes-vazias-titulo">
       <span className="licoes-vazias__icone" aria-hidden="true">
         <BookOpen size={28} strokeWidth={2} />
       </span>

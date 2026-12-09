@@ -21,7 +21,7 @@
   height: 52px;
   border-radius: 50%;
   background: var(--cor-destaque);
-  color: #ffffff;
+  color: var(--color-sobre-destaque);
 }
 
 .secao-caminho__titulo {

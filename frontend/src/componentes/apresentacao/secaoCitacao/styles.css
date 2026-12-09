@@ -1,6 +1,6 @@
 .secao-citacao {
   padding-block: clamp(72px, 12vw, 160px);
-  background: var(--color-surface-quente);
+  background: var(--color-surface-forte);
 }
 
 .secao-citacao__figura {
@@ -15,7 +15,8 @@
   font-family: var(--fonte-titulo);
   font-size: clamp(2.5rem, 7vw, 5.5rem);
   font-style: italic;
-  line-height: 1.05;
+  font-weight: 500;
+  line-height: 1.1;
   text-wrap: balance;
 }
 

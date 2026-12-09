@@ -39,13 +39,13 @@ Já existem `/` (página inicial), `/licoes` (vazia) e `/oracoes`. Faltam, a con
 
 - `/licoes/:numero` (cada lição, com a anterior e a seguinte), e a lista em `/licoes`;
 - `/curiosidades`;
-- `/sobre` (de onde vem o conteúdo, a fonte da apostila e o autor do site).
+- `/quem-somos` (quem faz o site, de onde vem o conteúdo e a fonte da apostila): o rodapé já mostra `Quem somos` com a etiqueta `em breve` (ver `Rodapé como o do Divulga` em `docs/decisoes.md`).
 
 ## Identidade visual
 
 As cores e as fontes estão decididas (ver `Visual inspirado no bible.com` em `docs/decisoes.md`). Faltam:
 
-- o logo definitivo (hoje, uma estrela branca num quadrado vermelho, também no ícone da aba);
+- o símbolo definitivo do ícone da aba (hoje, uma estrela branca num quadrado vermelho, provisória); o menu e o rodapé mostram só o nome escrito (ver `Menu com Início, Lições e Orações` em `docs/decisoes.md`);
 - a imagem da prévia ao compartilhar no WhatsApp (1200 × 630), com o endereço completo do site publicado;
 - os ícones para o celular (`apple-touch-icon` e o manifesto), se o site for instalado na tela inicial.
 
@@ -68,4 +68,5 @@ As cores e as fontes estão decididas (ver `Visual inspirado no bible.com` em `d
 2. A primeira lição digitada, que define o formato das lições, a tela de cada uma e a lista.
 3. Os direitos sobre o texto da apostila, antes de publicar as lições.
 4. O andamento da consagração, se for decidido.
-5. O logo, a prévia ao compartilhar e, com as lições no site, tirar o `noindex`.
+5. A página Quem somos.
+6. O símbolo da aba, a prévia ao compartilhar e, com as lições no site, tirar o `noindex`.

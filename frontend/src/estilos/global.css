@@ -1,43 +1,32 @@
-/* Cores e fontes inspiradas no bible.com (ver "Visual inspirado no bible.com" em docs/decisoes.md):
-   fundo branco, texto quase preto, cinzas quentes, o vermelho da marca nos detalhes e a paleta
-   "expressiva" (azul, roxo, amarelo...) nos cartoes. Os valores sao os do CSS do proprio site. */
+/* Cores e fontes inspiradas no bible.com, no tema escuro dele (ver "Visual inspirado no bible.com"
+   e "Tema escuro como padrão" em docs/decisoes.md). A paleta do site e so preto, branco, cinza e
+   vermelho (ver "Paleta em preto, branco, cinza e vermelho"). Os valores sao os do CSS do bible.com
+   (as versoes "dm", de dark mode, quando ha). */
 :root {
-  --color-background: #ffffff;
-  /* Cinza quente bem claro (fundos de blocos) e o neutro rosado (faixas de destaque). */
-  --color-surface-subtle: #f6f4f4;
-  --color-surface-quente: #f6efee;
-  --color-text: #121212;
-  --color-text-muted: #636161;
-  --color-border: #edebeb;
-  /* Borda de campos e botoes de contorno: contraste minimo de 3:1 com o branco. */
+  --color-background: #121212;
+  /* Superficie um pouco mais clara que o fundo (cartoes das oracoes, rodape, quadro da chamada) e
+     uma mais forte (faixa da citacao e disco da arte da abertura). */
+  --color-surface-subtle: #1c1a1a;
+  --color-surface-forte: #232121;
+  --color-text: #ffffff;
+  /* Texto secundario: contraste de 10:1 com o fundo. */
+  --color-text-muted: #bfbdbd;
+  --color-border: #353333;
+  /* Borda de campos e botoes de contorno: contraste minimo de 3:1 com o fundo. */
   --color-border-strong: #828080;
-  --color-inverse: #121212;
-  --color-on-inverse: #ffffff;
-  --color-on-inverse-muted: rgba(255, 255, 255, 0.72);
-  --color-focus: #121212;
+  /* O "inverso" e o branco: o botao principal e o item atual do menu, com o texto escuro. */
+  --color-inverse: #ffffff;
+  --color-on-inverse: #121212;
+  --color-focus: #ffffff;
   /* Fundo do menu fixo, quase opaco, para o conteudo passar desfocado por baixo. */
-  --color-menu-fundo: rgba(255, 255, 255, 0.86);
+  --color-menu-fundo: rgba(18, 18, 18, 0.86);
 
-  /* Vermelho da marca: contraste de 3,3:1 com o branco, entao so em detalhes, icones e textos
-     grandes (titulos), nunca em texto corrido. */
-  --color-marca: #ff3d4d;
-  --color-marca-forte: #e23c49;
+  /* Vermelho da marca no tema escuro (o "brand-red-dm" do bible.com): contraste de 5:1 com o
+     fundo. Fica nos detalhes e no italico dos titulos grandes. */
+  --color-marca: #f04c59;
 
-  /* Paleta expressiva: o tom claro (10) e o fundo dos cartoes; o medio (30) e o escuro (40, 50),
-     os destaques. O texto sobre o tom claro e sempre o --color-text. */
-  --color-azul-10: #e7f2fd;
-  --color-azul-30: #3d79c2;
-  --color-azul-40: #29537a;
-  --color-azul-50: #1c2a3b;
-  --color-roxo-10: #f2eef3;
-  --color-roxo-30: #79518a;
-  --color-amarelo-10: #fef5eb;
-  --color-amarelo-30: #f19c33;
-  --color-amarelo-claro: #ffc24a;
-  --color-verde-10: #eef6f0;
-  --color-verde-30: #57a16c;
-  --color-magenta-10: #f5eaee;
-  --color-magenta-30: #992c55;
+  /* O icone sobre o circulo de destaque dos cartoes (branco, cinza ou vermelho) e escuro. */
+  --color-sobre-destaque: #121212;
 
   --raio-pilula: 999px;
   --raio-cartao: 24px;
@@ -46,13 +35,21 @@
   --conteudo-margem: clamp(16px, 4vw, 40px);
   --menu-altura: 68px;
 
-  /* Titulos (no lugar da IvyPresto do bible.com), texto do site (no lugar da Aktiv Grotesk) e
+  /* Titulos (no lugar da IvyPresto do bible.com, com pesos para ficarem mais encorpados), texto do
+     site (no lugar da Aktiv Grotesk) e
      leitura (a mesma Source Serif 4 do bible.com), servidas pelo proprio site (ver main.tsx). */
-  --fonte-titulo: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --fonte-titulo: 'Playfair Display Variable', Georgia, 'Times New Roman', serif;
   --fonte-base: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --fonte-leitura: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
 
-  color-scheme: light;
+  color-scheme: dark;
+}
+
+/* Celular muito estreito: o menu fica em duas linhas (o nome em cima e os itens embaixo). */
+@media (max-width: 380px) {
+  :root {
+    --menu-altura: 104px;
+  }
 }
 
 *,
@@ -136,14 +133,15 @@ button {
   padding-inline: var(--conteudo-margem);
 }
 
-/* Titulo grande de tela e de secao em serifa, no tamanho do bible.com (48px no celular, 72px no
-   computador). A palavra em italico (<em>) fica em vermelho, so nos titulos grandes. */
+/* Titulo grande de tela e de secao em serifa encorpada (seminegrito), perto do tamanho do bible.com
+   (44px no celular, 68px no computador). A palavra em italico (<em>) fica em vermelho, como no
+   quadro da chamada. */
 .titulo-grande {
   font-family: var(--fonte-titulo);
-  font-size: clamp(3rem, 6.4vw, 4.5rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.75rem, 6vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -169,27 +167,8 @@ button {
   text-wrap: pretty;
 }
 
-/* Etiqueta pequena acima dos titulos. */
-.selo {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: var(--raio-pilula);
-  background: var(--color-surface-subtle);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.selo::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-marca);
-}
-
-/* Botoes em pilula, como os do bible.com (48px de altura, negrito). */
+/* Botoes em pilula, como os do bible.com (48px de altura, negrito): o principal branco com o texto
+   escuro, o secundario com contorno. */
 .botao {
   display: inline-flex;
   align-items: center;
@@ -264,33 +243,27 @@ button {
   transform: translate(0, -50%);
 }
 
-/* Cores dos cartoes: o fundo claro e o destaque de cada tom da paleta expressiva. */
-.cor-azul {
-  --cor-fundo: var(--color-azul-10);
-  --cor-destaque: var(--color-azul-30);
+/* Cores dos cartoes, so na paleta do site: o destaque (numero e circulo do icone) e o fundo, a
+   superficie escura tingida com 14% dele. Do mais claro ao mais forte: cinza, branco e vermelho. */
+.cor-cinza,
+.cor-branco,
+.cor-vermelho {
+  --cor-fundo: color-mix(in srgb, var(--cor-destaque) 14%, var(--color-surface-subtle));
 }
 
-.cor-roxo {
-  --cor-fundo: var(--color-roxo-10);
-  --cor-destaque: var(--color-roxo-30);
+.cor-cinza {
+  --cor-destaque: var(--color-border-strong);
 }
 
-.cor-amarelo {
-  --cor-fundo: var(--color-amarelo-10);
-  --cor-destaque: var(--color-amarelo-30);
+.cor-branco {
+  --cor-destaque: var(--color-text);
 }
 
-.cor-verde {
-  --cor-fundo: var(--color-verde-10);
-  --cor-destaque: var(--color-verde-30);
+.cor-vermelho {
+  --cor-destaque: var(--color-marca);
 }
 
-.cor-magenta {
-  --cor-fundo: var(--color-magenta-10);
-  --cor-destaque: var(--color-magenta-30);
-}
-
-/* Quadro escuro que entra pela esquerda ao rolar ate ele (como no Divulga). Antes de entrar na
+/* Quadro que entra pela esquerda ao rolar ate ele (como no Divulga). Antes de entrar na
    tela: deslocado para a esquerda, do tamanho do proprio quadro, e transparente. A secao parada em
    volta e que e observada (useRevelarAoRolar), porque o quadro deslocado nunca seria detectado. */
 .quadro-entra {

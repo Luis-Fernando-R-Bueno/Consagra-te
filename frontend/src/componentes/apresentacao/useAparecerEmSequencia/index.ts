@@ -3,14 +3,13 @@ import type { RefObject } from 'react'
 import './styles.css'
 
 // Aparecimento em sequencia (como no Divulga): quando uma secao da pagina inicial entra na tela, os
-// textos dela (selo, titulo, descricao e botoes) sobem um depois do outro, em vez de estarem ali
+// textos dela (titulo, descricao e botoes) sobem um depois do outro, em vez de estarem ali
 // parados. A abertura faz isso ao abrir a pagina e, so nela, o texto tambem chega desfocado.
 //
 // Fora daqui: os cartoes (sobem sozinhos, com useRevelarAoRolar) e o quadro do fim (entra pela
 // esquerda). Com "menos movimento" ligado no sistema, nada muda: tudo aparece parado.
 
 const SELETOR_TEXTOS = [
-  '.secao-hero__selo',
   '.secao-hero__titulo',
   '.secao-hero__descricao',
   '.secao-hero__acoes',

@@ -41,20 +41,56 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 
 ### Menu com Início, Lições e Orações
 
-- **Decisão:** um menu "extremamente básico", fixo no topo: a marca e três itens (`Início`, `Lições` e `Orações`), o da tela aberta em preto. O rodapé repete os três.
-- **Por quê:** pedido do usuário ("um menu extremamente básico com a tela inicial, lições e orações").
-- **Escolhas da implementação:** sem gaveta no celular, como a do Divulga: com três itens curtos, eles cabem na barra até 320px, com a marca mostrando só o símbolo até 520px.
+- **Decisão:** um menu "extremamente básico", fixo no topo: o nome `Consagra-te`, só escrito, à esquerda, e três itens (`Início`, `Lições` e `Orações`) no centro, o da tela aberta em branco. O símbolo do site (a estrela no quadrado vermelho) fica só no ícone da aba.
+- **Por quê:** pedido do usuário ("um menu extremamente básico com a tela inicial, lições e orações"; "Centralize as opções de tela no menu"; "Remova o logo tipo, deixe apenas na guia"; "Eu pedi para tirar a logo, mas era para manter a parte escrita Consagra-te").
+- **Descartado:**
+  - o símbolo com o nome à esquerda e os itens à direita, a primeira versão: o usuário pediu os itens no centro e o símbolo só na aba;
+  - o menu só com os itens, sem o nome: o pedido era tirar só o símbolo, e não o nome escrito.
+- **Escolhas da implementação:**
+  - os itens ficam no centro da barra inteira, e não no centro do espaço ao lado do nome;
+  - sem gaveta no celular, como a do Divulga: até 640px, o nome fica à esquerda e os itens à direita, mais justos; até 380px, onde as duas coisas não cabem numa linha, o nome fica em cima e os itens embaixo.
+- **Data:** 09/12/2026.
+
+### Rodapé como o do Divulga
+
+- **Decisão:** o rodapé segue o do Divulga: à esquerda, o nome do site, uma linha sobre ele e as formas de contato (Instagram e e-mail); à direita, os grupos `Explorar` (as três telas) e `Saiba mais` (`Quem somos`); embaixo, `© ano Consagra-te`.
+- **Por quê:** pedido do usuário ("Organize o rodapé igual do Divulga, com explorar, quem somos e as formas de contato (email e instagram)").
+- **Escolhas da implementação:**
+  - no lugar do logotipo do Divulga entra o nome `Consagra-te` escrito, o mesmo do menu;
+  - os contatos são o Instagram `luisnanddo` (abre em outra aba) e o e-mail `77luisnando@gmail.com`; o `lucide-react` não tem ícones de marcas, então o do Instagram é desenhado no mesmo traço dos outros ícones (`compartilhado/iconeInstagram`);
+  - a página `Quem somos` ainda não existe: o item aparece com a etiqueta `em breve`, sem link, em vez de levar a uma página vazia;
+  - o grupo `Suporte` do Divulga ficou de fora: o pedido citou só explorar, quem somos e os contatos.
+- **Em aberto:** o texto e a página `Quem somos` (ver `Telas que faltam` em `docs/ideias.md`).
 - **Data:** 09/12/2026.
 
 ### Página inicial no formato do Divulga
 
-- **Decisão:** a página inicial é longa e de apresentação, com a mesma mecânica da do Divulga: o menu fixo com desfoque, os textos de cada seção subindo em sequência (desfocados na abertura), os cartões que sobem ao rolar, o quadro escuro que entra pela esquerda, a rolagem suave com a roda do mouse (Lenis) e o botão com a seta no hover. As seções: a abertura, `O caminho`, `No site`, a citação e a chamada (ver `Página inicial` em `docs/sobre o projeto.md`).
+- **Decisão:** a página inicial é longa e de apresentação, com a mesma mecânica da do Divulga: o menu fixo com desfoque, os textos de cada seção subindo em sequência (desfocados na abertura), os cartões que sobem ao rolar, o quadro escuro que entra pela esquerda, a rolagem suave com a roda do mouse (Lenis), as letras que rolam nos botões do topo (ver `Letras que rolam nos botões`) e o botão com a seta no hover nos outros. As seções: a abertura, `O caminho`, `No site`, a citação e a chamada (ver `Página inicial` em `docs/sobre o projeto.md`).
 - **Por quê:** pedido do usuário ("uma página inicial de apresentação como a do Divulga (menu, seções e mecânica de css)"; "A tela inicial é longa e de apresentação").
 - **Escolhas da implementação:**
-  - a arte da abertura, no lugar das ilustrações do bible.com, é feita só com CSS: o monograma `M` num círculo azul e a coroa de doze estrelas (Ap 12,1), que acendem uma a uma ao abrir. Não depende de imagem, que o projeto ainda não tem;
+  - a arte da abertura, no lugar das ilustrações do bible.com, é feita só com CSS: o monograma `M` num círculo vermelho e a coroa de doze estrelas brancas (Ap 12,1), que acendem uma a uma ao abrir. Não depende de imagem, que o projeto ainda não tem;
   - os textos são escritos sobre a consagração em geral, sem citar o conteúdo da apostila, que ainda não foi digitado;
   - a citação do meio é `Fazei tudo o que ele vos disser.` (Jo 2,5), a frase de Maria em Caná;
   - todo movimento para com o `menos movimento` do sistema, e a rolagem suave fica desligada em telas de toque, como no Divulga.
+- **Data:** 09/12/2026.
+
+### Letras que rolam nos botões
+
+- **Decisão:** nos dois botões do topo da página inicial (`Ver as lições` e `Rezar as orações`), as letras "rolam" no hover e no foco pelo teclado, como nos botões do topo do Divulga: cada letra sobe uma linha, e uma cópia dela entra por baixo, uma letra depois da outra, da esquerda para a direita.
+- **Por quê:** pedido do usuário ("Mude o css dos botões ... para o efeito de rolagem de texto igual tem no Divulga").
+- **Descartado:** a seta que aparecia no hover do `Ver as lições`: o efeito das letras entrou no lugar dela.
+- **Escolhas da implementação:**
+  - o mesmo componente do Divulga, `compartilhado/textoQueRola`, com os mesmos tempos (`0,9s` por letra e `15ms` de espera entre uma e a seguinte);
+  - o leitor de tela ouve a frase inteira, e não letra por letra;
+  - só com mouse (no toque, o hover ficaria preso depois do toque) e desligado para quem pede menos movimento;
+  - os outros botões (`Ir para as orações`, na chamada e na tela Lições) continuam com a seta no hover: o pedido foi para os dois do topo.
+- **Data:** 09/12/2026.
+
+### Títulos sem selo
+
+- **Decisão:** os títulos não têm o selo (a etiqueta pequena com o ponto vermelho) acima deles: saíram o `Consagração a Nossa Senhora` da abertura, o `34 lições` da tela Lições e o `8 orações` da tela Orações.
+- **Por quê:** pedido do usuário ("Remova 'Consagração a Nossa Senhora', '34 lições' e '8 orações'").
+- **Escolhas da implementação:** eram os únicos selos do site, então o estilo deles saiu também. Os números dos cartões da seção `No site` (`34` e `8`) continuam.
 - **Data:** 09/12/2026.
 
 ### Orações que abrem e fecham
@@ -79,15 +115,41 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 
 ### Visual inspirado no bible.com
 
-- **Decisão:** as cores e as fontes seguem o bible.com: fundo branco, texto quase preto (`#121212`), cinzas quentes, o vermelho da marca (`#ff3d4d`) e a paleta "expressiva" (azul, amarelo, roxo e magenta) nos cartões; títulos grandes em serifa com uma palavra em itálico, títulos de seção em sans negrito, o texto de leitura em `Source Serif 4` e botões em pílula.
+- **Decisão:** as cores e as fontes seguem o bible.com, no tema escuro dele (ver `Tema escuro como padrão`) e só com os cinzas, o branco e o vermelho da marca dele (ver `Paleta em preto, branco, cinza e vermelho`); títulos grandes em serifa encorpada com uma palavra em itálico, títulos de seção em sans negrito, o texto de leitura em `Source Serif 4` e botões em pílula.
 - **Por quê:** pedido do usuário ("Quero fazer as páginas baseado nesse site https://www.bible.com/pt (paleta de cores e fontes)").
 - **Escolhas da implementação:**
   - as cores são as do CSS do próprio bible.com (lido em 09/12/2026), com os mesmos tons, e não aproximações;
-  - o bible.com usa fontes pagas da Adobe (a `IvyPresto Headline` nos títulos e a `Aktiv Grotesk` no texto). No lugar delas entram fontes livres parecidas: a `Instrument Serif`, uma serifa de títulos com itálico, e a `Inter`, uma sans do mesmo estilo. A `Source Serif 4`, que o bible.com usa no texto bíblico, é livre e é a mesma. As três são servidas pelo próprio site (Fontsource), sem acessar o Google;
-  - o vermelho da marca tem contraste de 3,3:1 com o branco: fica só em detalhes e em texto grande (o itálico dos títulos), nunca em texto corrido nem em botões, que são pretos ou de contorno, como os principais do bible.com;
+  - o bible.com usa fontes pagas da Adobe (a `IvyPresto Headline` nos títulos e a `Aktiv Grotesk` no texto). No lugar delas entram fontes livres parecidas: a `Playfair Display`, uma serifa de títulos de alto contraste, com itálico e todos os pesos, e a `Inter`, uma sans do mesmo estilo. A `Source Serif 4`, que o bible.com usa no texto bíblico, é livre e é a mesma. As três são servidas pelo próprio site (Fontsource), sem acessar o Google;
+  - os títulos grandes ficam em seminegrito (`600`), para ficarem mais encorpados;
+  - o vermelho da marca fica no itálico dos títulos grandes, na arte da abertura e nos cartões vermelhos, nunca em texto corrido nem em botões, que são brancos ou de contorno, como os principais do bible.com no escuro;
   - só as cores e as fontes vêm do bible.com: o nome, o logo, as ilustrações e os textos dele não são usados;
-  - a marca do site é provisória: uma estrela branca num quadrado vermelho, também usada como ícone da aba (`favicon.svg`).
-- **Em aberto:** o logo definitivo e a imagem da prévia ao compartilhar (ver `Identidade visual` em `docs/ideias.md`).
+  - o símbolo do site é provisório: uma estrela branca num quadrado vermelho, só no ícone da aba (`favicon.svg`).
+- **Descartado:** a `Instrument Serif` nos títulos, a primeira versão: só tem o peso normal, e os títulos ficavam finos. O usuário pediu os títulos "mais volumosos".
+- **Em aberto:** o símbolo definitivo e a imagem da prévia ao compartilhar (ver `Identidade visual` em `docs/ideias.md`).
+- **Data:** 09/12/2026.
+
+### Tema escuro como padrão
+
+- **Decisão:** o site tem só o tema escuro, no estilo do quadro da chamada da página inicial (`Comece hoje, pela oração.`): fundo `#121212`, texto branco, texto secundário cinza-claro, o itálico vermelho nos títulos e o botão branco em pílula.
+- **Por quê:** pedido do usuário ("Deixe em tema escuro padrão"), que apontou o quadro da chamada como "o estilo perfeito".
+- **Descartado:**
+  - o tema claro do bible.com (fundo branco, com o quadro da chamada preto), a primeira versão: trocado pelo escuro a pedido do usuário;
+- **Escolhas da implementação:**
+  - os valores são os do modo escuro do CSS do bible.com (as versões `dm`): `#121212` no fundo, `#1c1a1a` na superfície, `#232121` na superfície mais forte, `#bfbdbd` no texto secundário e o vermelho `#f04c59`, que tem 5:1 de contraste com o fundo;
+  - o quadro da chamada, que já era escuro, ganhou a superfície um pouco mais clara e uma borda, para continuar se destacando do fundo.
+- **Data:** 09/12/2026.
+
+### Paleta em preto, branco, cinza e vermelho
+
+- **Decisão:** a paleta do site é só preto, branco, cinza e vermelho. Os cartões ficam em três tons, cinza, branco e vermelho, e a arte da abertura tem o círculo vermelho e as estrelas brancas.
+- **Por quê:** pedido do usuário ("procure deixar entre cores de branco, preto, cinza e vermelho (essa deve ser a paleta de cores do site)").
+- **Descartado:**
+  - a paleta "expressiva" do bible.com (azul, amarelo, roxo e magenta) nos cartões e na arte, a primeira versão: trocada pela paleta do site;
+  - o neutro quente `#373231` do bible.com na faixa da citação: puxa para o marrom, fora da paleta pedida, e entrou um cinza (`#232121`).
+- **Escolhas da implementação:**
+  - a cor de cada cartão fica no número e no círculo do ícone, com o ícone escuro por cima, e o fundo é a superfície escura misturada com 14% dela (`color-mix`);
+  - a ordem dos cartões vai do mais neutro ao vermelho: em `O caminho`, `Ler` em cinza, `Rezar` em branco e `Consagrar-se`, o ponto alto, em vermelho; em `No site`, `Lições` em branco, `Orações` em vermelho e `Curiosidades` (ainda em breve) em cinza; o aviso da tela Lições fica no branco, como o cartão das lições;
+  - o cinza dos cartões é o mesmo do contorno do botão secundário (`#828080`).
 - **Data:** 09/12/2026.
 
 ## Técnica e organização

@@ -2,7 +2,6 @@
 // elas estao a caminho.
 import CabecalhoTela from '../../componentes/compartilhado/cabecalhoTela'
 import useTituloPagina from '../../componentes/compartilhado/useTituloPagina'
-import { TOTAL_LICOES } from '../../componentes/licoes/licoesDados'
 import LicoesVazias from '../../componentes/licoes/licoesVazias'
 
 function Licoes() {
@@ -11,7 +10,6 @@ function Licoes() {
   return (
     <div className="conteudo">
       <CabecalhoTela
-        selo={`${TOTAL_LICOES} lições`}
         titulo={
           <>
             Uma lição <em>de cada vez.</em>
