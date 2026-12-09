@@ -1,0 +1,69 @@
+.anotacao-licao {
+  margin-top: clamp(40px, 6vw, 56px);
+}
+
+.anotacao-licao__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.75rem, 3.6vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.anotacao-licao__pergunta {
+  display: block;
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 1.0625rem;
+}
+
+/* Caderno pautado: 5 linhas, cada uma com o filete embaixo. As linhas acompanham o texto ao rolar
+   (background-attachment: local). */
+.anotacao-licao__campo {
+  --linha: 2.25rem;
+
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  /* 5 linhas mais o respiro de cima (12px), o de baixo (16px) e a borda (2px). */
+  height: calc(5 * var(--linha) + 30px);
+  min-height: calc(5 * var(--linha) + 30px);
+  margin-top: 20px;
+  padding: 12px 24px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--raio-cartao);
+  background-color: var(--color-surface-subtle);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--linha) - 1px),
+    var(--color-border) calc(var(--linha) - 1px),
+    var(--color-border) var(--linha)
+  );
+  background-attachment: local;
+  background-position: 0 12px;
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  background-size: 100% calc(5 * var(--linha));
+  color: var(--color-text);
+  font-family: var(--fonte-leitura);
+  font-size: 1.125rem;
+  line-height: var(--linha);
+  resize: vertical;
+  transition: border-color 0.15s ease;
+}
+
+.anotacao-licao__campo:hover {
+  border-color: var(--color-border-strong);
+}
+
+.anotacao-licao__campo:focus-visible {
+  border-color: var(--color-text);
+  outline: none;
+}
+
+.anotacao-licao__nota {
+  margin-top: 10px;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}

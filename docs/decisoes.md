@@ -121,11 +121,19 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
   - o acordeão segue o padrão da WAI-ARIA (um botão com `aria-expanded` dentro do título), e o texto fechado fica inerte (fora do Tab e do leitor de tela).
 - **Data:** 09/12/2026.
 
-### Tela Lições vazia até a digitação
+### Telas das lições com lições de exemplo
 
-- **Decisão:** a tela Lições existe e fica vazia, com o aviso de que as 34 lições estão a caminho e o caminho para as orações.
-- **Por quê:** pedido do usuário ("a tela de lições pode deixar vazia"), enquanto a apostila é digitada.
-- **Em aberto:** o formato de cada lição e as páginas delas (ver `Conteúdo da apostila` em `docs/ideias.md`).
+- **Decisão:** a tela Lições mostra a grade das 34 lições, e cada lição tem a própria tela (`/licoes/1` até `/licoes/34`): o texto com orações no meio, a oração da lição no fim, um espaço para escrever o que sentiu (5 linhas) e a lição anterior e a próxima, além de uma caixa no topo para pular para qualquer lição. Enquanto a apostila é digitada, três lições de exemplo, com texto escrito só para isso, mostram o formato; a tela avisa que são exemplos.
+- **Por quê:** pedido do usuário, a partir de como é a apostila: "As lições do consagrate são textos muitas vezes com orações no meio. Ao final de cada lição possui uma oração específica e uma área para escrever o que sentiu (4 a 5 linhas). Quero que replique um modelo aleatório só para eu entender como ficaria o css e a formatação da tela. Lembre-se que o usuário deve poder selecionar qual lição ele quer e mudar de uma para a outra".
+- **Descartado:** a tela Lições vazia, só com o aviso de que as lições estavam a caminho (substituída pela grade).
+- **Escolhas da implementação:**
+  - a lição é guardada em blocos tipados (parágrafo, citação e oração), e não em HTML ou Markdown, como as orações; uma oração da lição pode ser escrita nela ou ser uma das da tela Orações, pelo id, para não repetir o texto;
+  - os textos de exemplo não são da apostila nem copiados dela (ver `Direitos sobre o texto` em `docs/ideias.md`); as orações neles são as tradicionais;
+  - a troca de lição é por uma caixa nativa do navegador (no celular, abre a lista do sistema, e o leitor de tela a reconhece), pelo link `Todas as lições` e pelos cartões da anterior e da próxima no fim;
+  - as lições que ainda não estão no site aparecem na grade, na caixa e nos cartões como `Em breve`, sem link, para a pessoa ver o caminho inteiro;
+  - o que a pessoa escreve em `O que senti` fica só no navegador dela (`localStorage`), separado por lição: o site não tem conta nem servidor (ver `Site público, sem conta`), e nada sai do aparelho. Se o navegador bloquear o armazenamento, o texto vale enquanto a tela estiver aberta;
+  - a caixa de texto é pautada, como a apostila de papel, com 5 linhas.
+- **Em aberto:** o texto real das lições, como digitá-lo e se as lições se agrupam nas etapas de Montfort (ver `Conteúdo da apostila` em `docs/ideias.md`).
 - **Data:** 09/12/2026.
 
 ## Visual

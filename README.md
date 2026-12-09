@@ -84,10 +84,17 @@ As orações básicas da vida cristã e as de Nossa Senhora, em cartões que abr
 
 ### 📖 Lições
 
-A tela das 34 lições. Enquanto a apostila é digitada, ela avisa que as lições estão a caminho e leva às orações.
+A grade das 34 lições, na ordem da apostila: as que já estão no site em cartões cinza com o número em vermelho, e as outras tracejadas, `Em breve`. Por enquanto, as lições 1 a 3 são **exemplos**, com texto escrito só para mostrar o formato, até as lições da apostila serem digitadas.
 
 <p align="center">
-  <img src="./frontend/assets/tela-licoes.png" width="90%" alt="Tela Uma lição de cada vez., com o aviso As lições estão a caminho. e o botão Ir para as orações">
+  <img src="./frontend/assets/tela-licoes.png" width="90%" alt="Tela Uma lição de cada vez., com o aviso das lições de exemplo e a grade das lições: 1, 2 e 3 em cartões cinza com o número vermelho e as outras tracejadas, Em breve">
+</p>
+
+Cada lição tem a própria tela (`/licoes/1`): a caixa no topo para pular para outra lição, o texto em serifa de leitura com citações e orações no meio, a oração da lição no fim, o espaço `O que senti` (5 linhas pautadas, guardado só no navegador da pessoa) e a lição anterior e a próxima.
+
+<p align="center">
+  <img src="./frontend/assets/tela-licao.png" width="49%" alt="Lição 1, O começo do caminho, com a caixa para escolher a lição, o texto, uma citação de Romanos e a Ave-Maria num quadro com o rótulo Reze">
+  <img src="./frontend/assets/tela-licao-fim.png" width="49%" alt="Fim da lição 1, com o quadro Oração da lição, o espaço O que senti com três linhas escritas e o cartão Próxima lição">
 </p>
 
 ### 🌹 Quem somos
@@ -107,19 +114,23 @@ A origem da consagração no Tratado de Montfort, a formação Consagra-te, de o
 ### 📱 No celular
 
 <p align="center">
-  <img src="./frontend/assets/celular-inicio.png" width="23%" alt="Página inicial no celular">
+  <img src="./frontend/assets/celular-inicio.png" width="18%" alt="Página inicial no celular">
   &nbsp;
-  <img src="./frontend/assets/celular-caminho.png" width="23%" alt="Os passos da consagração no celular">
+  <img src="./frontend/assets/celular-caminho.png" width="18%" alt="Os passos da consagração no celular">
   &nbsp;
-  <img src="./frontend/assets/celular-oracoes.png" width="23%" alt="Orações no celular, com a Ave-Maria aberta">
+  <img src="./frontend/assets/celular-licao.png" width="18%" alt="Lição 1 no celular, com a caixa para escolher a lição em largura total">
   &nbsp;
-  <img src="./frontend/assets/celular-quem-somos.png" width="23%" alt="Cartão Quem faz no celular">
+  <img src="./frontend/assets/celular-oracoes.png" width="18%" alt="Orações no celular, com a Ave-Maria aberta">
+  &nbsp;
+  <img src="./frontend/assets/celular-quem-somos.png" width="18%" alt="Cartão Quem faz no celular">
 </p>
 
 ---
 
 ## ✨ Destaques
 
+* 📖 **Lições no formato da apostila:** o texto com orações no meio, a oração da lição e o espaço para escrever o que sentiu, com a troca de lição pela caixa no topo ou pelos cartões da anterior e da próxima.
+* 📝 **O que senti guardado no aparelho:** o que a pessoa escreve em cada lição volta quando ela abre a lição de novo, sem conta e sem sair do navegador.
 * 🙏 **Orações que abrem e fecham:** Sinal da Cruz, Pai-Nosso, Ave-Maria, Glória ao Pai, Creio, Salve-Rainha, Lembrai-vos e Ó Senhora minha, nos textos usados no Brasil (o Pai-Nosso na 3ª edição do Missal Romano). A altura abre com animação, e a âncora do endereço abre a oração dela, para as lições poderem apontar para uma oração.
 * 🌹 **Quem somos** com a origem da consagração em Montfort, a formação, de onde vem o conteúdo e quem faz o site.
 * 🌑 **Tema escuro** em preto, branco, cinza e vermelho, com títulos grandes em serifa e uma palavra em itálico vermelho.
@@ -130,7 +141,7 @@ A origem da consagração no Tratado de Montfort, a formação Consagra-te, de o
 * 📱 **Pensado para o celular:** layout que se reorganiza até 320px, sem rolagem lateral, com o menu de três itens que cabe na barra (em duas linhas, nas telas bem estreitas).
 * ♿ **Acessível:** link para pular direto ao conteúdo, navegação por teclado, contornos de foco visíveis, o acordeão no padrão da WAI-ARIA e todas as animações desligadas para quem pede menos movimento no sistema.
 * 🔒 **Sem conta e sem rastreio:** nada de login, cadastro ou cookies; as fontes são servidas pelo próprio site, sem acessar o Google, e o `vercel.json` define cabeçalhos de segurança.
-* 🧪 **Testes automatizados** no título da aba, no menu, nos dados das orações, na lista que abre e fecha, nas telas Lições, Quem somos e 404, no rodapé, nas letras que rolam e no acerto do computador.
+* 🧪 **Testes automatizados** no título da aba, no menu, nos dados das orações e das lições, na lista que abre e fecha, na grade e na tela de cada lição (a troca de lição e o que fica guardado), nas telas Quem somos e 404, no rodapé, nas letras que rolam e no acerto do computador.
 
 ---
 
@@ -201,12 +212,12 @@ Consagra-te/
 │   └── src/
 │       ├── componentes/
 │       │   ├── apresentacao/  textos, seções, arte da coroa e hooks da página inicial
-│       │   ├── licoes/        total de lições e o aviso de lições vazias
+│       │   ├── licoes/        dados das lições, a grade, a caixa de troca, o texto, a oração da lição e o O que senti
 │       │   ├── oracoes/       textos das orações e a lista que abre e fecha
 │       │   ├── quemSomos/     textos de Quem somos, as seções e o cartão de quem faz
 │       │   └── compartilhado/ layout, menu, rodapé, contatos, letras que rolam, topo das telas e hooks de rolagem
 │       ├── estilos/           tema e regras globais
-│       ├── telas/             uma pasta por tela: inicio, licoes, oracoes, quemSomos e naoEncontrada
+│       ├── telas/             uma pasta por tela: inicio, licoes, licao, oracoes, quemSomos e naoEncontrada
 │       ├── App.tsx            rotas do site
 │       ├── rotas.ts           caminhos das rotas
 │       └── main.tsx           fontes, CSS global e o roteador
@@ -217,7 +228,7 @@ Consagra-te/
 └── package.json               scripts da raiz (dev, preparar, build, lint, typecheck, test)
 ```
 
-Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (orações, seções da página inicial e Quem somos) ficam em arquivos de dados tipados, separados da interface. Quando as lições forem digitadas, elas entram do mesmo jeito.
+Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (lições, orações, seções da página inicial e Quem somos) ficam em arquivos de dados tipados, separados da interface. Cada lição é uma lista de blocos (parágrafo, citação e oração), e uma oração da lição pode vir da tela Orações, pelo id.
 
 ---
 
@@ -230,7 +241,7 @@ Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `in
 * **React 19** para a interface
 * **TypeScript 7** em modo estrito
 * **Vite 8** para desenvolvimento e build
-* **React Router** para as rotas (`/`, `/licoes`, `/oracoes` e `/quem-somos`)
+* **React Router** para as rotas (`/`, `/licoes`, `/licoes/:numero`, `/oracoes` e `/quem-somos`)
 * **CSS puro**, separado por componente, com variáveis de tema
 * **lucide-react** para os ícones
 * **Lenis** para a rolagem suave da página inicial
@@ -289,7 +300,7 @@ O `test` roda os testes do frontend e os dos scripts da raiz. No PowerShell, se 
 
 ## 🚦 Estado do projeto
 
-🟡 **Em construção.** Já estão prontas a página inicial, a tela Orações, a tela Lições (vazia, com o aviso) e a tela Quem somos. As lições estão sendo digitadas a partir da apostila de papel e vão entrar aos poucos. O site ainda não foi publicado e, quando for, fica fora das buscas do Google de propósito até as lições estarem nele.
+🟡 **Em construção.** Já estão prontas a página inicial, a tela Orações, as telas das lições (a grade e a tela de cada lição, com três lições de exemplo) e a tela Quem somos. As lições estão sendo digitadas a partir da apostila de papel e vão entrar aos poucos, no lugar dos exemplos. O site ainda não foi publicado e, quando for, fica fora das buscas do Google de propósito até as lições estarem nele.
 
 ---
 

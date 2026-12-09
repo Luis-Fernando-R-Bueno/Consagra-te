@@ -23,7 +23,7 @@ A apostila é física, e o usuário vai digitar as lições aos poucos (ver `A a
 - **Nome e direitos:** o site usa o nome da formação, Consagra-te. Vale confirmar com quem organiza a formação se o site pode usar o nome e publicar o material.
 - **Direitos sobre o texto:** quem escreveu ou organizou a apostila (uma comunidade, uma paróquia, um autor ou uma editora) e se o site pode publicá-la. A base é o Tratado de São Luís Maria Grignion de Montfort, um texto antigo em domínio público, mas a tradução e a organização da apostila ainda podem ter dono. Caminhos: pedir autorização, citar a fonte, ou escrever o site com texto próprio, a partir das mesmas fontes.
 - **As 34 lições e os 33 dias:** a formação segue o Tratado de Montfort, que tem 33 dias de preparação em quatro etapas (doze dias, depois três semanas). Falta ver na apostila como as 34 lições se dividem nessas etapas, o que pode agrupar as lições no site.
-- **Formato de cada lição:** o que toda lição tem (por exemplo, título, leitura, reflexão, oração do dia e propósito) e se as lições se agrupam em etapas. A primeira lição digitada define o formato; daí, as lições entram como dados tipados em TypeScript, como as orações.
+- **Formato de cada lição:** o modelo da tela já existe, com três lições de exemplo (texto, citações, orações no meio, oração da lição e `O que senti`; ver `Telas das lições com lições de exemplo` em `docs/decisoes.md`). Falta conferir com a primeira lição digitada se a apostila tem outras partes (por exemplo, um propósito do dia ou perguntas para refletir) e, então, trocar os exemplos pelas lições reais.
 - **Como digitar:** um arquivo de texto por lição (Markdown, por exemplo), que o site lê, deixa a digitação mais fácil que escrever direto em TypeScript; a escolha vem com a primeira lição.
 - **Orações das lições:** as que a apostila traz e ainda não estão no site entram em `Orações`; as lições podem apontar para elas pela âncora (`/oracoes#id`).
 - **Curiosidades:** se ficam numa tela própria (`/curiosidades`; hoje, as curiosidades não aparecem no site, nem na página inicial), dentro das lições ou nos dois lugares.
@@ -32,14 +32,14 @@ A apostila é física, e o usuário vai digitar as lições aos poucos (ver `A a
 ## Andamento da consagração
 
 - **Ritmo:** uma lição por dia, com a data de início calculada a partir da data escolhida para a consagração (por exemplo, uma festa de Nossa Senhora), ou livre, no ritmo de cada pessoa.
-- **Guardar o andamento:** sem conta (ver `Site público, sem conta` em `docs/decisoes.md`), o site pode guardar no próprio navegador as lições lidas e a data escolhida. Isso não vai a lugar nenhum, mas some se a pessoa trocar de celular ou limpar o navegador.
+- **Guardar o andamento:** sem conta (ver `Site público, sem conta` em `docs/decisoes.md`), o site pode guardar no próprio navegador as lições lidas e a data escolhida, como já guarda o que a pessoa escreve em `O que senti`. Isso não vai a lugar nenhum, mas some se a pessoa trocar de celular ou limpar o navegador.
+- **O que senti em outro aparelho:** hoje o texto fica só no navegador. Se a pessoa quiser levar para outro celular ou guardar, dá para oferecer baixar ou imprimir as anotações, ainda sem conta.
 - **Lembrete diário:** só seria possível com algo além do frontend (notificações do navegador ou e-mail); ficar só no frontend descarta isso por enquanto.
 
 ## Telas que faltam
 
-Já existem `/` (página inicial), `/licoes` (vazia), `/oracoes` e `/quem-somos` (versão inicial). Faltam, a confirmar com o usuário:
+Já existem `/` (página inicial), `/licoes` (a grade), `/licoes/:numero` (cada lição, por enquanto com três de exemplo), `/oracoes` e `/quem-somos` (versão inicial). Falta, a confirmar com o usuário:
 
-- `/licoes/:numero` (cada lição, com a anterior e a seguinte), e a lista em `/licoes`;
 - `/curiosidades`;
 
 ## Quem somos
@@ -69,7 +69,7 @@ As cores, as fontes e o símbolo (o `M` num círculo vermelho) estão decididos 
 ## Ordem geral recomendada
 
 1. A publicação na Vercel, para o site já servir com as orações.
-2. A primeira lição digitada, que define o formato das lições, a tela de cada uma e a lista.
+2. A primeira lição digitada, para conferir o modelo da tela e trocar as lições de exemplo pelas reais.
 3. Os direitos sobre o texto da apostila, antes de publicar as lições.
 4. O andamento da consagração, se for decidido.
 5. A revisão do texto de Quem somos.

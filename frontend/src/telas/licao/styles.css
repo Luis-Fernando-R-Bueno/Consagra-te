@@ -1,0 +1,33 @@
+/* Coluna de leitura, um pouco mais estreita que a do Quem somos: a licao e para ler devagar. */
+.pagina-licao {
+  max-width: calc(720px + 2 * var(--conteudo-margem));
+}
+
+.pagina-licao__cabecalho {
+  padding-block: clamp(40px, 7vw, 72px) clamp(28px, 4vw, 40px);
+}
+
+.pagina-licao__numero {
+  margin-bottom: 12px;
+  color: var(--color-marca);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pagina-licao__aviso {
+  margin-top: 20px;
+  padding-left: 16px;
+  border-left: 3px solid var(--color-marca);
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+.pagina-licao__em-breve {
+  color: var(--color-text-muted);
+  font-family: var(--fonte-leitura);
+  font-size: 1.25rem;
+  line-height: 1.7;
+}

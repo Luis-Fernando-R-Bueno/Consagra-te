@@ -1,8 +1,9 @@
 // Caminhos das rotas do site. Ficam aqui (e nao no App.tsx) porque o App, o menu, o rodape e as
 // telas importam os mesmos caminhos, como no Divulga.
 export const ROTA_INICIO = '/'
-// As 34 licoes da apostila (por enquanto, so a tela vazia: as licoes chegam aos poucos).
+// As 34 licoes da apostila: a lista em /licoes e cada licao em /licoes/1, /licoes/2...
 export const ROTA_LICOES = '/licoes'
+export const ROTA_LICAO = '/licoes/:numero'
 // As oracoes, cada uma abrindo e fechando. Uma oracao pode ser aberta direto pela ancora
 // (ex.: /oracoes#ave-maria), com o id dela em oracoesDados.
 export const ROTA_ORACOES = '/oracoes'
@@ -12,4 +13,8 @@ export const ROTA_QUEM_SOMOS = '/quem-somos'
 
 export function rotaDaOracao(id: string): string {
   return `${ROTA_ORACOES}#${id}`
+}
+
+export function rotaDaLicao(numero: number): string {
+  return `${ROTA_LICOES}/${numero}`
 }

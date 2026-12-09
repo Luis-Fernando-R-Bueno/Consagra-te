@@ -41,7 +41,29 @@ Nada. O site não tem servidor, não guarda nada no navegador e não acessa nenh
 
 ### Lições
 
-Ainda não há lições no site. `TOTAL_LICOES` (`licoes/licoesDados`) guarda quantas a apostila tem. O formato de cada lição será decidido com a primeira digitada (ver `Conteúdo da apostila` em `docs/ideias.md`).
+Em `licoes/licoesDados`. `TOTAL_LICOES` guarda quantas a apostila tem, e `LICOES` as que já estão no site, em ordem. Por enquanto, `LICOES` tem três lições de **exemplo** (1 a 3), com texto escrito só para ver o formato da tela; elas saem quando as lições da apostila entrarem (ver `Conteúdo da apostila` em `docs/ideias.md`).
+
+Cada lição (`Licao`):
+
+| Campo | Tipo | Conteúdo |
+|---|---|---|
+| `numero` | número | De 1 a `TOTAL_LICOES`; único. É também o endereço (`/licoes/1`). |
+| `titulo` | texto | O título da lição. |
+| `exemplo` | sim ou não | Lição de exemplo, com o texto escrito só para ver o formato (a tela avisa). |
+| `blocos` | lista de `BlocoLicao` | O texto, na ordem (ver abaixo). |
+| `oracaoFinal` | `OracaoEscrita` ou `OracaoDoSite` | A oração do fim, antes do espaço para escrever o que sentiu. |
+
+Cada bloco (`BlocoLicao`) tem um `tipo`:
+
+| `tipo` | Campos | O que é |
+|---|---|---|
+| `paragrafo` | `texto` | Um parágrafo. |
+| `citacao` | `texto` e `fonte` | Uma citação da Bíblia ou de um santo (ex.: `Romanos 12,2`). |
+| `oracao` | `oracao` (`OracaoEscrita` ou `OracaoDoSite`) | Uma oração no meio do texto, para rezar ali. |
+
+Uma oração da lição é escrita nela (`OracaoEscrita`: `titulo` e `paragrafos`, como uma jaculatória) ou é uma das orações da tela Orações (`OracaoDoSite`: só o `id`, ex.: `ave-maria`), de onde vêm o nome e o texto.
+
+O que a pessoa escreve em `O que senti` fica no navegador dela (`localStorage`), na chave `consagra-te:anotacao:<número>` (ex.: `consagra-te:anotacao:1`); com o texto apagado, a chave sai. Nada vai para fora do aparelho.
 
 ### Textos da página inicial (`apresentacao/apresentacaoDados`)
 
@@ -62,7 +84,7 @@ Ainda não há lições no site. `TOTAL_LICOES` (`licoes/licoesDados`) guarda qu
 
 | Constante | Valor | Onde | Para quê |
 |---|---|---|---|
-| `TOTAL_LICOES` | `34` | `licoes/licoesDados` | Quantas lições a apostila tem (aviso da tela Lições e cartão da página inicial). |
+| `TOTAL_LICOES` | `34` | `licoes/licoesDados` | Quantas lições a apostila tem (a grade, a caixa e o `Lição N de 34` das lições, e o cartão da página inicial). |
 | `ITENS_MENU` | Início, Lições e Orações | `compartilhado/marcacaoMenu` | Os itens do menu e do rodapé, na ordem. |
 | `CONTATOS` | Instagram (`luisnanddo`) e e-mail | `compartilhado/contatos` | As formas de contato do rodapé e de Quem somos, na ordem, com o endereço de cada uma. |
 | `EMAIL_CONTATO` | `77luisnando@gmail.com` | `compartilhado/contatos` | O e-mail do contato (link `mailto:`). |
@@ -77,6 +99,7 @@ Ainda não há lições no site. `TOTAL_LICOES` (`licoes/licoesDados`) guarda qu
 |---|---|---|
 | `ROTA_INICIO` | `/` | Página inicial (`telas/inicio`) |
 | `ROTA_LICOES` | `/licoes` | Lições (`telas/licoes`) |
+| `ROTA_LICAO` | `/licoes/:numero` | Cada lição (`telas/licao`); `rotaDaLicao(numero)` monta `/licoes/1`. Número fora de 1 a 34 é página não encontrada. |
 | `ROTA_ORACOES` | `/oracoes` | Orações (`telas/oracoes`); `rotaDaOracao(id)` monta `/oracoes#id` |
 | `ROTA_QUEM_SOMOS` | `/quem-somos` | Quem somos (`telas/quemSomos`), aberta pelo rodapé |
 | — | qualquer outro | Página não encontrada (`telas/naoEncontrada`) |
@@ -119,7 +142,7 @@ A classe `.cor-cartao`, a mesma em todos os cartões, define `--cor-fundo` (a su
 | `src/rotas.ts` | Os caminhos das rotas. |
 | `src/telas/*` | Uma pasta por tela, só composição. |
 | `componentes/apresentacao` | Os textos, as seções, a arte da coroa de estrelas e o aparecer em sequência da página inicial. |
-| `componentes/licoes` | O total de lições e o aviso de lições vazias. |
+| `componentes/licoes` | Os dados das lições, a grade, a caixa para trocar de lição, o texto com as orações no meio, a oração da lição, o espaço `O que senti` (e o que fica guardado no navegador) e a lição anterior e a próxima. |
 | `componentes/oracoes` | Os textos das orações, a lista que abre e fecha e quais estão abertas. |
 | `componentes/quemSomos` | Os textos de Quem somos, as seções de texto e o cartão do autor com os contatos. |
 | `componentes/compartilhado` | Layout, menu (e a regra do item atual), nome do site (`marca`), letras que rolam (`textoQueRola`), rodapé, contatos, ícone do Instagram, topo das telas, pular para o conteúdo, título da aba, revelar ao rolar, rolagem suave e rolagem a cada navegação. |

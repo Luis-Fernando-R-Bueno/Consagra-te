@@ -1,8 +1,7 @@
-// Tela Licoes (/licoes). So composicao: o topo e, enquanto nao ha licoes no site, o aviso de que
-// elas estao a caminho.
+// Tela Licoes (/licoes). So composicao: o topo e a grade com as 34 licoes da apostila.
 import CabecalhoTela from '../../componentes/compartilhado/cabecalhoTela'
 import useTituloPagina from '../../componentes/compartilhado/useTituloPagina'
-import LicoesVazias from '../../componentes/licoes/licoesVazias'
+import ListaLicoes from '../../componentes/licoes/listaLicoes'
 
 function Licoes() {
   useTituloPagina('Lições')
@@ -17,7 +16,7 @@ function Licoes() {
         }
         texto="O caminho da consagração, na ordem da apostila: leia cada lição com calma e leve para a oração do dia."
       />
-      <LicoesVazias />
+      <ListaLicoes />
     </div>
   )
 }

@@ -12,6 +12,7 @@
 - [Menu e rodapé](#menu-e-rodapé)
 - [Página inicial](#página-inicial)
 - [Tela Lições](#tela-lições)
+- [Tela de cada lição](#tela-de-cada-lição)
 - [Tela Orações](#tela-orações)
 - [Página não encontrada](#página-não-encontrada)
 - [Rotas e páginas](#rotas-e-páginas)
@@ -24,7 +25,7 @@
 
 Consagra-te é o nome de uma formação de consagração a Nossa Senhora, que o usuário está fazendo e não criou. Este é o site dela: leva para a internet a apostila da formação: as 34 lições, as orações e as curiosidades, abertas a qualquer pessoa, sem cadastro.
 
-O projeto começou em 09/12/2026. A apostila é física e será digitada aos poucos pelo usuário; por isso, o site já tem a página inicial, a tela Orações (com as orações básicas) e a tela Lições, ainda vazia (ver `Conteúdo da apostila` em `docs/ideias.md`).
+O projeto começou em 09/12/2026. A apostila é física e será digitada aos poucos pelo usuário; por isso, o site já tem a página inicial, a tela Orações (com as orações básicas) e as telas das lições, com três lições de exemplo, só para ver o formato (ver `Conteúdo da apostila` em `docs/ideias.md`).
 
 O repositório segue o modelo do Divulga (que por sua vez segue o SC Censo Diário): monorepositório com `frontend/`, `docs/` e `scripts/` na raiz, as mesmas convenções de código e o mesmo formato de documentação. Diferente do Divulga, não há backend: o site é só frontend, publicado na Vercel. O visual (cores e fontes) é inspirado no bible.com, e a página inicial segue a mecânica da apresentação do Divulga.
 
@@ -41,7 +42,7 @@ Objetivos iniciais, a refinar conforme as telas forem criadas:
 - ajudar a pessoa a seguir o processo lição por lição;
 - levar a consagração a mais pessoas, com links fáceis de compartilhar.
 
-Hoje existem a página inicial, a tela Orações, com 8 orações, a tela Lições, com o aviso de que as lições estão a caminho, e a tela Quem somos (versão inicial), aberta pelo rodapé.
+Hoje existem a página inicial, a tela Orações, com 8 orações, a tela Lições, com a grade das 34 lições, a tela de cada lição (por enquanto, três lições de exemplo, com texto escrito só para ver o formato) e a tela Quem somos (versão inicial), aberta pelo rodapé.
 
 ## Tecnologias
 
@@ -120,7 +121,7 @@ As variáveis estão em `frontend/src/estilos/global.css` e no `dicionário de d
 
 ## Menu e rodapé
 
-- **Menu:** fixo no topo, quase opaco e com o conteúdo passando desfocado por baixo. O nome `Consagra-te`, escrito em serifa, à esquerda, leva ao início; os três itens (`Início`, `Lições` e `Orações`) ficam no centro da barra, em pílulas; o da tela aberta fica branco (e também nas subpáginas, como as futuras `/licoes/1`). O símbolo (o `M` branco num círculo vermelho, o mesmo da arte da página inicial) fica só no ícone da aba. Não há gaveta no celular: até 640px, o nome fica à esquerda e os itens à direita, mais justos; até 380px, o nome fica em cima e os itens embaixo, centralizados.
+- **Menu:** fixo no topo, quase opaco e com o conteúdo passando desfocado por baixo. O nome `Consagra-te`, escrito em serifa, à esquerda, leva ao início; os três itens (`Início`, `Lições` e `Orações`) ficam no centro da barra, em pílulas; o da tela aberta fica branco (e também nas subpáginas, como `/licoes/1`). O símbolo (o `M` branco num círculo vermelho, o mesmo da arte da página inicial) fica só no ícone da aba. Não há gaveta no celular: até 640px, o nome fica à esquerda e os itens à direita, mais justos; até 380px, o nome fica em cima e os itens embaixo, centralizados.
 - **Rodapé:** organizado como o do Divulga, na superfície um pouco mais clara. À esquerda, o nome `Consagra-te` em serifa, uma linha sobre o site e os contatos: o Instagram (`luisnanddo`, abre em outra aba) e o e-mail (`77luisnando@gmail.com`), com o ícone de cada um. À direita, os grupos `Explorar` (`Início`, `Lições` e `Orações`) e `Saiba mais` (`Quem somos`). Embaixo, `© ano Consagra-te`. No hover, o sublinhado dos links sobe aos poucos, e o contato desliza um pouco para a direita.
 - **Pular para o conteúdo:** o primeiro item do Tab, escondido até receber o foco, leva o foco direto à tela.
 
@@ -136,7 +137,20 @@ Longa, de apresentação, no formato da do Divulga. Rolagem suave com a roda do 
 
 ## Tela Lições
 
-O topo (`Uma lição de cada vez.` e a frase) e, enquanto nenhuma lição está no site, o aviso num quadro como os cartões da página inicial (fundo cinza e ícone vermelho): `As lições estão a caminho.`, que as 34 lições estão sendo digitadas e o botão `Ir para as orações`.
+O topo (`Uma lição de cada vez.` e a frase), o aviso de quais lições são exemplos (com a linha vermelha ao lado) e a grade das 34 lições, na ordem da apostila: quatro por linha no computador e duas no celular. A lição que está no site é um cartão cinza com o número grande em vermelho (serifa, algarismos alinhados) e o título; no hover, ganha borda e sobe um pouco. A que ainda não está no site aparece só com o contorno tracejado, o número cinza e `Em breve`, sem link.
+
+## Tela de cada lição
+
+Em `/licoes/1` até `/licoes/34`, numa coluna de leitura estreita (720px):
+
+- **Barra do topo:** `Todas as lições` (volta para a grade) à esquerda e, à direita, a caixa para pular para outra lição (`Lição 1 · O começo do caminho`), em pílula, com a seta vermelha. É a caixa nativa do navegador, que no celular abre a lista do sistema. As lições que ainda não estão no site aparecem nela como `em breve`, sem poder ser escolhidas. No celular, a caixa ocupa a largura toda, embaixo do link.
+- **Topo da lição:** `Lição 1 de 34` em vermelho, pequeno e em maiúsculas, o título grande em serifa e, nas lições de exemplo, o aviso de que o texto é só para ver o formato.
+- **Texto:** em `Source Serif 4`, como o das orações. No meio dele podem vir citações (da Bíblia ou de um santo: serifa itálica grande, com a linha vermelha ao lado e a fonte embaixo) e orações para rezar ali mesmo, num quadro com borda, o rótulo `Reze` em vermelho, o nome e o texto em itálico. A oração do meio pode ser escrita na própria lição (ex.: uma jaculatória) ou ser uma das da tela Orações, pelo id (ex.: a Ave-Maria).
+- **Oração da lição:** no fim do texto, num quadro grande cinza (como os cartões), com o rótulo `Oração da lição` em vermelho, o nome em serifa e o texto. Também pode ser escrita na lição ou vir da tela Orações.
+- **O que senti:** o espaço para escrever o que sentiu, como na apostila: o título, a pergunta e uma caixa de texto com 5 linhas pautadas (as linhas acompanham o texto ao rolar), em serifa. O texto fica guardado só no navegador da pessoa, separado por lição, e volta quando ela abre a lição de novo; a nota embaixo avisa que ninguém mais vê.
+- **Lição anterior e próxima:** dois cartões no fim, lado a lado (um embaixo do outro no celular). A próxima fica sempre à direita, mesmo na primeira lição. A que ainda não está no site aparece tracejada, `Em breve`, sem link.
+
+Um número de lição que ainda não está no site mostra o título `Lição N`, o aviso de que ela ainda está sendo digitada, a caixa e os cartões; um número fora de 1 a 34 cai na página não encontrada.
 
 ## Tela Orações
 
@@ -167,6 +181,7 @@ Para qualquer endereço que não existe: o aviso `Página não encontrada.` e o 
 |---|---|
 | `/` | Página inicial |
 | `/licoes` | Lições |
+| `/licoes/1` até `/licoes/34` | Cada lição |
 | `/oracoes` | Orações (com `#id` para abrir uma) |
 | qualquer outra | Página não encontrada |
 
@@ -207,6 +222,6 @@ No PowerShell, se a política de execução bloquear o `npm`, use `npm.cmd` (ex.
 ## Testes
 
 - `npm run test`, na raiz, roda os testes do frontend (Vitest) e os dos scripts (`node --test scripts/*.test.mjs`).
-- Frontend: o título da aba, a marcação do item do menu, os dados das orações (ids únicos e que servem de âncora, todas terminando em `Amém.`), a lista das orações (fechadas no começo, abrir e fechar uma sem mexer nas outras, a da âncora já aberta), a tela Lições vazia, a tela Quem somos (as seções, o autor e os contatos), as letras que rolam (o leitor de tela ouve a frase inteira), o rodapé (os links do Explorar e do Saiba mais, o Instagram em outra aba e o e-mail) e a página não encontrada.
+- Frontend: o título da aba, a marcação do item do menu, os dados das orações (ids únicos e que servem de âncora, todas terminando em `Amém.`), a lista das orações (fechadas no começo, abrir e fechar uma sem mexer nas outras, a da âncora já aberta), os dados das lições (números únicos de 1 a 34, as orações pelo id existem, o número do endereço e as vizinhas), a grade das lições (com link só nas que estão no site), a tela de cada lição (o texto, as orações, a troca pela caixa e pelos cartões, só as lições no site na caixa, o que a pessoa escreveu guardado por lição, a lição ainda não digitada e o número fora das 34), a tela Quem somos (as seções, o autor e os contatos), as letras que rolam (o leitor de tela ouve a frase inteira), o rodapé (os links do Explorar e do Saiba mais, o Instagram em outra aba e o e-mail) e a página não encontrada.
 - Scripts: a comparação da versão do Node, a quebra de linha do `package-lock` e o aviso do git.
 - A página inicial (rolagem suave, animações e a arte) é conferida no navegador.
