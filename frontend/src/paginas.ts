@@ -11,7 +11,15 @@ import {
 } from './componentes/compartilhado/useTituloPagina'
 import { LICOES, TOTAL_LICOES } from './componentes/licoes/licoesDados'
 import { ORACOES } from './componentes/oracoes/oracoesDados'
-import { ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES, ROTA_QUEM_SOMOS, rotaDaLicao, rotaDaOracao } from './rotas'
+import {
+  ROTA_EVANGELHO,
+  ROTA_INICIO,
+  ROTA_LICOES,
+  ROTA_ORACOES,
+  ROTA_QUEM_SOMOS,
+  rotaDaLicao,
+  rotaDaOracao,
+} from './rotas'
 
 // Endereco do site publicado (Vercel).
 export const ENDERECO_DO_SITE = 'https://consagrate.vercel.app'
@@ -34,10 +42,23 @@ function descricaoDaLicao(numero: number, titulo: string, subtitulo?: string): s
 
 const NOMES_DAS_ORACOES = ORACOES.map(({ titulo }) => titulo)
 
-// Todas as paginas do site, na ordem do menu: o inicio, as licoes (a grade e cada uma), as oracoes e
-// Quem somos.
+// Todas as paginas do site, na ordem do menu: o inicio, o Evangelho do dia, as oracoes, as licoes (a
+// grade e cada uma) e Quem somos.
 export const PAGINAS: Pagina[] = [
   { rota: ROTA_INICIO, nome: 'Início', titulo: tituloDaAba(), descricao: DESCRICAO_DO_SITE },
+  {
+    rota: ROTA_EVANGELHO,
+    nome: TITULOS_DAS_TELAS.evangelho,
+    titulo: tituloDaAba(TITULOS_DAS_TELAS.evangelho),
+    descricao:
+      'As leituras da missa de hoje (a primeira leitura, a segunda, nos domingos e nas solenidades, e o Evangelho), da Liturgia Diária da CNBB. Muda sozinho a cada dia.',
+  },
+  {
+    rota: ROTA_ORACOES,
+    nome: TITULOS_DAS_TELAS.oracoes,
+    titulo: tituloDaAba(TITULOS_DAS_TELAS.oracoes),
+    descricao: `As orações básicas da vida cristã e as de Nossa Senhora: ${NOMES_DAS_ORACOES.slice(0, -1).join(', ')} e ${NOMES_DAS_ORACOES.at(-1)}.`,
+  },
   {
     rota: ROTA_LICOES,
     nome: TITULOS_DAS_TELAS.licoes,
@@ -50,12 +71,6 @@ export const PAGINAS: Pagina[] = [
     titulo: tituloDaAba(tituloDaLicao(numero, titulo)),
     descricao: descricaoDaLicao(numero, titulo, subtitulo),
   })),
-  {
-    rota: ROTA_ORACOES,
-    nome: TITULOS_DAS_TELAS.oracoes,
-    titulo: tituloDaAba(TITULOS_DAS_TELAS.oracoes),
-    descricao: `As orações básicas da vida cristã e as de Nossa Senhora: ${NOMES_DAS_ORACOES.slice(0, -1).join(', ')} e ${NOMES_DAS_ORACOES.at(-1)}.`,
-  },
   {
     rota: ROTA_QUEM_SOMOS,
     nome: TITULOS_DAS_TELAS.quemSomos,

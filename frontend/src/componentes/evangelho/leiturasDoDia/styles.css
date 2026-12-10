@@ -1,0 +1,159 @@
+/* As leituras uma embaixo da outra, cada uma num quadro na cor dos cartoes, como a oracao da licao,
+   com o texto em serifa de leitura. */
+.leituras {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* O dia, com o icone do calendario na cor da marca, alinhado a primeira linha quando o texto quebra. */
+.leituras__dia {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.leituras__icone {
+  flex: none;
+  margin-top: calc((1lh - 18px) / 2);
+  color: var(--color-marca);
+}
+
+.leitura {
+  padding: clamp(28px, 5vw, 48px);
+  border-radius: var(--raio-quadro);
+  background: var(--color-surface-subtle);
+  scroll-margin-top: calc(var(--menu-altura) + 16px);
+}
+
+.leitura__rotulo {
+  color: var(--color-marca);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.leitura__referencia {
+  color: var(--color-text-muted);
+}
+
+.leitura__titulo {
+  margin-top: 8px;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* O refrao do salmo, no lugar do titulo: em italico, com o "R." (de resposta) em vermelho. */
+.leitura__refrao {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.leitura__refrao-marca {
+  color: var(--color-marca);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.leitura__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+  font-family: var(--fonte-leitura);
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+/* As estrofes do salmo, mais separadas, com uma linha cinza ao lado de cada uma. */
+.leitura__texto--estrofes {
+  gap: 20px;
+}
+
+.leitura__texto--estrofes p {
+  padding-left: 20px;
+  border-left: 2px solid var(--color-border);
+}
+
+/* O numero do versiculo, pequeno e acima da linha, sem mudar a altura dela. */
+.leitura__versiculo {
+  margin-right: 2px;
+  color: var(--color-marca);
+  font-family: var(--fonte-base);
+  font-size: 0.65em;
+  font-weight: 700;
+  line-height: 0;
+  vertical-align: 0.6em;
+}
+
+.leitura__aclamacao {
+  margin-top: 24px;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.leituras__fonte {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.leituras__fonte a,
+.leituras-aviso__texto a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.leituras__fonte a:hover,
+.leituras-aviso__texto a:hover {
+  color: var(--color-text);
+}
+
+.leituras-carregando {
+  padding: clamp(28px, 5vw, 48px);
+  border-radius: var(--raio-quadro);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  font-family: var(--fonte-leitura);
+  font-size: 1.125rem;
+}
+
+.leituras-aviso {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: clamp(28px, 5vw, 48px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--raio-quadro);
+}
+
+.leituras-aviso__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.375rem, 2.6vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.leituras-aviso__texto {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.leituras-aviso__botao {
+  margin-top: 8px;
+}

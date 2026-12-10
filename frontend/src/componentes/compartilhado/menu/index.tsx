@@ -4,9 +4,10 @@ import Marca from '../marca'
 import { ITENS_MENU, marcacaoDoItem } from '../marcacaoMenu'
 import './styles.css'
 
-// Menu fixo no topo, o mais simples possivel: o nome do site a esquerda (leva ao inicio) e os tres
-// itens (Inicio, Licoes e Oracoes) no centro, em pilulas. O item da tela aberta fica branco. Sem o
-// simbolo, que fica so no icone da aba (ver "Menu com Início, Lições e Orações" em docs/decisoes.md).
+// Menu fixo no topo, o mais simples possivel: o nome do site a esquerda (leva ao inicio) e os quatro
+// itens (Inicio, Evangelho, Oracoes e Licoes) no centro, em pilulas. O item da tela aberta fica
+// branco. Sem o simbolo, que fica so no icone da aba (ver "Menu com Início, Evangelho, Orações e
+// Lições" em docs/decisoes.md).
 function Menu() {
   const { pathname } = useLocation()
 

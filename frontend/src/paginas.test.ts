@@ -29,13 +29,13 @@ const MODELO = `<!doctype html>
 const licao3 = PAGINAS.find(({ rota }) => rota === '/licoes/3')!
 
 describe('PAGINAS', () => {
-  it('tem o inicio, a grade, as 34 licoes, as oracoes e Quem somos, sem endereco repetido', () => {
+  it('tem o inicio, a grade, as 34 licoes, as oracoes, o Evangelho e Quem somos, sem endereco repetido', () => {
     const rotas = PAGINAS.map(({ rota }) => rota)
 
-    expect(rotas).toHaveLength(TOTAL_LICOES + 4)
+    expect(rotas).toHaveLength(TOTAL_LICOES + 5)
     expect(new Set(rotas).size).toBe(rotas.length)
     expect(rotas).toEqual(
-      expect.arrayContaining(['/', '/licoes', '/licoes/1', '/licoes/34', '/oracoes', '/quem-somos']),
+      expect.arrayContaining(['/', '/licoes', '/licoes/1', '/licoes/34', '/oracoes', '/evangelho', '/quem-somos']),
     )
   })
 

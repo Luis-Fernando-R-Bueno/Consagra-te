@@ -1,6 +1,6 @@
 # Pendências e ideias do projeto
 
-Atualizado em 09/12/2026.
+Atualizado em 10/12/2026.
 
 ## Regra deste arquivo
 
@@ -39,9 +39,17 @@ A apostila é física, e o usuário vai digitar as lições aos poucos (ver `A a
 
 ## Telas que faltam
 
-Já existem `/` (página inicial), `/licoes` (a grade), `/licoes/:numero` (as 34 lições: as três primeiras com textos de exemplo, as outras só com o título, o subtítulo e o `O que senti`), `/oracoes` e `/quem-somos` (versão inicial). Falta, a confirmar com o usuário:
+Já existem `/` (página inicial), `/licoes` (a grade), `/licoes/:numero` (as 34 lições: as três primeiras com textos de exemplo, as outras só com o título, o subtítulo e o `O que senti`), `/oracoes`, `/evangelho` e `/quem-somos` (versão inicial). Falta, a confirmar com o usuário:
 
 - `/curiosidades`;
+
+## Evangelho do dia
+
+A tela busca as leituras e o Evangelho na API Liturgia Diária, que traz o texto da CNBB (ver `Evangelho do dia pela API Liturgia Diária` em `docs/decisoes.md`). Falta:
+
+- **Direitos do texto:** a tradução da liturgia é da CNBB. O site cita a fonte com o link, mas vale confirmar se isso basta para mostrar o texto inteiro, ou se a CNBB pede autorização.
+- **Se a API sair do ar:** ela é um projeto pessoal, num servidor gratuito. Se ficar fora por muito tempo, os caminhos são uma função na Vercel com cache entre o site e a API (a opção B), outra fonte das leituras, ou o texto gravado no build, com um build por dia (a opção C).
+- **As orações do dia:** a API também traz as antífonas e as orações da missa, se um dia a tela quiser mostrar a liturgia inteira.
 
 ## Quem somos
 

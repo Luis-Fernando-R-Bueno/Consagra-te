@@ -45,8 +45,8 @@
   color-scheme: dark;
 }
 
-/* Celular muito estreito: o menu fica em duas linhas (o nome em cima e os itens embaixo). */
-@media (max-width: 380px) {
+/* Celular: o menu fica em duas linhas (o nome em cima e os itens embaixo). */
+@media (max-width: 480px) {
   :root {
     --menu-altura: 104px;
   }

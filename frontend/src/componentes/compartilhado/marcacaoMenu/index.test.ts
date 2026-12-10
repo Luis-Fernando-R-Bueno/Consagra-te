@@ -1,5 +1,11 @@
 import { ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
-import { marcacaoDoItem } from '.'
+import { ITENS_MENU, marcacaoDoItem } from '.'
+
+describe('ITENS_MENU', () => {
+  it('tem as telas na ordem do menu', () => {
+    expect(ITENS_MENU.map(({ rotulo }) => rotulo)).toEqual(['Início', 'Evangelho', 'Orações', 'Lições'])
+  })
+})
 
 describe('marcacaoDoItem', () => {
   it('marca o item da propria tela como a pagina atual', () => {

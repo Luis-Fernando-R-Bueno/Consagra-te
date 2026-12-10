@@ -73,9 +73,9 @@
   }
 }
 
-/* Celular muito estreito: o nome em cima e os itens embaixo, centralizados (o menu fica mais
-   alto, e --menu-altura acompanha, no CSS global). */
-@media (max-width: 380px) {
+/* Celular: os quatro itens nao cabem ao lado do nome (precisam de ~470px). O nome vai para cima e os
+   itens para baixo, centralizados (o menu fica mais alto, e --menu-altura acompanha, no CSS global). */
+@media (max-width: 480px) {
   .menu__barra {
     grid-template-columns: auto;
     justify-content: center;
@@ -86,6 +86,13 @@
 
   .menu__marca {
     justify-self: center;
+  }
+}
+
+/* Celular bem estreito (ate 360px): os itens um pouco mais justos, para caberem na linha. */
+@media (max-width: 360px) {
+  .menu__item {
+    padding-inline: 10px;
   }
 }
 

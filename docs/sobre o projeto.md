@@ -14,6 +14,7 @@
 - [Tela Lições](#tela-lições)
 - [Tela de cada lição](#tela-de-cada-lição)
 - [Tela Orações](#tela-orações)
+- [Tela Evangelho do dia](#tela-evangelho-do-dia)
 - [Tela Quem somos](#tela-quem-somos)
 - [Página não encontrada](#página-não-encontrada)
 - [Rotas e páginas](#rotas-e-páginas)
@@ -26,7 +27,7 @@
 
 Consagra-te é o nome de uma formação de consagração a Nossa Senhora, que o usuário está fazendo e não criou. Este é o site dela: leva para a internet a apostila da formação: as 34 lições, as orações e as curiosidades, abertas a qualquer pessoa, sem cadastro.
 
-O projeto começou em 09/12/2026. A apostila é física e será digitada aos poucos pelo usuário; por isso, o site já tem a página inicial, a tela Orações (com as orações básicas) e as telas das lições, com os títulos e os subtítulos das 34 lições da apostila e, nas lições 1 a 3, textos de exemplo, só para ver o formato (ver `Conteúdo da apostila` em `docs/ideias.md`).
+O projeto começou em 09/12/2026. A apostila é física e será digitada aos poucos pelo usuário; por isso, o site já tem a página inicial, a tela Orações (com as orações básicas), a tela Evangelho do dia (que traz sozinha, a cada dia, as leituras e o Evangelho da liturgia) e as telas das lições, com os títulos e os subtítulos das 34 lições da apostila e, nas lições 1 a 3, textos de exemplo, só para ver o formato (ver `Conteúdo da apostila` em `docs/ideias.md`).
 
 O repositório segue o modelo do Divulga (que por sua vez segue o SC Censo Diário): monorepositório com `frontend/`, `docs/` e `scripts/` na raiz, as mesmas convenções de código e o mesmo formato de documentação. Diferente do Divulga, não há backend: o site é só frontend, publicado na Vercel. O visual (cores e fontes) é inspirado no bible.com, e a página inicial segue a mecânica da apresentação do Divulga.
 
@@ -43,7 +44,7 @@ Objetivos iniciais, a refinar conforme as telas forem criadas:
 - ajudar a pessoa a seguir o processo lição por lição;
 - levar a consagração a mais pessoas, com links fáceis de compartilhar.
 
-Hoje existem a página inicial, a tela Orações, com 10 orações, a tela Lições, com a grade das 34 lições e os nomes delas, a tela de cada lição (por enquanto, com textos de exemplo nas lições 1 a 3, escritos só para ver o formato, e só o título, o subtítulo e o `O que senti` nas outras) e a tela Quem somos (versão inicial), aberta pelo rodapé.
+Hoje existem a página inicial, a tela Orações, com 10 orações, a tela Lições, com a grade das 34 lições e os nomes delas, a tela de cada lição (por enquanto, com textos de exemplo nas lições 1 a 3, escritos só para ver o formato, e só o título, o subtítulo e o `O que senti` nas outras), a tela Evangelho do dia, com as leituras e o Evangelho de hoje buscados na Liturgia Diária da CNBB, e a tela Quem somos (versão inicial), aberta pelo rodapé.
 
 ## Tecnologias
 
@@ -72,10 +73,11 @@ Consagra-te/
 │   │   │   ├── apresentacao/   dados, seções e o aparecer em sequência da página inicial
 │   │   │   ├── licoes/         dados das lições, a grade, a caixa de troca, o texto, a oração da lição, o O que senti e a anterior e a próxima
 │   │   │   ├── oracoes/        textos das orações e a lista que abre e fecha
+│   │   │   ├── evangelho/      a busca das leituras do dia na API, a leitura da resposta e os textos
 │   │   │   ├── quemSomos/      textos de Quem somos, as seções e o cartão de quem faz
 │   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, ícone do Instagram, topo das telas, pular para o conteúdo e hooks de rolagem
 │   │   ├── estilos/            tema e regras globais
-│   │   ├── telas/              inicio, licoes, licao, oracoes, quemSomos e naoEncontrada
+│   │   ├── telas/              inicio, licoes, licao, oracoes, evangelho, quemSomos e naoEncontrada
 │   │   ├── App.tsx             rotas do site
 │   │   ├── configuracaoTestes.ts
 │   │   ├── entradaServidor.tsx a tela de cada endereço em HTML, no build (vite build --ssr)
@@ -126,8 +128,8 @@ As variáveis estão em `frontend/src/estilos/global.css` e no `dicionário de d
 
 ## Menu e rodapé
 
-- **Menu:** fixo no topo, quase opaco e com o conteúdo passando desfocado por baixo. O nome `Consagra-te`, escrito em serifa itálica (como a palavra em itálico dos títulos grandes), com o `-te` em vermelho, à esquerda, leva ao início; os três itens (`Início`, `Lições` e `Orações`) ficam no centro da barra, em pílulas; o da tela aberta fica branco (e também nas subpáginas, como `/licoes/1`). O símbolo (o `M` branco num círculo vermelho, o mesmo da arte da página inicial) fica só no ícone da aba. Não há gaveta no celular: até 640px, o nome fica à esquerda e os itens à direita, mais justos; até 380px, o nome fica em cima e os itens embaixo, centralizados.
-- **Rodapé:** organizado como o do Divulga, na superfície um pouco mais clara. À esquerda, o nome `Consagra-te` em serifa itálica, com o `-te` em vermelho, como no menu, uma linha sobre o site e os contatos: o Instagram (`luisnanddo`, abre em outra aba) e o e-mail (`77luisnando@gmail.com`), com o ícone de cada um. À direita, os grupos `Explorar` (`Início`, `Lições` e `Orações`) e `Saiba mais` (`Quem somos`). Embaixo, `© ano Consagra-te`. No hover, o sublinhado dos links sobe aos poucos, e o contato desliza um pouco para a direita.
+- **Menu:** fixo no topo, quase opaco e com o conteúdo passando desfocado por baixo. O nome `Consagra-te`, escrito em serifa itálica (como a palavra em itálico dos títulos grandes), com o `-te` em vermelho, à esquerda, leva ao início; os quatro itens (`Início`, `Evangelho`, `Orações` e `Lições`) ficam no centro da barra, em pílulas; o da tela aberta fica branco (e também nas subpáginas, como `/licoes/1`). O símbolo (o `M` branco num círculo vermelho, o mesmo da arte da página inicial) fica só no ícone da aba. Não há gaveta no celular: até 640px, o nome fica à esquerda e os itens à direita, mais justos; até 480px, onde os quatro itens não cabem ao lado do nome, o nome fica em cima e os itens embaixo, centralizados (até 360px, um pouco mais juntos).
+- **Rodapé:** organizado como o do Divulga, na superfície um pouco mais clara. À esquerda, o nome `Consagra-te` em serifa itálica, com o `-te` em vermelho, como no menu, uma linha sobre o site e os contatos: o Instagram (`luisnanddo`, abre em outra aba) e o e-mail (`77luisnando@gmail.com`), com o ícone de cada um. À direita, os grupos `Explorar` (`Início`, `Evangelho`, `Orações` e `Lições`) e `Saiba mais` (`Quem somos`). Embaixo, `© ano Consagra-te`. No hover, o sublinhado dos links sobe aos poucos, e o contato desliza um pouco para a direita.
 - **Pular para o conteúdo:** o primeiro item do Tab, escondido até receber o foco, leva o foco direto à tela.
 
 ## Página inicial
@@ -166,6 +168,19 @@ A âncora do endereço abre a oração dela e rola até ela, abaixo do menu (ex.
 
 As orações ficam em ordem alfabética: Ave-Maria, Creio, Glória ao Pai, Lembrai-vos, Ó meu Jesus, Ó Senhora minha, Pai-Nosso, Salve-Rainha, Santo Anjo e Sinal da Cruz.
 
+## Tela Evangelho do dia
+
+O topo (`Evangelho do dia.` e a frase, no mesmo estilo da tela Lições) e as leituras da missa de hoje, numa coluna de leitura da largura da lição. Os textos não ficam no site: ao abrir a tela, o navegador os busca na API Liturgia Diária (`https://liturgia.up.railway.app/v2/`), que traz a liturgia da CNBB de cada dia; assim a tela muda sozinha todo dia, sem atualizar o site (ver `Evangelho do dia pela API Liturgia Diária` em `docs/decisoes.md`).
+
+- **Enquanto busca:** `Buscando as leituras de hoje…`, num quadro na cor dos cartões. É também o que fica no HTML gerado no build.
+- **O dia:** no alto, com o ícone de calendário em vermelho, o dia por extenso e o dia na liturgia (ex.: `10 de dezembro de 2026 · 5ª feira da 2ª Semana do Advento`).
+- **As leituras, na ordem da missa:** a primeira leitura, o salmo responsorial, a segunda leitura (só nos domingos e nas solenidades; nos outros dias a API não traz) e o Evangelho, cada uma num quadro grande na cor dos cartões, como a oração da lição. Em cada quadro: o nome (`Primeira leitura`, `Salmo responsorial`, `Segunda leitura` ou `Evangelho`) em vermelho e a referência (ex.: `· Mt 11,11-15`) em cinza, pequenos e em maiúsculas; o título (ex.: `Leitura do livro do profeta Isaías`) em serifa; o texto em `Source Serif 4`, em parágrafos quando a API os separa, com o número de cada versículo pequeno, em vermelho e acima da linha; e a aclamação em serifa itálica (`Palavra do Senhor.` nas leituras e `Palavra da Salvação.` no Evangelho).
+- **O salmo:** no lugar do título, o refrão em serifa itálica, depois de um `R.` em vermelho (ex.: `R. Misericórdia e piedade é o Senhor!`); as estrofes, uma por parágrafo, sem o travessão do começo, mais separadas e com uma linha cinza ao lado; e sem aclamação no fim.
+- **A fonte:** embaixo dos quadros, `Textos da Liturgia Diária da CNBB.`, com o link da CNBB.
+- **Se a API não responder** (em até 15 segundos, porque o servidor dela dorme quando ninguém usa) ou responder sem o Evangelho: o aviso `Não foi possível trazer as leituras de hoje agora.`, o link da Liturgia Diária da CNBB e o botão `Tentar de novo`. Sem a primeira leitura, o salmo ou a segunda leitura, a tela mostra só o que veio.
+
+O dia é o de hoje no horário de Brasília, e não no fuso do aparelho. As leituras buscadas ficam guardadas enquanto o site está aberto: ao voltar para a tela, elas aparecem na hora.
+
 ## Tela Quem somos
 
 Versão inicial, aberta pelo `Quem somos` do rodapé (`/quem-somos`), no formato do `Quem somos` do Divulga, numa coluna de leitura:
@@ -189,6 +204,7 @@ Para qualquer endereço que não existe: o aviso `Página não encontrada.` e o 
 | `/licoes` | Lições |
 | `/licoes/1` até `/licoes/34` | Cada lição |
 | `/oracoes` | Orações (com `#id` para abrir uma) |
+| `/evangelho` | Evangelho do dia |
 | `/quem-somos` | Quem somos (aberta pelo rodapé) |
 | qualquer outra | Página não encontrada |
 
@@ -202,11 +218,11 @@ O `npm run build` gera, em `frontend/dist`, um HTML por endereço, já com o con
 
 1. `vite build`: o site (o JavaScript, o CSS e o `index.html`, que é o modelo das páginas);
 2. `vite build --ssr src/entradaServidor.tsx`: as telas desenhadas no Node, em `frontend/dist-ssr` (fora do git);
-3. `node gerarPaginas.mjs`: grava `index.html` (o início), `licoes.html`, `licoes/1.html` até `licoes/34.html`, `oracoes.html`, `quem-somos.html` e `404.html`, cada um com o título, a descrição, o endereço (`canonical` e `og:url`) e o texto da tela, e também o `sitemap.xml` (as 38 páginas), o `robots.txt` (tudo liberado, com o endereço do sitemap) e o `llms.txt` (o guia do site para IAs, com o link de cada página, lição e oração).
+3. `node gerarPaginas.mjs`: grava `index.html` (o início), `licoes.html`, `licoes/1.html` até `licoes/34.html`, `oracoes.html`, `evangelho.html`, `quem-somos.html` e `404.html`, cada um com o título, a descrição, o endereço (`canonical` e `og:url`) e o texto da tela, e também o `sitemap.xml` (as 39 páginas), o `robots.txt` (tudo liberado, com o endereço do sitemap) e o `llms.txt` (o guia do site para IAs, com o link de cada página, lição e oração).
 
 No navegador, o `main.tsx` assume o HTML pronto quando ele é do endereço aberto (`data-rota` no `#root`); na 404 e com âncora (`/oracoes#ave-maria`), desenha a tela de novo. Sem JavaScript, o texto aparece inteiro (o `sem-javascript.css` mostra o que espera as animações).
 
-O `frontend/vercel.json` fixa o comando do build, serve cada página sem o `.html` no endereço (`cleanUrls`) e sem a barra no fim (`trailingSlash`), deixa a Vercel servir a `404.html` (com o status 404) para o que não existe e põe os cabeçalhos de segurança (política de conteúdo, sem abrir em moldura e sem câmera, microfone ou localização). As fontes e os ícones vêm do próprio site, então a política de conteúdo não abre nenhum endereço de fora.
+O `frontend/vercel.json` fixa o comando do build, serve cada página sem o `.html` no endereço (`cleanUrls`) e sem a barra no fim (`trailingSlash`), deixa a Vercel servir a `404.html` (com o status 404) para o que não existe e põe os cabeçalhos de segurança (política de conteúdo, sem abrir em moldura e sem câmera, microfone ou localização). As fontes e os ícones vêm do próprio site; a política de conteúdo só abre um endereço de fora, o da API das leituras do dia (`https://liturgia.up.railway.app`, em `connect-src`), para o navegador buscar os textos.
 
 ## Execução local
 
@@ -247,7 +263,7 @@ No PowerShell, se a política de execução bloquear o `npm`, use `npm.cmd` (ex.
 ## Testes
 
 - `npm run test`, na raiz, roda os testes do frontend (Vitest) e os dos scripts (`node --test scripts/*.test.mjs`).
-- Frontend: o título da aba, a marcação do item do menu, os dados das orações (ids únicos e que servem de âncora, em ordem alfabética, todas terminando em `Amém.`), a lista das orações (fechadas no começo, abrir e fechar uma sem mexer nas outras, a da âncora já aberta), os dados das lições (os 34 títulos de 1 a 34, em ordem e sem título repetido, um texto por lição, as orações pelo id existem, o número do endereço e as vizinhas), a grade das lições (as 34 com link e o título, sem o subtítulo), a tela de cada lição (o texto, o subtítulo só no topo, as orações, a troca pela caixa e pelos cartões para qualquer lição, o que a pessoa escreveu guardado por lição, a lição ainda sem texto com o título, o subtítulo e o `O que senti` e o número fora das 34), a tela Quem somos (as seções, o autor e os contatos), as letras que rolam (o leitor de tela ouve a frase inteira), o rodapé (os links do Explorar e do Saiba mais, o Instagram em outra aba e o e-mail) e a página não encontrada.
-- Páginas geradas no build: a lista das páginas (as 38, sem endereço repetido, com título e descrição próprios), o arquivo de cada uma, o HTML montado (título, descrição, endereço e conteúdo, com aspas escapadas; a 404 fora das buscas; o build para se o `index.html` mudar), o sitemap, o `robots.txt` e o `llms.txt` (o link de cada lição e oração); o HTML de cada tela traz o texto dela (inclusive o das orações fechadas); e, para o início, a grade, duas lições, as orações e Quem somos, o React assume o HTML gerado sem nenhuma diferença, também com um `O que senti` guardado.
+- Frontend: o título da aba, os itens do menu (na ordem) e a marcação do item da tela aberta, os dados das orações (ids únicos e que servem de âncora, em ordem alfabética, todas terminando em `Amém.`), a lista das orações (fechadas no começo, abrir e fechar uma sem mexer nas outras, a da âncora já aberta), os dados das lições (os 34 títulos de 1 a 34, em ordem e sem título repetido, um texto por lição, as orações pelo id existem, o número do endereço e as vizinhas), a grade das lições (as 34 com link e o título, sem o subtítulo), a tela de cada lição (o texto, o subtítulo só no topo, as orações, a troca pela caixa e pelos cartões para qualquer lição, o que a pessoa escreveu guardado por lição, a lição ainda sem texto com o título, o subtítulo e o `O que senti` e o número fora das 34), as leituras do dia (o dia no horário de Brasília, o endereço da API, a leitura da resposta com as duas leituras e o salmo, o salmo sem o refrão e o que vem sem texto, a do dia de semana sem a segunda e a que vem sem o Evangelho, a data por extenso, os parágrafos, as estrofes sem o travessão, os números dos versículos separados do texto, também no começo, e os outros números não; na tela, o aviso enquanto busca, a primeira leitura, o salmo com o `R.` e as estrofes e o Evangelho, com as aclamações e a fonte, a segunda leitura entre o salmo e o Evangelho no domingo, o aviso de erro com o link da CNBB e o `Tentar de novo`, e as leituras já buscadas sem buscar de novo), a tela Quem somos (as seções, o autor e os contatos), as letras que rolam (o leitor de tela ouve a frase inteira), o rodapé (os links do Explorar, com o Evangelho, e do Saiba mais, o Instagram em outra aba e o e-mail) e a página não encontrada.
+- Páginas geradas no build: a lista das páginas (as 39, sem endereço repetido, com título e descrição próprios), o arquivo de cada uma, o HTML montado (título, descrição, endereço e conteúdo, com aspas escapadas; a 404 fora das buscas; o build para se o `index.html` mudar), o sitemap, o `robots.txt` e o `llms.txt` (o link de cada lição e oração); o HTML de cada tela traz o texto dela (inclusive o das orações fechadas; no Evangelho do dia, o aviso de que está buscando as leituras); e, para o início, a grade, duas lições, as orações, o Evangelho e Quem somos, o React assume o HTML gerado sem nenhuma diferença, também com um `O que senti` guardado.
 - Scripts: a comparação da versão do Node, a quebra de linha do `package-lock`, o aviso do git e a arte (os SVGs no repositório são os que o gerador produz, e a coroa animada tem as doze estrelas, sem `<style>` nem script).
 - A página inicial (rolagem suave, animações e a arte) é conferida no navegador.

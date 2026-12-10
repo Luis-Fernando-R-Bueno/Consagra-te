@@ -39,11 +39,12 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 
 ## Telas
 
-### Menu com Início, Lições e Orações
+### Menu com Início, Evangelho, Orações e Lições
 
-- **Decisão:** um menu "extremamente básico", fixo no topo: o nome `Consagra-te`, só escrito, à esquerda, em serifa itálica, como a palavra em itálico dos títulos grandes, com o `-te` em vermelho (o mesmo no rodapé), e três itens (`Início`, `Lições` e `Orações`) no centro, o da tela aberta em branco. O símbolo do site (o `M` branco num círculo vermelho) fica só no ícone da aba.
-- **Por quê:** pedido do usuário ("um menu extremamente básico com a tela inicial, lições e orações"; "Centralize as opções de tela no menu"; "Remova o logo tipo, deixe apenas na guia"; "Eu pedi para tirar a logo, mas era para manter a parte escrita Consagra-te"; "Deixe a palavra Consagra-te do menu e do rodapé com o mesmo css de 'de cada vez.' na frase 'Uma lição de cada vez.'"; depois, "Melhor! Volte como estava antes e deixe apenas o '-te'" e "Deixa toda a palavra com a fonte de -te").
+- **Decisão:** um menu "extremamente básico", fixo no topo: o nome `Consagra-te`, só escrito, à esquerda, em serifa itálica, como a palavra em itálico dos títulos grandes, com o `-te` em vermelho (o mesmo no rodapé), e quatro itens (`Início`, `Evangelho`, `Orações` e `Lições`) no centro, o da tela aberta em branco. O símbolo do site (o `M` branco num círculo vermelho) fica só no ícone da aba.
+- **Por quê:** pedido do usuário ("um menu extremamente básico com a tela inicial, lições e orações"; "Centralize as opções de tela no menu"; "Remova o logo tipo, deixe apenas na guia"; "Eu pedi para tirar a logo, mas era para manter a parte escrita Consagra-te"; "Deixe a palavra Consagra-te do menu e do rodapé com o mesmo css de 'de cada vez.' na frase 'Uma lição de cada vez.'"; depois, "Melhor! Volte como estava antes e deixe apenas o '-te'" e "Deixa toda a palavra com a fonte de -te"; e, com o Evangelho do dia, "numa tela própria só com o Evangelho no Menu"; e a ordem, "Organize o Menu para ser: Início, Evangelho, Orações e Lições").
 - **Descartado:**
+  - a ordem `Início`, `Lições`, `Orações` e `Evangelho` (o Evangelho no fim, por ter chegado depois): o usuário pediu `Início`, `Evangelho`, `Orações` e `Lições`;
   - o símbolo com o nome à esquerda e os itens à direita, a primeira versão: o usuário pediu os itens no centro e o símbolo só na aba;
   - o menu só com os itens, sem o nome: o pedido era tirar só o símbolo, e não o nome escrito;
   - o nome inteiro em serifa branca, sem itálico, a primeira versão: o usuário pediu o estilo do itálico vermelho dos títulos;
@@ -52,12 +53,13 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 - **Escolhas da implementação:**
   - a palavra inteira fica em serifa seminegrito itálica, com o `Consagra` em branco e o `-te` em vermelho; o tamanho de cada lugar não muda (no menu, 24px no computador e 20px no celular; no rodapé, 28px), e o leitor de tela continua lendo `Consagra-te` numa palavra só;
   - os itens ficam no centro da barra inteira, e não no centro do espaço ao lado do nome;
-  - sem gaveta no celular, como a do Divulga: até 640px, o nome fica à esquerda e os itens à direita, mais justos; até 380px, onde as duas coisas não cabem numa linha, o nome fica em cima e os itens embaixo.
+  - sem gaveta no celular, como a do Divulga: até 640px, o nome fica à esquerda e os itens à direita, mais justos; até 480px, onde os quatro itens não cabem ao lado do nome (eles pedem uns 470px), o nome fica em cima e os itens embaixo, e até 360px os itens ficam um pouco mais juntos. Assim, a maioria dos celulares (de 360px a 430px) vê o menu em duas linhas;
+  - o rodapé (`Explorar`) mostra os mesmos itens, na mesma ordem, e as páginas geradas no build (o sitemap e o `llms.txt`) seguem a ordem do menu.
 - **Data:** 09/12/2026.
 
 ### Rodapé como o do Divulga
 
-- **Decisão:** o rodapé segue o do Divulga: à esquerda, o nome do site, uma linha sobre ele e as formas de contato (Instagram e e-mail); à direita, os grupos `Explorar` (as três telas) e `Saiba mais` (`Quem somos`); embaixo, `© ano Consagra-te`.
+- **Decisão:** o rodapé segue o do Divulga: à esquerda, o nome do site, uma linha sobre ele e as formas de contato (Instagram e e-mail); à direita, os grupos `Explorar` (as telas do menu) e `Saiba mais` (`Quem somos`); embaixo, `© ano Consagra-te`.
 - **Por quê:** pedido do usuário ("Organize o rodapé igual do Divulga, com explorar, quem somos e as formas de contato (email e instagram)").
 - **Escolhas da implementação:**
   - no lugar do logotipo do Divulga entra o nome `Consagra-te` escrito, o mesmo do menu;
@@ -180,7 +182,8 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 - **Descartado:** a frase no estilo do texto das seções (maior e sem a linha), a primeira versão: o usuário pediu o estilo do subtítulo.
 - **Escolhas da implementação:**
   - a frase usa a mesma classe do subtítulo (`.texto-com-linha`) e fica à mesma distância do título (20px);
-  - o topo das telas é um componente só (`compartilhado/cabecalhoTela`), e o estilo novo é uma opção dele (`textoComLinha`): a tela Quem somos, que usa o mesmo topo, continua com a frase no estilo do texto das seções, porque o pedido citou só as duas frases.
+  - o topo das telas é um componente só (`compartilhado/cabecalhoTela`), e o estilo novo é uma opção dele (`textoComLinha`): a tela Quem somos, que usa o mesmo topo, continua com a frase no estilo do texto das seções, porque o pedido citou só as duas frases;
+  - a tela Evangelho do dia, que veio depois, usa o mesmo estilo das telas Lições e Orações, porque também é uma tela de leitura.
 - **Data:** 09/12/2026.
 
 ### Lista da caixa de troca de lição
@@ -199,6 +202,31 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
   - na caixa fechada, o título fica numa linha e some num degradê antes da seta: com a lista personalizável, o texto mora num elemento interno do navegador, que não aceita as reticências. Na lista nativa, continuam as reticências;
   - a regra da lista aberta usa `:open` na caixa (`.seletor-licao__caixa:open::picker(select)`), e não `:popover-open` na lista: o minificador de CSS do build (lightningcss) recusa a segunda forma.
 - **Data:** 09/12/2026.
+
+### Evangelho do dia pela API Liturgia Diária
+
+- **Decisão:** a tela `Evangelho do dia` (`/evangelho`), com um item no menu, mostra as leituras da missa de hoje: a primeira leitura, o salmo responsorial, a segunda leitura (nos domingos e nas solenidades) e o Evangelho, nessa ordem. Os textos não ficam no site: ao abrir a tela, o navegador os busca na API Liturgia Diária (`https://liturgia.up.railway.app/v2/`, projeto livre em `github.com/Dancrf/liturgia-diaria`), que traz a liturgia da CNBB de cada dia. O site nunca precisa ser atualizado para as leituras mudarem.
+- **Por quê:** pedido do usuário ("quero colocar o evangelho do dia no site, mas não quero ter que atualizar todos os dias. Pensei uma API livre que permita fazer isso"; depois, "faça o A, numa tela própria só com o Evangelho no Menu"; e, em seguida, "Adicione antes do evangelho a primeira e a segunda leitura diária" e "Inclua o salmo"). Das três formas apresentadas, a escolhida foi a A, a busca direto no navegador: a API aceita pedidos de qualquer site (CORS aberto), e o site continua só frontend, sem nada para manter.
+- **Descartado:**
+  - **B, uma função na Vercel entre o site e a API:** guardaria a resposta em cache e esconderia a API do navegador, mas tira o site do "só frontend" e não ajuda quando a API cai (a função também ficaria sem o texto). Fica como caminho se a API ficar lenta ou instável;
+  - **a tela só com o Evangelho**, a primeira versão: o usuário pediu a primeira e a segunda leitura antes dele;
+  - **a bolinha na cor litúrgica do dia** ao lado da data: o usuário pediu para trocar ("Mude a bolinha roxa [...]. Pode alterar até por algum ícone"); entrou o ícone de calendário, e a cor litúrgica saiu da tela;
+  - **C, o Evangelho gravado no build, com um build por dia:** o texto chegaria pronto no HTML, para buscadores e IAs, mas pede um agendamento diário na Vercel (ou no GitHub), e um dia de falha deixaria o Evangelho do dia anterior no ar.
+- **Escolhas da implementação:**
+  - o dia pedido à API é o de hoje no horário de Brasília (`America/Sao_Paulo`), e não no fuso do aparelho, para ser o do calendário da CNBB;
+  - a tela mostra, no alto, o ícone de calendário em vermelho com o dia por extenso e o dia na liturgia; depois, cada leitura num quadro, com o nome e a referência, o título, o texto e a aclamação da missa (`Palavra do Senhor.` nas leituras e `Palavra da Salvação.` no Evangelho); e cita a fonte embaixo (`Textos da Liturgia Diária da CNBB.`, com o link), sem citar a API;
+  - a segunda leitura só aparece quando a API a traz (domingos e solenidades);
+  - o salmo fica entre a primeira e a segunda leitura, como na missa: o refrão no lugar do título, com um `R.` em vermelho, e as estrofes uma por parágrafo, sem o travessão que vem no texto da API, com uma linha cinza ao lado e sem aclamação no fim;
+  - quando a API separa o texto em parágrafos (com quebras de linha), a tela mantém os parágrafos;
+  - os números dos versículos vêm colados na palavra seguinte (`15Quem tem ouvidos`); a tela os separa e mostra pequenos, em vermelho e acima da linha;
+  - a busca espera até 15 segundos (o servidor da API dorme quando ninguém usa e demora a acordar). Se ela falha, ou se a resposta vem sem o Evangelho, a tela mostra um aviso, o link da Liturgia Diária da CNBB e o botão `Tentar de novo`;
+  - o HTML gerado no build traz só o topo e o `Buscando as leituras de hoje…` (o texto só chega no navegador), e o React assume a página sem diferenças. A página entra no sitemap e no `llms.txt` com uma descrição que diz que ela muda a cada dia;
+  - as leituras buscadas ficam guardadas enquanto o site está aberto: ao voltar para a tela, elas aparecem na hora, sem buscar de novo;
+  - a política de conteúdo do `frontend/vercel.json` abre só o endereço da API no `connect-src`.
+- **Em aberto:**
+  - os direitos do texto da CNBB (a tradução oficial da liturgia) e se a citação da fonte basta (ver `Evangelho do dia` em `docs/ideias.md`);
+  - a API é um projeto pessoal, num servidor gratuito: se ela sair do ar, a tela fica só com o aviso (ver `Evangelho do dia` em `docs/ideias.md`).
+- **Data:** 10/12/2026.
 
 ## Visual
 
@@ -270,7 +298,7 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 - **Por quê:** decisão do usuário ("como o site é apenas frontend, vou usar o mesmo modelo. Vercel, typescript…"). Público e sem conta, o site não tem o que guardar num servidor.
 - **Escolhas da implementação:**
   - a pasta `frontend/` fica separada da raiz, como no Divulga, para um backend poder entrar depois sem reorganizar o projeto;
-  - o `frontend/vercel.json` serve cada página gerada no build sem o `.html` no endereço (`cleanUrls`) e sem a barra no fim (`trailingSlash`), deixa a Vercel servir a `404.html` para o que não existe e põe os cabeçalhos de segurança do Divulga, sem os endereços do mapa e do CEP, que aqui não são usados. Ele também fixa o comando do build (`npm run build`), que é o que gera as páginas (ver `Site aberto a buscadores e IAs`);
+  - o `frontend/vercel.json` serve cada página gerada no build sem o `.html` no endereço (`cleanUrls`) e sem a barra no fim (`trailingSlash`), deixa a Vercel servir a `404.html` para o que não existe e põe os cabeçalhos de segurança do Divulga, sem os endereços do mapa e do CEP, que aqui não são usados, e com o da API do Evangelho do dia no `connect-src` (ver `Evangelho do dia pela API Liturgia Diária`). Ele também fixa o comando do build (`npm run build`), que é o que gera as páginas (ver `Site aberto a buscadores e IAs`);
   - só as bibliotecas que uma tela pede: React, React Router, `lucide-react` (os ícones, os mesmos do Divulga), `lenis` (a rolagem suave da página inicial) e as fontes do Fontsource;
   - com poucas telas, todas vão no mesmo arquivo do site; quando as lições entrarem, cada tela pode passar a ser baixada só quando aberta, como no Divulga, desde que a tela do endereço esteja carregada antes de o React assumir a página gerada no build;
   - a rolagem a cada navegação é uma versão curta da do Divulga: topo ou âncora ao navegar, e a posição devolvida pelo próprio navegador ao voltar.
@@ -316,9 +344,9 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
   - o `noindex` até as lições estarem no site (escolha da implementação, como no Divulga, para um site sem conteúdo não aparecer nas buscas): o usuário pediu o site nas buscas já;
   - o site desenhado só no navegador, com todos os endereços mandados para o `index.html` vazio: quem não roda JavaScript não via o conteúdo.
 - **Escolhas da implementação:**
-  - o `npm run build` faz o build do site, um segundo build que desenha as telas no Node (`vite build --ssr src/entradaServidor.tsx`, com a mesma árvore do site) e roda o `gerarPaginas.mjs`, que grava um HTML por endereço (as 38 páginas e a 404), o `sitemap.xml`, o `robots.txt` e o `llms.txt`. Tudo sai dos mesmos dados das telas (`src/paginas.ts`): uma lição ou oração nova entra sozinha;
+  - o `npm run build` faz o build do site, um segundo build que desenha as telas no Node (`vite build --ssr src/entradaServidor.tsx`, com a mesma árvore do site) e roda o `gerarPaginas.mjs`, que grava um HTML por endereço (as 39 páginas e a 404), o `sitemap.xml`, o `robots.txt` e o `llms.txt`. Tudo sai dos mesmos dados das telas (`src/paginas.ts`): uma lição ou oração nova entra sozinha;
   - no navegador, o React assume o HTML pronto (hydrate) quando ele é do endereço aberto (o `data-rota` do `#root`) e desenha de novo quando não é (no `npm run dev` e na 404) ou quando há âncora (`/oracoes#ave-maria` abre a oração, fechada no HTML). Um teste gera o HTML de cada tela e confere que o React desenha igual;
-  - o que só existe no navegador começa igual ao HTML gerado e muda logo depois: o `O que senti` começa vazio e recebe o texto guardado, e os cartões que sobem ao rolar começam escondidos;
+  - o que só existe no navegador começa igual ao HTML gerado e muda logo depois: o `O que senti` começa vazio e recebe o texto guardado, os cartões que sobem ao rolar começam escondidos, e a tela do Evangelho do dia começa no `Buscando as leituras de hoje…`;
   - os textos da abertura chegam transparentes no HTML, para não aparecerem e sumirem quando a animação de entrada começa; sem JavaScript, o `sem-javascript.css` mostra tudo o que espera uma animação;
   - o `robots.txt` libera o site inteiro para todos os robôs, inclusive os de IA, e aponta o `sitemap.xml`; o `llms.txt` (formato de llmstxt.org) descreve o site e lista as páginas, as lições e as orações, com o endereço de cada uma;
   - a página não encontrada (`404.html`) fica fora das buscas (`noindex`) e do sitemap, e a Vercel a serve com o status 404.

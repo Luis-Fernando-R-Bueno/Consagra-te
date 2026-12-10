@@ -1,7 +1,8 @@
 import { Route, Routes } from 'react-router-dom'
 import LayoutPrincipal from './componentes/compartilhado/layoutPrincipal'
 import useRolagemNavegacao from './componentes/compartilhado/useRolagemNavegacao'
-import { ROTA_INICIO, ROTA_LICAO, ROTA_LICOES, ROTA_ORACOES, ROTA_QUEM_SOMOS } from './rotas'
+import { ROTA_EVANGELHO, ROTA_INICIO, ROTA_LICAO, ROTA_LICOES, ROTA_ORACOES, ROTA_QUEM_SOMOS } from './rotas'
+import Evangelho from './telas/evangelho'
 import Inicio from './telas/inicio'
 import Licao from './telas/licao'
 import Licoes from './telas/licoes'
@@ -23,6 +24,7 @@ function App() {
         <Route path={ROTA_LICOES} element={<Licoes />} />
         <Route path={ROTA_LICAO} element={<Licao />} />
         <Route path={ROTA_ORACOES} element={<Oracoes />} />
+        <Route path={ROTA_EVANGELHO} element={<Evangelho />} />
         <Route path={ROTA_QUEM_SOMOS} element={<QuemSomos />} />
         <Route path="*" element={<NaoEncontrada />} />
       </Route>

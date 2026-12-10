@@ -11,6 +11,7 @@ export const DESCRICAO_DO_SITE = 'A consagração a Nossa Senhora, lição por l
 export const TITULOS_DAS_TELAS = {
   licoes: 'Lições',
   oracoes: 'Orações',
+  evangelho: 'Evangelho do dia',
   quemSomos: 'Quem somos',
   naoEncontrada: 'Página não encontrada',
 } as const

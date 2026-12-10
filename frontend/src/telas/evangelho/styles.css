@@ -1,0 +1,4 @@
+/* Coluna de leitura, da largura da licao. */
+.pagina-evangelho {
+  max-width: calc(720px + 2 * var(--conteudo-margem));
+}

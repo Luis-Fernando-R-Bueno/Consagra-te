@@ -1,4 +1,4 @@
-import { ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
+import { ROTA_EVANGELHO, ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
 
 export type ItemMenu = {
   rotulo: string
@@ -8,8 +8,9 @@ export type ItemMenu = {
 // Os itens do menu, na ordem: o mesmo nome aparece no rodape.
 export const ITENS_MENU: ItemMenu[] = [
   { rotulo: 'Início', destino: ROTA_INICIO },
-  { rotulo: 'Lições', destino: ROTA_LICOES },
+  { rotulo: 'Evangelho', destino: ROTA_EVANGELHO },
   { rotulo: 'Orações', destino: ROTA_ORACOES },
+  { rotulo: 'Lições', destino: ROTA_LICOES },
 ]
 
 export type MarcacaoItem = {
