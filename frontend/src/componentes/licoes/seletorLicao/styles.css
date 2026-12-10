@@ -28,9 +28,12 @@
   max-width: 100%;
 }
 
+/* Largura fixa: solta, a caixa nativa fica da largura da opcao mais longa (os titulos da apostila
+   chegam a 76 caracteres) e cai para a linha de baixo, com a seta fora dela. */
 .seletor-licao__caixa {
+  width: 360px;
   min-height: 44px;
-  max-width: min(100%, 360px);
+  max-width: 100%;
   padding: 0 48px 0 20px;
   border: 1px solid var(--color-border);
   border-radius: var(--raio-pilula);

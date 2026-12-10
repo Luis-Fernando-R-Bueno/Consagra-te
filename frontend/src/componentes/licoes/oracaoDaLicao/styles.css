@@ -2,11 +2,11 @@
   margin-top: clamp(48px, 7vw, 72px);
   padding: clamp(28px, 5vw, 48px);
   border-radius: var(--raio-quadro);
-  background: var(--cor-fundo);
+  background: var(--color-surface-subtle);
 }
 
 .oracao-da-licao__rotulo {
-  color: var(--cor-destaque);
+  color: var(--color-marca);
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.12em;

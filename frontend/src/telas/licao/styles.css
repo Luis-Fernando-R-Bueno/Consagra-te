@@ -16,18 +16,14 @@
   text-transform: uppercase;
 }
 
-.pagina-licao__aviso {
-  margin-top: 20px;
-  padding-left: 16px;
-  border-left: 3px solid var(--color-marca);
-  color: var(--color-text-muted);
-  font-size: 0.9375rem;
-  text-wrap: pretty;
+/* Os titulos da apostila sao longos (ate 76 caracteres): aqui o titulo grande fica menor que o das
+   outras telas, para nao ocupar a tela inteira. */
+.pagina-licao__titulo {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
 }
 
-.pagina-licao__em-breve {
-  color: var(--color-text-muted);
-  font-family: var(--fonte-leitura);
-  font-size: 1.25rem;
-  line-height: 1.7;
+/* O subtitulo (o que vem entre parenteses no sumario da apostila). O visual vem de .texto-com-linha,
+   o mesmo da frase do topo das telas Licoes e Oracoes. */
+.pagina-licao__subtitulo {
+  margin-top: 20px;
 }

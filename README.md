@@ -14,12 +14,12 @@
 </p>
 
 <p align="center">
-  🌐 <strong>No ar:</strong> ainda não publicado (a publicação na Vercel é o próximo passo)
+  🌐 <strong>No ar:</strong> <a href="https://consagrate.vercel.app/">consagrate.vercel.app</a>
 </p>
 
 <p align="center">
-  <a href="#-telas">
-    <img src="https://img.shields.io/badge/Ver%20as%20telas-f04c59?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Ver as telas">
+  <a href="https://consagrate.vercel.app/">
+    <img src="https://img.shields.io/badge/Acessar%20o%20site-f04c59?style=for-the-badge&logo=vercel&logoColor=white" alt="Acessar o site">
   </a>
   <a href="#-como-executar">
     <img src="https://img.shields.io/badge/Executar%20localmente-121212?style=for-the-badge&logo=vite&logoColor=f04c59" alt="Executar localmente">
@@ -60,13 +60,15 @@ O site **não cria a formação nem muda o conteúdo dela**: só leva o mesmo ma
 
 ## 📸 Telas
 
+Para ver o site funcionando, acesse [consagrate.vercel.app](https://consagrate.vercel.app/).
+
 ### 🏠 Página inicial
 
 Longa e de apresentação: a abertura com a arte da coroa de doze estrelas (Ap 12,1), os três passos da consagração, o que o site reúne, a frase de Maria em Caná e o convite para começar pelas orações.
 
 <p align="center">
   <img src="./frontend/assets/tela-caminho.png" width="49%" alt="Seção Um caminho de preparação, passo a passo, com os cartões 1. Ler, 2. Meditar e 3. Rezar, no fundo cinza e com o ícone num círculo vermelho">
-  <img src="./frontend/assets/tela-no-site.png" width="49%" alt="Seção Tudo da consagração, num só lugar, com os cartões 34 Lições e 8 Orações">
+  <img src="./frontend/assets/tela-no-site.png" width="49%" alt="Seção Tudo da consagração, num só lugar, com os cartões 34 Lições e 10 Orações">
 </p>
 
 <p align="center">
@@ -76,24 +78,24 @@ Longa e de apresentação: a abertura com a arte da coroa de doze estrelas (Ap 1
 
 ### 🙏 Orações
 
-As orações básicas da vida cristã e as de Nossa Senhora, em cartões que abrem e fecham. O texto aparece em serifa de leitura, várias podem ficar abertas ao mesmo tempo, e um link como `/oracoes#ave-maria` já abre a oração dele.
+As orações básicas da vida cristã e as de Nossa Senhora, em ordem alfabética, em cartões que abrem e fecham. O texto aparece em serifa de leitura, várias podem ficar abertas ao mesmo tempo, e um link como `/oracoes#ave-maria` já abre a oração dele.
 
 <p align="center">
-  <img src="./frontend/assets/tela-oracoes.png" width="90%" alt="Tela Orações para cada dia., com a lista das orações e a Ave-Maria aberta">
+  <img src="./frontend/assets/tela-oracoes.png" width="90%" alt="Tela Orações para cada dia., com a lista das orações em ordem alfabética e a Ave-Maria aberta">
 </p>
 
 ### 📖 Lições
 
-A grade das 34 lições: as que já estão no site em cartões cinza com o número em vermelho, e as outras tracejadas, `Em breve`. Por enquanto, as lições 1 a 3 são **exemplos**, com texto escrito só para mostrar o formato, até as lições da apostila serem digitadas.
+A grade das 34 lições, com o número em vermelho e o título de cada uma, do sumário da apostila. Todas abrem a própria tela. Por enquanto, só as lições 1 a 3 têm texto, e ele é um **exemplo**, escrito só para mostrar o formato, até as lições da apostila serem digitadas.
 
 <p align="center">
-  <img src="./frontend/assets/tela-licoes.png" width="90%" alt="Tela Uma lição de cada vez., com o aviso das lições de exemplo e a grade das lições: 1, 2 e 3 em cartões cinza com o número vermelho e as outras tracejadas, Em breve">
+  <img src="./frontend/assets/tela-licoes.png" width="90%" alt="Tela Uma lição de cada vez., com a frase do topo ao lado de uma linha vermelha e a grade das lições, cada uma com o número em vermelho e o título, como Maria no desígnio de Deus e Verdades fundamentais — Capítulo I">
 </p>
 
-Cada lição tem a própria tela (`/licoes/1`): a caixa no topo para pular para outra lição, o texto em serifa de leitura com citações e orações no meio, a oração da lição no fim, o espaço `O que senti` (5 linhas pautadas, guardado só no navegador da pessoa) e a lição anterior e a próxima.
+Cada lição tem a própria tela (`/licoes/1`): a caixa no topo para pular para outra lição, o título e, quando há, o subtítulo, o texto em serifa de leitura com citações e orações no meio, a oração da lição no fim, o espaço `O que senti` (5 linhas pautadas, guardado só no navegador da pessoa) e a lição anterior e a próxima. A lição que ainda não tem o texto no site mostra o título, o subtítulo e o `O que senti`.
 
 <p align="center">
-  <img src="./frontend/assets/tela-licao.png" width="49%" alt="Lição 1, O começo do caminho, com a caixa para escolher a lição, o texto, uma citação de Romanos e a Ave-Maria num quadro com o rótulo Reze">
+  <img src="./frontend/assets/tela-licao.png" width="49%" alt="Lição 1, Maria no desígnio de Deus, com a caixa para escolher a lição, o texto, uma citação de Romanos e a Ave-Maria num quadro com o rótulo Reze">
   <img src="./frontend/assets/tela-licao-fim.png" width="49%" alt="Fim da lição 1, com o quadro Oração da lição, o espaço O que senti com três linhas escritas e o cartão Próxima lição">
 </p>
 
@@ -108,7 +110,7 @@ A origem da consagração no Tratado de Montfort, a formação Consagra-te, de o
 ### 📬 Rodapé
 
 <p align="center">
-  <img src="./frontend/assets/tela-rodape.png" width="90%" alt="Rodapé com o nome Consagra-te, os contatos do Instagram e do e-mail e os grupos Explorar e Saiba mais">
+  <img src="./frontend/assets/tela-rodape.png" width="90%" alt="Rodapé com o nome Consagra-te em serifa itálica, com o -te em vermelho, os contatos do Instagram e do e-mail e os grupos Explorar e Saiba mais">
 </p>
 
 ### 📱 No celular
@@ -129,9 +131,9 @@ A origem da consagração no Tratado de Montfort, a formação Consagra-te, de o
 
 ## ✨ Destaques
 
-* 📖 **Lições no formato da apostila:** o texto com orações no meio, a oração da lição e o espaço para escrever o que sentiu, com a troca de lição pela caixa no topo ou pelos cartões da anterior e da próxima.
+* 📖 **Lições no formato da apostila:** as 34 lições com os títulos e os subtítulos do sumário, o texto com orações no meio, a oração da lição e o espaço para escrever o que sentiu, com a troca de lição pela caixa no topo ou pelos cartões da anterior e da próxima.
 * 📝 **O que senti guardado no aparelho:** o que a pessoa escreve em cada lição volta quando ela abre a lição de novo, sem conta e sem sair do navegador.
-* 🙏 **Orações que abrem e fecham:** Sinal da Cruz, Pai-Nosso, Ave-Maria, Glória ao Pai, Creio, Salve-Rainha, Lembrai-vos e Ó Senhora minha, nos textos usados no Brasil (o Pai-Nosso na 3ª edição do Missal Romano). A altura abre com animação, e a âncora do endereço abre a oração dela, para as lições poderem apontar para uma oração.
+* 🙏 **Orações que abrem e fecham:** Ave-Maria, Creio, Glória ao Pai, Lembrai-vos, Ó meu Jesus, Ó Senhora minha, Pai-Nosso, Salve-Rainha, Santo Anjo e Sinal da Cruz, em ordem alfabética, nos textos usados no Brasil (o Pai-Nosso na 3ª edição do Missal Romano). A altura abre com animação, e a âncora do endereço abre a oração dela, para as lições poderem apontar para uma oração.
 * 🌹 **Quem somos** com a origem da consagração em Montfort, a formação, de onde vem o conteúdo e quem faz o site.
 * 🌑 **Tema escuro** em preto, branco, cinza e vermelho, com títulos grandes em serifa e uma palavra em itálico vermelho.
 * ⭐ **Coroa de doze estrelas** num SVG animado (Ap 12,1): o monograma `M` num círculo vermelho com reflexo de luz, uma aura vermelha que respira, faíscas que piscam e as estrelas que acendem uma depois da outra ao abrir a página; depois, uma onda de brilho dá a volta na coroa. Leve (18 kB), nítido em qualquer tela e parado para quem pede menos movimento no sistema.
@@ -160,11 +162,11 @@ As cores e as fontes foram inspiradas no **bible.com**, no tema escuro, com a pa
 | Elemento | Escolha |
 |---|---|
 | ✍️ Fontes | **Playfair Display** seminegrito nos títulos grandes, **Inter** no texto e **Source Serif 4** na leitura das orações |
-| ⚫ Base | Fundo `#121212`, texto branco, texto secundário `#BFBDBD` e superfície `#1C1A1A` nos cartões e no rodapé |
-| 🔴 Vermelho | Só nos detalhes: a palavra em itálico dos títulos, os números e os ícones dos cartões e a arte da abertura |
+| ⚫ Base | Fundo `#121212`, texto branco, texto secundário `#BFBDBD` e superfície `#1C1A1A` nos cartões das orações e das lições e no rodapé |
+| 🔴 Vermelho | Só nos detalhes: a palavra em itálico dos títulos, o `-te` do nome, os números e os ícones dos cartões, a linha ao lado das frases do topo e dos subtítulos e a arte da abertura |
 | 💊 Botões | Pílula: branco para a ação principal, contorno para a secundária |
-| 🟥 Cartões | Cantos de `24px`, fundo cinza e destaque vermelho, iguais em todo o site |
-| 🌹 Marca | O monograma de Maria, um `M` branco em serifa num círculo vermelho (o mesmo da arte da página inicial), no ícone da aba; no menu e no rodapé, o nome `Consagra-te` escrito em serifa |
+| 🟥 Cartões | Cantos de `24px` e destaque vermelho; na página inicial, fundo cinza, e nas orações e nas lições, a superfície `#1C1A1A` |
+| 🌹 Marca | O monograma de Maria, um `M` branco em serifa num círculo vermelho (o mesmo da arte da página inicial), no ícone da aba; no menu e no rodapé, o nome `Consagra-te` em serifa itálica, com o `-te` em vermelho |
 
 ---
 
@@ -182,7 +184,7 @@ As cores e as fontes foram inspiradas no **bible.com**, no tema escuro, com a pa
         👣 O caminho ─ Ler · Meditar · Rezar
                                │
                                ▼
-        📚 No site ─ 34 lições · 8 orações
+        📚 No site ─ 34 lições · 10 orações
                                │
                                ▼
         💬 Citação ─ "Fazei tudo o que ele vos disser." (Jo 2,5)
@@ -212,7 +214,7 @@ Consagra-te/
 │   └── src/
 │       ├── componentes/
 │       │   ├── apresentacao/  textos, seções, arte da coroa e hooks da página inicial
-│       │   ├── licoes/        dados das lições, a grade, a caixa de troca, o texto, a oração da lição e o O que senti
+│       │   ├── licoes/        títulos, subtítulos e textos das lições, a grade, a caixa de troca, o texto, a oração da lição e o O que senti
 │       │   ├── oracoes/       textos das orações e a lista que abre e fecha
 │       │   ├── quemSomos/     textos de Quem somos, as seções e o cartão de quem faz
 │       │   └── compartilhado/ layout, menu, rodapé, contatos, letras que rolam, topo das telas e hooks de rolagem
@@ -229,7 +231,7 @@ Consagra-te/
 └── package.json               scripts da raiz (dev, preparar, arte, build, lint, typecheck, test)
 ```
 
-Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (lições, orações, seções da página inicial e Quem somos) ficam em arquivos de dados tipados, separados da interface. Cada lição é uma lista de blocos (parágrafo, citação e oração), e uma oração da lição pode vir da tela Orações, pelo id.
+Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (lições, orações, seções da página inicial e Quem somos) ficam em arquivos de dados tipados, separados da interface. Os títulos e os subtítulos das 34 lições ficam separados dos textos, que entram aos poucos; cada texto é uma lista de blocos (parágrafo, citação e oração), e uma oração da lição pode vir da tela Orações, pelo id.
 
 ---
 
@@ -302,7 +304,7 @@ O `test` roda os testes do frontend e os dos scripts da raiz. No PowerShell, se 
 
 ## 🚦 Estado do projeto
 
-🟡 **Em construção.** Já estão prontas a página inicial, a tela Orações, as telas das lições (a grade e a tela de cada lição, com três lições de exemplo) e a tela Quem somos. As lições estão sendo digitadas a partir da apostila de papel e vão entrar aos poucos, no lugar dos exemplos. O site ainda não foi publicado e, quando for, fica fora das buscas do Google de propósito até as lições estarem nele.
+🟡 **Em construção.** Já estão prontas a página inicial, a tela Orações, com 10 orações, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, nas lições 1 a 3, textos de exemplo) e a tela Quem somos. Os textos das lições estão sendo digitados a partir da apostila de papel e vão entrar aos poucos, no lugar dos de exemplo. O site já está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), mas fica fora das buscas do Google de propósito até as lições estarem nele.
 
 ---
 

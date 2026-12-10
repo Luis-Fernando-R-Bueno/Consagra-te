@@ -2,11 +2,11 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { rotaDaLicao } from '../../../rotas'
-import { LICOES, TOTAL_LICOES } from '../licoesDados'
+import { TOTAL_LICOES } from '../licoesDados'
 import ListaLicoes from '.'
 
 describe('ListaLicoes', () => {
-  it('mostra as 34 licoes: as que estao no site com link, as outras em breve', () => {
+  it('mostra as 34 licoes, todas com link, com o titulo e sem o subtitulo', () => {
     render(
       <MemoryRouter>
         <ListaLicoes />
@@ -14,11 +14,17 @@ describe('ListaLicoes', () => {
     )
 
     expect(screen.getAllByRole('listitem')).toHaveLength(TOTAL_LICOES)
-    LICOES.forEach(({ numero, titulo }) => {
-      expect(screen.getByRole('link', { name: `Lição ${numero}: ${titulo}` })).toHaveAttribute('href', rotaDaLicao(numero))
-    })
-    expect(screen.getAllByRole('link')).toHaveLength(LICOES.length)
-    expect(screen.getAllByRole('listitem')[33]).toHaveTextContent('Lição 34: Em breve')
-    expect(screen.getByText(/são exemplos, só para ver o formato/)).toBeInTheDocument()
+    expect(screen.getAllByRole('link')).toHaveLength(TOTAL_LICOES)
+    expect(screen.getByRole('link', { name: 'Lição 1: Maria no desígnio de Deus' })).toHaveAttribute(
+      'href',
+      rotaDaLicao(1),
+    )
+    expect(
+      screen.getByRole('link', {
+        name: 'Lição 34: Maravilhosos efeitos desta devoção em uma alma que lhe é fiel — Capítulo III',
+      }),
+    ).toHaveAttribute('href', rotaDaLicao(34))
+    // O subtitulo fica so dentro da licao.
+    expect(screen.queryByText('A maior glória de Jesus Cristo')).not.toBeInTheDocument()
   })
 })

@@ -8,12 +8,18 @@ describe('ORACOES', () => {
     ids.forEach((id) => expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/))
   })
 
-  it('cada oracao tem titulo, descricao e texto, e termina com Amem', () => {
-    for (const { titulo, descricao, paragrafos } of ORACOES) {
+  it('fica em ordem alfabetica pelo titulo (como em portugues: o "Ó" junto do "O")', () => {
+    const titulos = ORACOES.map(({ titulo }) => titulo)
+
+    expect([...titulos].sort((a, b) => a.localeCompare(b, 'pt-BR'))).toEqual(titulos)
+  })
+
+  it('cada oracao tem titulo, descricao e texto, e termina com Amem (menos o "Ó meu Jesus", rezado dentro do terco)', () => {
+    for (const { id, titulo, descricao, paragrafos } of ORACOES) {
       expect(titulo.trim()).not.toBe('')
       expect(descricao.trim()).not.toBe('')
       expect(paragrafos.length).toBeGreaterThan(0)
-      expect(paragrafos.at(-1)).toMatch(/Amém\.$/)
+      expect(paragrafos.at(-1)).toMatch(id === 'o-meu-jesus' ? /\.$/ : /Amém\.$/)
     }
   })
 })

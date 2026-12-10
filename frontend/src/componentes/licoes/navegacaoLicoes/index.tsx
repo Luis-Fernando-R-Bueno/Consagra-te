@@ -8,7 +8,8 @@ type NavegacaoLicoesProps = {
   numero: number
 }
 
-// No fim da licao, a anterior e a seguinte. A que ainda nao esta no site aparece apagada, sem link.
+// No fim da licao, a anterior e a seguinte, com o numero e o titulo (o subtitulo fica so no topo da
+// licao).
 function NavegacaoLicoes({ numero }: NavegacaoLicoesProps) {
   const { anterior, proxima } = licoesVizinhas(numero)
 
@@ -26,29 +27,22 @@ type VizinhaProps = {
 }
 
 function Vizinha({ numero, direcao }: VizinhaProps) {
-  const licao = licaoDoNumero(numero)
+  const { titulo } = licaoDoNumero(numero)
   const Seta = direcao === 'anterior' ? ArrowLeft : ArrowRight
-  const classe = `navegacao-licoes__vizinha navegacao-licoes__vizinha--${direcao}`
-  const conteudo = (
-    <>
+
+  return (
+    <Link
+      className={`navegacao-licoes__vizinha navegacao-licoes__vizinha--${direcao}`}
+      to={rotaDaLicao(numero)}
+    >
       <span className="navegacao-licoes__direcao">
         <Seta size={16} strokeWidth={2.25} aria-hidden="true" />
         {direcao === 'anterior' ? 'Lição anterior' : 'Próxima lição'}
       </span>
       <span className="navegacao-licoes__nome">
-        {numero}. {licao ? licao.titulo : 'Em breve'}
+        {numero}. {titulo}
       </span>
-    </>
-  )
-
-  return licao ? (
-    <Link className={`${classe} cor-cartao`} to={rotaDaLicao(numero)}>
-      {conteudo}
     </Link>
-  ) : (
-    <div className={`${classe} navegacao-licoes__vizinha--em-breve`} aria-disabled="true">
-      {conteudo}
-    </div>
   )
 }
 

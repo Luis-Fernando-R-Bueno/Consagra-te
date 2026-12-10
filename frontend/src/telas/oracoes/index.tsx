@@ -3,13 +3,13 @@
 // ancora (key) para abrir a nova.
 import { useLocation } from 'react-router-dom'
 import CabecalhoTela from '../../componentes/compartilhado/cabecalhoTela'
-import useTituloPagina from '../../componentes/compartilhado/useTituloPagina'
+import useTituloPagina, { TITULOS_DAS_TELAS } from '../../componentes/compartilhado/useTituloPagina'
 import ListaOracoes from '../../componentes/oracoes/listaOracoes'
 import { ORACOES } from '../../componentes/oracoes/oracoesDados'
 import './styles.css'
 
 function Oracoes() {
-  useTituloPagina('Orações')
+  useTituloPagina(TITULOS_DAS_TELAS.oracoes)
   const { hash } = useLocation()
   const idDaAncora = hash ? decodeURIComponent(hash.slice(1)) : undefined
 
@@ -22,6 +22,7 @@ function Oracoes() {
           </>
         }
         texto="As orações básicas da vida cristã e as de Nossa Senhora."
+        textoComLinha
       />
       <ListaOracoes key={hash} oracoes={ORACOES} idInicial={idDaAncora} />
     </div>

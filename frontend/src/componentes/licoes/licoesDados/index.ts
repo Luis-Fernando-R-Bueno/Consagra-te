@@ -4,6 +4,132 @@ import { ORACOES } from '../../oracoes/oracoesDados'
 // "Conteúdo da apostila" em docs/ideias.md).
 export const TOTAL_LICOES = 34
 
+// O nome de uma licao, como no sumario da apostila: o titulo e, em algumas, o subtitulo (o que vem
+// entre parenteses na lista da apostila).
+export type TituloLicao = {
+  // De 1 a TOTAL_LICOES; tambem e o endereco (/licoes/1).
+  numero: number
+  titulo: string
+  subtitulo?: string
+}
+
+// As 34 licoes da apostila, em ordem. Ficam separadas do texto (CONTEUDOS_LICOES): o nome de todas
+// ja esta no site, e o texto de cada uma entra quando for digitado. Cada titulo e unico: as licoes do
+// mesmo tema tem o capitulo no titulo, em sequencia, separado do tema por um travessao (—), e nao
+// por um hifen (ex.: "Verdades fundamentais — Capítulo I" a "VI").
+export const TITULOS_LICOES: TituloLicao[] = [
+  { numero: 1, titulo: 'Maria no desígnio de Deus' },
+  { numero: 2, titulo: 'Necessidade da verdadeira devoção' },
+  {
+    numero: 3,
+    titulo: 'Princípios da verdadeira devoção',
+    subtitulo: 'Primeiro Deus quis servir-se de Maria na encarnação',
+  },
+  { numero: 4, titulo: 'Santo Rosário' },
+  { numero: 5, titulo: 'Jesus Filho de Maria' },
+  { numero: 6, titulo: 'Consequências desta devoção' },
+  { numero: 7, titulo: 'A devoção é necessária a todos para salvar-se' },
+  { numero: 8, titulo: 'A devoção à Virgem Maria é mais necessária nesses tempos — Capítulo I' },
+  { numero: 9, titulo: 'Ofício especial de Maria nos últimos tempos' },
+  { numero: 10, titulo: 'A devoção à Virgem Maria é mais necessária nesses tempos — Capítulo II' },
+  { numero: 11, titulo: 'Verdades fundamentais — Capítulo I' },
+  { numero: 12, titulo: 'Verdades fundamentais — Capítulo II' },
+  {
+    numero: 13,
+    titulo: 'Verdades fundamentais — Capítulo III',
+    subtitulo: 'Pertencemos a Jesus e a Maria na qualidade de escravos',
+  },
+  {
+    numero: 14,
+    titulo: 'Verdades fundamentais — Capítulo IV',
+    subtitulo: 'Pertencemos a Jesus e a Maria na qualidade de escravos',
+  },
+  {
+    numero: 15,
+    titulo: 'Verdades fundamentais — Capítulo V',
+    subtitulo: 'Temos necessidade de um mediador junto ao Mediador mesmo que é Jesus Cristo',
+  },
+  {
+    numero: 16,
+    titulo: 'Verdades fundamentais — Capítulo VI',
+    subtitulo: 'É-nos muito difícil conservar a graça e os tesouros recebidos de Deus',
+  },
+  { numero: 17, titulo: 'Escolha da verdadeira devoção — Capítulo I' },
+  { numero: 18, titulo: 'Escolha da verdadeira devoção — Capítulo II' },
+  { numero: 19, titulo: 'Escolha da verdadeira devoção — Capítulo III' },
+  {
+    numero: 20,
+    titulo: 'Escolha da verdadeira devoção — Capítulo IV',
+    subtitulo: 'A verdadeira devoção à Santíssima Virgem Maria',
+  },
+  {
+    numero: 21,
+    titulo: 'Escolha da verdadeira devoção — Capítulo V',
+    subtitulo: 'Uma pausa no estudo para aprofundarmos na meditação e oração',
+  },
+  {
+    numero: 22,
+    titulo: 'Natureza da perfeita devoção à Santíssima Virgem — Capítulo I',
+    subtitulo: 'Uma perfeita e total consagração de si mesmo à Santíssima Virgem',
+  },
+  {
+    numero: 23,
+    titulo: 'Natureza da perfeita devoção à Santíssima Virgem — Capítulo II',
+    subtitulo: 'Uma perfeita e total consagração de si mesmo à Santíssima Virgem',
+  },
+  {
+    numero: 24,
+    titulo: 'Natureza da perfeita devoção à Santíssima Virgem — Capítulo III',
+    subtitulo: 'Nosso Senhor Jesus Cristo e a Santíssima Virgem',
+  },
+  {
+    numero: 25,
+    titulo: 'Natureza da perfeita devoção à Santíssima Virgem — Capítulo IV',
+    subtitulo: 'Nosso Senhor Jesus Cristo e a Santíssima Virgem',
+  },
+  {
+    numero: 26,
+    titulo: 'Motivos que nos devem abraçar a devoção — Capítulo I',
+    subtitulo: 'Esta devoção oferece-nos a assistência materna da Virgem Maria',
+  },
+  {
+    numero: 27,
+    titulo: 'Motivos que nos devem abraçar a devoção — Capítulo II',
+    subtitulo: 'Esta devoção conduz à união com Nosso Senhor Jesus Cristo',
+  },
+  {
+    numero: 28,
+    titulo: 'Motivos que nos devem abraçar a devoção — Capítulo III',
+    subtitulo: 'Esta devoção dá uma grande liberdade de espírito',
+  },
+  {
+    numero: 29,
+    titulo: 'Motivos que nos devem abraçar a devoção — Capítulo IV',
+    subtitulo: 'Esta devoção dá uma grande liberdade de espírito',
+  },
+  { numero: 30, titulo: 'Figura bíblica da perfeita devoção — Capítulo I', subtitulo: 'Rebeca e Jacó' },
+  {
+    numero: 31,
+    titulo: 'Figura bíblica da perfeita devoção — Capítulo II',
+    subtitulo: 'A Virgem Maria e seus escravos de amor',
+  },
+  {
+    numero: 32,
+    titulo: 'Maravilhosos efeitos desta devoção em uma alma que lhe é fiel — Capítulo I',
+    subtitulo: 'Os frutos que a devoção produz na alma fiel',
+  },
+  {
+    numero: 33,
+    titulo: 'Maravilhosos efeitos desta devoção em uma alma que lhe é fiel — Capítulo II',
+    subtitulo: 'Grande confiança em Deus e em Maria',
+  },
+  {
+    numero: 34,
+    titulo: 'Maravilhosos efeitos desta devoção em uma alma que lhe é fiel — Capítulo III',
+    subtitulo: 'A maior glória de Jesus Cristo',
+  },
+]
+
 // Uma oracao escrita na propria licao (no meio do texto ou no fim).
 export type OracaoEscrita = {
   titulo: string
@@ -22,23 +148,24 @@ export type BlocoLicao =
   | { tipo: 'citacao'; texto: string; fonte: string }
   | { tipo: 'oracao'; oracao: OracaoEscrita | OracaoDoSite }
 
-export type Licao = {
-  // De 1 a TOTAL_LICOES; tambem e o endereco (/licoes/1).
+// O texto de uma licao, que entra no site quando e digitado.
+export type ConteudoLicao = {
+  // O numero da licao em TITULOS_LICOES.
   numero: number
-  titulo: string
-  // Licao de exemplo, so para ver o formato: o texto nao e o da apostila.
+  // Texto de exemplo, so para ver o formato: nao e o da apostila. Nao aparece na tela; marca os
+  // textos que saem quando os da apostila entrarem.
   exemplo: boolean
   blocos: BlocoLicao[]
   // A oracao do fim da licao, antes do espaco para escrever o que sentiu.
   oracaoFinal: OracaoEscrita | OracaoDoSite
 }
 
-// As licoes ja no site, em ordem. Por enquanto, tres licoes de EXEMPLO, so para ver como a tela
-// fica: os textos foram escritos para o modelo e saem quando as licoes da apostila entrarem.
-export const LICOES: Licao[] = [
+// Os textos ja no site, em ordem. Por enquanto, os das licoes 1 a 3 sao EXEMPLOS, escritos so para
+// ver como a tela fica (com os titulos verdadeiros da apostila): saem quando as licoes da apostila
+// forem digitadas.
+export const CONTEUDOS_LICOES: ConteudoLicao[] = [
   {
     numero: 1,
-    titulo: 'O começo do caminho',
     exemplo: true,
     blocos: [
       {
@@ -90,7 +217,6 @@ export const LICOES: Licao[] = [
   },
   {
     numero: 2,
-    titulo: 'O que ocupa o coração',
     exemplo: true,
     blocos: [
       {
@@ -124,7 +250,6 @@ export const LICOES: Licao[] = [
   },
   {
     numero: 3,
-    titulo: 'Maria, o caminho mais curto',
     exemplo: true,
     blocos: [
       {
@@ -154,12 +279,23 @@ export const LICOES: Licao[] = [
   },
 ]
 
-// Os numeros de 1 a TOTAL_LICOES, para a lista e o seletor.
-export const NUMEROS_LICOES = Array.from({ length: TOTAL_LICOES }, (_, indice) => indice + 1)
+// Uma licao: o nome e, quando ja esta no site, o texto.
+export type Licao = TituloLicao & { conteudo?: ConteudoLicao }
 
-// A licao do numero, ou undefined se ainda nao esta no site.
-export function licaoDoNumero(numero: number): Licao | undefined {
-  return LICOES.find((licao) => licao.numero === numero)
+// As 34 licoes, em ordem, cada uma com o texto quando ele ja esta no site.
+export const LICOES: Licao[] = TITULOS_LICOES.map((titulo) => ({
+  ...titulo,
+  conteudo: CONTEUDOS_LICOES.find(({ numero }) => numero === titulo.numero),
+}))
+
+// A licao do numero (de 1 a TOTAL_LICOES). Um numero fora disso e erro de quem chamou: o endereco
+// ja passa por numeroDoEndereco.
+export function licaoDoNumero(numero: number): Licao {
+  const licao = LICOES.find((item) => item.numero === numero)
+  if (!licao) {
+    throw new Error(`Licao ${numero} nao existe (de 1 a ${TOTAL_LICOES})`)
+  }
+  return licao
 }
 
 // O numero do endereco (/licoes/7 -> 7), ou null se nao e um numero de licao (de 1 a 34).
@@ -171,7 +307,8 @@ export function numeroDoEndereco(parametro: string | undefined): number | null {
   return numero >= 1 && numero <= TOTAL_LICOES ? numero : null
 }
 
-// A licao anterior e a seguinte (o numero, mesmo que ainda nao esteja no site), ou null nas pontas.
+// A licao anterior e a seguinte (o numero, mesmo que o texto ainda nao esteja no site), ou null nas
+// pontas.
 export function licoesVizinhas(numero: number): { anterior: number | null; proxima: number | null } {
   return {
     anterior: numero > 1 ? numero - 1 : null,

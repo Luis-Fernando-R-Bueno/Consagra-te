@@ -1,8 +1,9 @@
 // Tela de uma licao (/licoes/1 ate /licoes/34). So composicao: a barra para trocar de licao, o
-// titulo, o texto com as oracoes no meio, a oracao do fim, o espaco para escrever o que sentiu e a
-// licao anterior e a seguinte.
+// titulo e o subtitulo, o texto com as oracoes no meio, a oracao do fim, o espaco para escrever o
+// que sentiu e a licao anterior e a seguinte. Enquanto o texto da licao nao esta no site, ela tem
+// so o titulo, o subtitulo e o espaco para escrever.
 import { useParams } from 'react-router-dom'
-import useTituloPagina from '../../componentes/compartilhado/useTituloPagina'
+import useTituloPagina, { tituloDaLicao } from '../../componentes/compartilhado/useTituloPagina'
 import AnotacaoLicao from '../../componentes/licoes/anotacaoLicao'
 import { TOTAL_LICOES, licaoDoNumero, numeroDoEndereco } from '../../componentes/licoes/licoesDados'
 import NavegacaoLicoes from '../../componentes/licoes/navegacaoLicoes'
@@ -18,8 +19,8 @@ function Licao() {
 }
 
 function TelaLicao({ numero }: { numero: number }) {
-  const licao = licaoDoNumero(numero)
-  useTituloPagina(licao ? `Lição ${numero}: ${licao.titulo}` : `Lição ${numero}`)
+  const { titulo, subtitulo, conteudo } = licaoDoNumero(numero)
+  useTituloPagina(tituloDaLicao(numero, titulo))
 
   return (
     <div className="conteudo pagina-licao">
@@ -29,24 +30,16 @@ function TelaLicao({ numero }: { numero: number }) {
           <p className="pagina-licao__numero">
             Lição {numero} de {TOTAL_LICOES}
           </p>
-          <h1 className="titulo-grande">{licao ? licao.titulo : `Lição ${numero}`}</h1>
-          {licao?.exemplo && (
-            <p className="pagina-licao__aviso">
-              Texto de exemplo, só para ver o formato da tela. O texto da apostila entra no lugar dele.
-            </p>
-          )}
+          <h1 className="titulo-grande pagina-licao__titulo">{titulo}</h1>
+          {subtitulo && <p className="pagina-licao__subtitulo texto-com-linha">{subtitulo}</p>}
         </header>
-        {licao ? (
+        {conteudo && (
           <>
-            <TextoLicao blocos={licao.blocos} />
-            <OracaoDaLicao oracao={licao.oracaoFinal} />
-            <AnotacaoLicao key={numero} numero={numero} />
+            <TextoLicao blocos={conteudo.blocos} />
+            <OracaoDaLicao oracao={conteudo.oracaoFinal} />
           </>
-        ) : (
-          <p className="pagina-licao__em-breve">
-            Esta lição ainda está sendo digitada e vai aparecer aqui em breve.
-          </p>
         )}
+        <AnotacaoLicao key={numero} numero={numero} />
       </article>
       <NavegacaoLicoes numero={numero} />
     </div>

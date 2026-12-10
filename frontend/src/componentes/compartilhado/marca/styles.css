@@ -1,8 +1,16 @@
-/* O tamanho vem de quem usa (menu e rodape). */
+/* O nome do site na serifa dos titulos, seminegrito e italico (como a palavra em italico dos
+   titulos grandes, ex.: "de cada vez." em "Uma licao de cada vez."). O tamanho vem de quem usa
+   (menu e rodape). */
 .marca {
   font-family: var(--fonte-titulo);
+  font-style: italic;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
   white-space: nowrap;
+}
+
+/* So o "-te" no vermelho da marca; o "Consagra" fica branco. */
+.marca__destaque {
+  color: var(--color-marca);
 }

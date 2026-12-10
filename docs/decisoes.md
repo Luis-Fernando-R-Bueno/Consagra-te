@@ -41,12 +41,16 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 
 ### Menu com Início, Lições e Orações
 
-- **Decisão:** um menu "extremamente básico", fixo no topo: o nome `Consagra-te`, só escrito, à esquerda, e três itens (`Início`, `Lições` e `Orações`) no centro, o da tela aberta em branco. O símbolo do site (o `M` branco num círculo vermelho) fica só no ícone da aba.
-- **Por quê:** pedido do usuário ("um menu extremamente básico com a tela inicial, lições e orações"; "Centralize as opções de tela no menu"; "Remova o logo tipo, deixe apenas na guia"; "Eu pedi para tirar a logo, mas era para manter a parte escrita Consagra-te").
+- **Decisão:** um menu "extremamente básico", fixo no topo: o nome `Consagra-te`, só escrito, à esquerda, em serifa itálica, como a palavra em itálico dos títulos grandes, com o `-te` em vermelho (o mesmo no rodapé), e três itens (`Início`, `Lições` e `Orações`) no centro, o da tela aberta em branco. O símbolo do site (o `M` branco num círculo vermelho) fica só no ícone da aba.
+- **Por quê:** pedido do usuário ("um menu extremamente básico com a tela inicial, lições e orações"; "Centralize as opções de tela no menu"; "Remova o logo tipo, deixe apenas na guia"; "Eu pedi para tirar a logo, mas era para manter a parte escrita Consagra-te"; "Deixe a palavra Consagra-te do menu e do rodapé com o mesmo css de 'de cada vez.' na frase 'Uma lição de cada vez.'"; depois, "Melhor! Volte como estava antes e deixe apenas o '-te'" e "Deixa toda a palavra com a fonte de -te").
 - **Descartado:**
   - o símbolo com o nome à esquerda e os itens à direita, a primeira versão: o usuário pediu os itens no centro e o símbolo só na aba;
-  - o menu só com os itens, sem o nome: o pedido era tirar só o símbolo, e não o nome escrito.
+  - o menu só com os itens, sem o nome: o pedido era tirar só o símbolo, e não o nome escrito;
+  - o nome inteiro em serifa branca, sem itálico, a primeira versão: o usuário pediu o estilo do itálico vermelho dos títulos;
+  - o nome inteiro em itálico vermelho: o usuário achou melhor que o branco, mas preferiu o vermelho só no `-te`;
+  - o `Consagra` sem itálico, com só o `-te` em itálico vermelho: o usuário pediu a palavra inteira na fonte do `-te`.
 - **Escolhas da implementação:**
+  - a palavra inteira fica em serifa seminegrito itálica, com o `Consagra` em branco e o `-te` em vermelho; o tamanho de cada lugar não muda (no menu, 24px no computador e 20px no celular; no rodapé, 28px), e o leitor de tela continua lendo `Consagra-te` numa palavra só;
   - os itens ficam no centro da barra inteira, e não no centro do espaço ao lado do nome;
   - sem gaveta no celular, como a do Divulga: até 640px, o nome fica à esquerda e os itens à direita, mais justos; até 380px, onde as duas coisas não cabem numa linha, o nome fica em cima e os itens embaixo.
 - **Data:** 09/12/2026.
@@ -112,10 +116,16 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 
 ### Orações que abrem e fecham
 
-- **Decisão:** a tela Orações lista as orações em cartões que abrem e fecham (acordeão), começando com oito orações básicas: Sinal da Cruz, Pai-Nosso, Ave-Maria, Glória ao Pai, Creio, Salve-Rainha, Lembrai-vos e Ó Senhora minha.
-- **Por quê:** pedido do usuário ("a de orações seriam comprimíveis (coloque algumas bem básicas)").
+- **Decisão:** a tela Orações lista as orações em cartões que abrem e fecham (acordeão), em ordem alfabética. São dez: Ave-Maria, Creio, Glória ao Pai, Lembrai-vos, Ó meu Jesus, Ó Senhora minha, Pai-Nosso, Salve-Rainha, Santo Anjo e Sinal da Cruz.
+- **Por quê:** pedidos do usuário ("a de orações seriam comprimíveis (coloque algumas bem básicas)"; depois, "Deixe as orações em ordem alfabética" e "Adicione a oração 'Ó meu Jesus' e 'Santo Anjo'").
+- **Descartado:**
+  - a primeira ordem, com as quatro orações de todo dia (Sinal da Cruz, Pai-Nosso, Ave-Maria e Glória ao Pai) antes das outras: o usuário pediu a ordem alfabética;
+  - a primeira lista, com oito orações: o usuário pediu o `Ó meu Jesus` e o `Santo Anjo`.
 - **Escolhas da implementação:**
-  - as quatro primeiras são as orações de todo dia, e as outras quatro, as de Nossa Senhora, por ser uma consagração a ela; o `Ó Senhora minha` é uma consagração breve, para rezar todos os dias;
+  - quatro das primeiras oito, além das de todo dia, são de Nossa Senhora, por ser uma consagração a ela; o `Ó Senhora minha` é uma consagração breve, para rezar todos os dias;
+  - o `Ó meu Jesus` é a oração ensinada por Nossa Senhora em Fátima, rezada no terço depois do Glória de cada dezena; por isso, é a única que não termina com `Amém` (o teste que confere o `Amém` abre essa exceção);
+  - o `Santo Anjo` é o do anjo da guarda, na versão mais usada no Brasil (`sempre me rege, me guarda, me governa e me ilumina`);
+  - a ordem alfabética é a do português (o `Ó` entra junto do `O`), e um teste confere que a lista continua em ordem quando entra uma oração nova;
   - os textos são os usados no Brasil; o Pai-Nosso segue a 3ª edição do Missal Romano, em vigor desde 2023 (`e não nos deixeis cair em tentação`);
   - várias orações podem ficar abertas ao mesmo tempo, e a âncora do endereço (`/oracoes#ave-maria`) abre e mostra a oração dela, para as lições poderem apontar para uma oração;
   - o acordeão segue o padrão da WAI-ARIA (um botão com `aria-expanded` dentro do título), e o texto fechado fica inerte (fora do Tab e do leitor de tela).
@@ -123,17 +133,54 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 
 ### Telas das lições com lições de exemplo
 
-- **Decisão:** a tela Lições mostra a grade das 34 lições, e cada lição tem a própria tela (`/licoes/1` até `/licoes/34`): o texto com orações no meio, a oração da lição no fim, um espaço para escrever o que sentiu (5 linhas) e a lição anterior e a próxima, além de uma caixa no topo para pular para qualquer lição. Enquanto a apostila é digitada, três lições de exemplo, com texto escrito só para isso, mostram o formato; a tela avisa que são exemplos.
-- **Por quê:** pedido do usuário, a partir de como é a apostila: "As lições do consagrate são textos muitas vezes com orações no meio. Ao final de cada lição possui uma oração específica e uma área para escrever o que sentiu (4 a 5 linhas). Quero que replique um modelo aleatório só para eu entender como ficaria o css e a formatação da tela. Lembre-se que o usuário deve poder selecionar qual lição ele quer e mudar de uma para a outra".
-- **Descartado:** a tela Lições vazia, só com o aviso de que as lições estavam a caminho (substituída pela grade).
+- **Decisão:** a tela Lições mostra a grade das 34 lições, e cada lição tem a própria tela (`/licoes/1` até `/licoes/34`): o texto com orações no meio, a oração da lição no fim, um espaço para escrever o que sentiu (5 linhas) e a lição anterior e a próxima, além de uma caixa no topo para pular para qualquer lição. Enquanto a apostila é digitada, as lições 1 a 3 têm textos de exemplo, escritos só para isso, que mostram o formato, também no site publicado; o site não avisa quais são exemplos. As outras lições já têm a tela, só com o título, o subtítulo e o espaço para escrever o que sentiu. Os títulos são os da apostila (ver `Títulos e subtítulos das lições, da apostila`).
+- **Por quê:** pedido do usuário, a partir de como é a apostila: "As lições do consagrate são textos muitas vezes com orações no meio. Ao final de cada lição possui uma oração específica e uma área para escrever o que sentiu (4 a 5 linhas). Quero que replique um modelo aleatório só para eu entender como ficaria o css e a formatação da tela. Lembre-se que o usuário deve poder selecionar qual lição ele quer e mudar de uma para a outra". Para as lições ainda sem texto: "Crie o escopo das lições faltando, pode deixar apenas o título e o subtítulos junto da seção 'o que eu senti'". Para o site publicado: "pode manter os textos de exemplos".
+- **Descartado:**
+  - a tela Lições vazia, só com o aviso de que as lições estavam a caminho (substituída pela grade);
+  - as lições sem texto como `Em breve`: tracejadas e sem link na grade e nos cartões, sem poder ser escolhidas na caixa e com uma tela só com o aviso de que estavam sendo digitadas. Saíram quando o usuário pediu o escopo de todas as lições;
+  - o aviso `Texto de exemplo` embaixo do título de cada lição de exemplo: no topo, ele parecia o subtítulo (o usuário o leu como o subtítulo da lição 1, que não tem). O aviso foi para a tela Lições;
+  - o aviso na tela Lições, acima da grade, de quais lições têm textos de exemplo ("As lições 1, 2 e 3 têm textos de exemplo, só para ver o formato da tela. [...]"): saiu a pedido do usuário (motivo não registrado);
+  - tirar os textos de exemplo antes de publicar a versão sem o aviso (sugestão da implementação, para eles não parecerem da apostila): o usuário pediu para mantê-los;
+  - a nota embaixo do `O que senti` ("Fica guardado só neste aparelho, neste navegador. Ninguém mais vê."): saiu a pedido do usuário (motivo não registrado). O texto continua guardado só no navegador.
 - **Escolhas da implementação:**
   - a lição é guardada em blocos tipados (parágrafo, citação e oração), e não em HTML ou Markdown, como as orações; uma oração da lição pode ser escrita nela ou ser uma das da tela Orações, pelo id, para não repetir o texto;
   - os textos de exemplo não são da apostila nem copiados dela (ver `Direitos sobre o texto` em `docs/ideias.md`); as orações neles são as tradicionais;
   - a troca de lição é por uma caixa nativa do navegador (no celular, abre a lista do sistema, e o leitor de tela a reconhece), pelo link `Todas as lições` e pelos cartões da anterior e da próxima no fim;
-  - as lições que ainda não estão no site aparecem na grade, na caixa e nos cartões como `Em breve`, sem link, para a pessoa ver o caminho inteiro;
+  - todas as lições abrem pela grade, pela caixa e pelos cartões, com ou sem o texto, para a pessoa ver o caminho inteiro e poder escrever o que sentiu enquanto segue a apostila de papel;
   - o que a pessoa escreve em `O que senti` fica só no navegador dela (`localStorage`), separado por lição: o site não tem conta nem servidor (ver `Site público, sem conta`), e nada sai do aparelho. Se o navegador bloquear o armazenamento, o texto vale enquanto a tela estiver aberta;
   - a caixa de texto é pautada, como a apostila de papel, com 5 linhas.
 - **Em aberto:** o texto real das lições, como digitá-lo e se as lições se agrupam nas etapas de Montfort (ver `Conteúdo da apostila` em `docs/ideias.md`).
+- **Data:** 09/12/2026.
+
+### Títulos e subtítulos das lições, da apostila
+
+- **Decisão:** as 34 lições têm o título e, em algumas, o subtítulo do sumário da apostila, passados pelo usuário, também as que ainda não têm o texto digitado. O título aparece na grade, na caixa de troca, nos cartões da anterior e da próxima e no topo de cada lição; o subtítulo, só no topo da lição, embaixo do título.
+- **Por quê:** o usuário passou a lista ("Tenho a lista dos nomes de cada lição e seu subtítulo (informação da lista em parênteses)") e, depois, uma lista nova de títulos ("Mude o nome dos títulos por esses [...] Não mude nada de subtítulo"). Sobre o subtítulo: "O subtítulo pode ser removido dos cards, ele deve estar na parte interna das páginas"; e, sobre o visual dele, "Deixe os subtítulos com o css igual da frase 'As lições 1, 2 e 3 têm textos de exemplo [...]'" (o aviso da tela Lições, que depois saiu). Sobre o separador do capítulo: "É um hífen ou um travessão? Deixe o travessão".
+- **Descartado:**
+  - os títulos inventados das lições de exemplo (`O começo do caminho`, `O que ocupa o coração` e `Maria, o caminho mais curto`), que saíram com a lista da apostila;
+  - os títulos da primeira lista, em que o capítulo recomeçava a cada subtítulo (a 13 era `Verdades fundamentais - Capítulo I`, como a 11) e algumas lições do mesmo tema não tinham capítulo (a 15 e a 16 eram só `Verdades fundamentais`): trocados pela lista nova do usuário, com os capítulos em sequência em cada tema, sem mudar os subtítulos;
+  - o subtítulo também nos cartões da grade e da anterior e da próxima, a primeira versão: o usuário pediu o subtítulo só dentro da página da lição;
+  - o subtítulo em serifa itálica, maior, a primeira versão: o usuário pediu o mesmo estilo do aviso da tela Lições;
+  - o hífen da lista entre o tema e o capítulo (`Verdades fundamentais - Capítulo I`): o usuário pediu o travessão.
+- **Escolhas da implementação:**
+  - os nomes (`TITULOS_LICOES`) ficam separados dos textos (`CONTEUDOS_LICOES`): o sumário inteiro já está no site, e o texto de cada lição entra quando for digitado;
+  - o subtítulo é o que vinha entre parênteses na lista; o capítulo fica no título, separado do tema por um travessão com espaços (`Verdades fundamentais — Capítulo I`), e um teste confere que nenhum título usa o hífen no lugar dele. O hífen de `Consagra-te` não muda: ali ele faz parte da palavra;
+  - o título da lição 1 entrou como `Maria no desígnio de Deus`: a lista dizia `designo`, lido como erro de digitação;
+  - os textos de exemplo continuam nas lições 1 a 3, agora sob os títulos verdadeiros, sem aviso no site;
+  - a caixa de troca, como os cartões, mostra só o número e o título; com os capítulos em sequência, cada título é único (um teste confere). A caixa tem largura fixa (360px, ou a largura toda no celular), e o título longo termina em reticências: solta, ela ficava da largura da opção mais longa, caía para a linha de baixo do `Todas as lições` e deixava a seta fora dela;
+  - no topo da lição, o título fica menor que o das outras telas (até 52px, e não 68px), porque os títulos da apostila têm até 76 caracteres;
+  - o subtítulo usa a classe `.texto-com-linha` (no CSS global: texto cinza-claro com a linha vermelha ao lado), a mesma da frase do topo das telas Lições e Orações (ver `Frase do topo das telas Lições e Orações`), para ficarem sempre iguais.
+- **Em aberto:** conferir na apostila a grafia de dois títulos (ver `Conteúdo da apostila` em `docs/ideias.md`).
+- **Data:** 09/12/2026.
+
+### Frase do topo das telas Lições e Orações
+
+- **Decisão:** a frase embaixo do título das telas Lições e Orações tem o mesmo estilo do subtítulo das lições: texto cinza-claro, na fonte do site, com a linha vermelha ao lado.
+- **Por quê:** pedido do usuário ("'O caminho da consagração, passo a passo [...]' e 'As orações básicas da vida cristã e as de Nossa Senhora.' - deixe com o mesmo css de subtítulo").
+- **Descartado:** a frase no estilo do texto das seções (maior e sem a linha), a primeira versão: o usuário pediu o estilo do subtítulo.
+- **Escolhas da implementação:**
+  - a frase usa a mesma classe do subtítulo (`.texto-com-linha`) e fica à mesma distância do título (20px);
+  - o topo das telas é um componente só (`compartilhado/cabecalhoTela`), e o estilo novo é uma opção dele (`textoComLinha`): a tela Quem somos, que usa o mesmo topo, continua com a frase no estilo do texto das seções, porque o pedido citou só as duas frases.
 - **Data:** 09/12/2026.
 
 ## Visual
@@ -146,7 +193,7 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
   - as cores são as do CSS do próprio bible.com (lido em 09/12/2026), com os mesmos tons, e não aproximações;
   - o bible.com usa fontes pagas da Adobe (a `IvyPresto Headline` nos títulos e a `Aktiv Grotesk` no texto). No lugar delas entram fontes livres parecidas: a `Playfair Display`, uma serifa de títulos de alto contraste, com itálico e todos os pesos, e a `Inter`, uma sans do mesmo estilo. A `Source Serif 4`, que o bible.com usa no texto bíblico, é livre e é a mesma. As três são servidas pelo próprio site (Fontsource), sem acessar o Google;
   - os títulos grandes ficam em seminegrito (`600`), para ficarem mais encorpados;
-  - o vermelho da marca fica no itálico dos títulos grandes, na arte da abertura e no destaque dos cartões, nunca em texto corrido nem em botões, que são brancos ou de contorno, como os principais do bible.com no escuro;
+  - o vermelho da marca fica no itálico dos títulos grandes, no `-te` do nome do site (menu e rodapé), na arte da abertura e no destaque dos cartões, nunca em texto corrido nem em botões, que são brancos ou de contorno, como os principais do bible.com no escuro;
   - só as cores e as fontes vêm do bible.com: o nome, o logo, as ilustrações e os textos dele não são usados;
   - o símbolo do site é o monograma de Maria: o `M` branco em `Playfair Display` seminegrito num círculo vermelho com luz no alto à esquerda, igual ao da arte da página inicial, no ícone da aba (`favicon.svg`) e no topo do README (pedido do usuário: "mude o ícone da guia e do readme para uma logo igual a da imagem fixada (print da tela inicial)");
   - o `M` do ícone é o contorno da própria letra da fonte, convertido em desenho, porque o ícone da aba não carrega a fonte do site;
@@ -170,15 +217,25 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 
 ### Paleta em preto, branco, cinza e vermelho
 
-- **Decisão:** a paleta do site é só preto, branco, cinza e vermelho. Todos os cartões ficam iguais, no fundo cinza com o destaque (o número ou o círculo do ícone) em vermelho, e a arte da abertura tem o círculo vermelho e as estrelas brancas.
+- **Decisão:** a paleta do site é só preto, branco, cinza e vermelho. Os cartões da página inicial ficam iguais, no fundo cinza com o destaque (o número ou o círculo do ícone) em vermelho; os das lições ficam na cor dos cartões das orações (ver `Cor dos cartões das lições`). A arte da abertura tem o círculo vermelho e as estrelas brancas.
 - **Por quê:** pedido do usuário ("procure deixar entre cores de branco, preto, cinza e vermelho (essa deve ser a paleta de cores do site)"; depois, para os cartões: "ajuste para os 3 cards ficarem com a cor do primeiro e o ícone vermelho igual do terceiro", e "faça o mesmo para esses cards", nos de `No site`).
 - **Descartado:**
   - a paleta "expressiva" do bible.com (azul, amarelo, roxo e magenta) nos cartões e na arte, a primeira versão: trocada pela paleta do site;
   - os cartões em três tons (cinza, branco e vermelho), um por cartão: o usuário pediu todos no cinza, com o destaque vermelho;
   - o neutro quente `#373231` do bible.com na faixa da citação: puxa para o marrom, fora da paleta pedida, e entrou um cinza (`#232121`).
+- **Escolhas da implementação:** uma só classe de cor (`.cor-cartao`) para os cartões cinza da página inicial: o fundo é a superfície escura misturada com 14% do cinza `#828080` (o mesmo do contorno do botão secundário), e o destaque é o vermelho da marca, com o ícone escuro por cima.
+- **Data:** 09/12/2026.
+
+### Cor dos cartões das lições
+
+- **Decisão:** os cartões das lições têm a mesma cor dos cartões das orações (a superfície `#1c1a1a`, um pouco mais clara que o fundo), com o destaque em vermelho: os da grade da tela Lições e, dentro de cada lição, os de `Lição anterior` e `Próxima lição` e o quadro da oração da lição.
+- **Por quê:** pedidos do usuário ("Deixe a cor dos cards de lições igual a cor do card de orações"; depois, "Deixe os cards de dentro da lição na mesma cor também").
+- **Descartado:**
+  - os cartões das lições no fundo cinza dos cartões da página inicial (`.cor-cartao`), a primeira versão: o usuário pediu a cor dos cartões das orações;
+  - só a grade da tela Lições na cor nova, com os cartões de dentro da lição no cinza: o usuário pediu os de dentro na mesma cor.
 - **Escolhas da implementação:**
-  - uma só classe de cor (`.cor-cartao`) para todos os cartões: o fundo é a superfície escura misturada com 14% do cinza `#828080` (o mesmo do contorno do botão secundário), e o destaque é o vermelho da marca, com o ícone escuro por cima;
-  - o aviso da tela Lições segue o mesmo padrão dos cartões da página inicial.
+  - o vermelho do número, das setas e do rótulo `Oração da lição` vem direto da cor da marca, sem a classe `.cor-cartao`, que ficou só nos cartões da página inicial;
+  - o hover continua o mesmo (a borda e o cartão subindo um pouco).
 - **Data:** 09/12/2026.
 
 ## Técnica e organização
@@ -192,15 +249,14 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 
 ### Só frontend, na Vercel
 
-- **Decisão:** o site é só frontend (React, TypeScript e Vite), publicado na Vercel, com a pasta `frontend/` como raiz do projeto.
+- **Decisão:** o site é só frontend (React, TypeScript e Vite), publicado na Vercel (em `https://consagrate.vercel.app`), com a pasta `frontend/` como raiz do projeto.
 - **Por quê:** decisão do usuário ("como o site é apenas frontend, vou usar o mesmo modelo. Vercel, typescript…"). Público e sem conta, o site não tem o que guardar num servidor.
 - **Escolhas da implementação:**
   - a pasta `frontend/` fica separada da raiz, como no Divulga, para um backend poder entrar depois sem reorganizar o projeto;
-  - o `frontend/vercel.json` manda todos os endereços para o `index.html` (as rotas são do React) e põe os cabeçalhos de segurança do Divulga, sem os endereços do mapa e do CEP, que aqui não são usados;
+  - o `frontend/vercel.json` serve cada página gerada no build sem o `.html` no endereço (`cleanUrls`) e sem a barra no fim (`trailingSlash`), deixa a Vercel servir a `404.html` para o que não existe e põe os cabeçalhos de segurança do Divulga, sem os endereços do mapa e do CEP, que aqui não são usados. Ele também fixa o comando do build (`npm run build`), que é o que gera as páginas (ver `Site aberto a buscadores e IAs`);
   - só as bibliotecas que uma tela pede: React, React Router, `lucide-react` (os ícones, os mesmos do Divulga), `lenis` (a rolagem suave da página inicial) e as fontes do Fontsource;
-  - com poucas telas, todas vão no mesmo arquivo do site; quando as lições entrarem, cada tela passa a ser baixada só quando aberta, como no Divulga;
+  - com poucas telas, todas vão no mesmo arquivo do site; quando as lições entrarem, cada tela pode passar a ser baixada só quando aberta, como no Divulga, desde que a tela do endereço esteja carregada antes de o React assumir a página gerada no build;
   - a rolagem a cada navegação é uma versão curta da do Divulga: topo ou âncora ao navegar, e a posição devolvida pelo próprio navegador ao voltar.
-- **Em aberto:** criar o projeto na Vercel (ver `Publicação na Vercel` em `docs/ideias.md`).
 - **Data:** 09/12/2026.
 
 ### TypeScript estrito
@@ -235,11 +291,20 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 - **Escolhas da implementação:** a instalação guarda um resumo do `package-lock.json` em `frontend/node_modules/.consagra-te-package-lock`; se o npm só troca as quebras de linha do arquivo, ele volta como estava.
 - **Data:** 09/12/2026.
 
-### Fora das buscas até as lições estarem no site
+### Site aberto a buscadores e IAs
 
-- **Decisão:** o `index.html` tem `noindex`, e o `robots.txt` deixa os buscadores abrirem as páginas para lerem isso.
-- **Por quê:** escolha da implementação, como no Divulga: um site sem o conteúdo não deve aparecer nas buscas.
-- **Em aberto:** tirar o `noindex` quando as lições estiverem no site (ver `Conteúdo da apostila` em `docs/ideias.md`).
+- **Decisão:** o site pode aparecer nas buscas e ser lido por IAs. Cada endereço chega com o HTML da tela já escrito, gerado no build (título, descrição, endereço e todo o texto), e o site tem `robots.txt` liberando tudo, `sitemap.xml` e `llms.txt`.
+- **Por quê:** pedido do usuário ("Deixe o site já podendo ser encontrado na barra de pesquisa e faça com que outras inteligências artificiais consigam ler o conteúdo da página"). Antes, toda página chegava vazia e o conteúdo só aparecia depois do JavaScript, que a maioria dos robôs de IA (e alguns buscadores) não roda.
+- **Descartado:**
+  - o `noindex` até as lições estarem no site (escolha da implementação, como no Divulga, para um site sem conteúdo não aparecer nas buscas): o usuário pediu o site nas buscas já;
+  - o site desenhado só no navegador, com todos os endereços mandados para o `index.html` vazio: quem não roda JavaScript não via o conteúdo.
+- **Escolhas da implementação:**
+  - o `npm run build` faz o build do site, um segundo build que desenha as telas no Node (`vite build --ssr src/entradaServidor.tsx`, com a mesma árvore do site) e roda o `gerarPaginas.mjs`, que grava um HTML por endereço (as 38 páginas e a 404), o `sitemap.xml`, o `robots.txt` e o `llms.txt`. Tudo sai dos mesmos dados das telas (`src/paginas.ts`): uma lição ou oração nova entra sozinha;
+  - no navegador, o React assume o HTML pronto (hydrate) quando ele é do endereço aberto (o `data-rota` do `#root`) e desenha de novo quando não é (no `npm run dev` e na 404) ou quando há âncora (`/oracoes#ave-maria` abre a oração, fechada no HTML). Um teste gera o HTML de cada tela e confere que o React desenha igual;
+  - o que só existe no navegador começa igual ao HTML gerado e muda logo depois: o `O que senti` começa vazio e recebe o texto guardado, e os cartões que sobem ao rolar começam escondidos;
+  - os textos da abertura chegam transparentes no HTML, para não aparecerem e sumirem quando a animação de entrada começa; sem JavaScript, o `sem-javascript.css` mostra tudo o que espera uma animação;
+  - o `robots.txt` libera o site inteiro para todos os robôs, inclusive os de IA, e aponta o `sitemap.xml`; o `llms.txt` (formato de llmstxt.org) descreve o site e lista as páginas, as lições e as orações, com o endereço de cada uma;
+  - a página não encontrada (`404.html`) fica fora das buscas (`noindex`) e do sitemap, e a Vercel a serve com o status 404.
 - **Data:** 09/12/2026.
 
 ### Documentação sem histórico

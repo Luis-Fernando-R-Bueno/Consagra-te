@@ -26,11 +26,7 @@ function AnotacaoLicao({ numero }: AnotacaoLicaoProps) {
         rows={5}
         value={texto}
         onChange={(evento) => guardar(evento.target.value)}
-        aria-describedby={`${id}-nota`}
       />
-      <p className="anotacao-licao__nota" id={`${id}-nota`}>
-        Fica guardado só neste aparelho, neste navegador. Ninguém mais vê.
-      </p>
     </section>
   )
 }

@@ -4,8 +4,8 @@
    (as versoes "dm", de dark mode, quando ha). */
 :root {
   --color-background: #121212;
-  /* Superficie um pouco mais clara que o fundo (cartoes das oracoes, rodape, quadro da chamada) e
-     uma mais forte (faixa da citacao e disco da arte da abertura). */
+  /* Superficie um pouco mais clara que o fundo (cartoes das oracoes e das licoes, rodape, quadro da
+     chamada) e uma mais forte (faixa da citacao e disco da arte da abertura). */
   --color-surface-subtle: #1c1a1a;
   --color-surface-forte: #232121;
   --color-text: #ffffff;
@@ -168,6 +168,17 @@ button {
   text-wrap: pretty;
 }
 
+/* Texto cinza-claro com a linha vermelha ao lado: o subtitulo de cada licao e a frase do topo das
+   telas Licoes e Oracoes, no mesmo estilo. */
+.texto-com-linha {
+  max-width: 62ch;
+  padding-left: 16px;
+  border-left: 3px solid var(--color-marca);
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+
 /* Botoes em pilula, como os do bible.com (48px de altura, negrito): o principal branco com o texto
    escuro, o secundario com contorno. */
 .botao {
@@ -244,7 +255,8 @@ button {
   transform: translate(0, -50%);
 }
 
-/* Cor dos cartoes, igual em todos: o fundo cinza (a superficie escura tingida com 14% do cinza
+/* Cor dos cartoes cinza da pagina inicial (os das licoes ficam na cor dos cartoes das oracoes): o
+   fundo cinza (a superficie escura tingida com 14% do cinza
    #828080) e o destaque vermelho (numero e circulo do icone). Ver "Paleta em preto, branco, cinza e
    vermelho" em docs/decisoes.md. */
 .cor-cartao {
