@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  A apostila da formação Consagra-te, de consagração a Nossa Senhora no caminho de São Luís Maria Grignion de Montfort,<br>
+  A apostila da formação Consagra-te, de consagração a Nossa Senhora no caminho de São Luís Maria Grignion de Montfort,
   levada para a internet: as lições, as orações e as curiosidades, com as leituras e o Evangelho de cada dia,<br>
   gratuitas, abertas a todos e no celular.
 </p>
@@ -21,16 +21,16 @@
   <a href="#-como-executar">
     <img src="https://img.shields.io/badge/Executar%20localmente-121212?style=for-the-badge&logo=vite&logoColor=f04c59" alt="Executar localmente">
   </a>
+  <img src="https://img.shields.io/badge/status-em%20constru%C3%A7%C3%A3o-f04c59?style=for-the-badge&labelColor=121212" alt="Status: em construção">
+  <img src="https://img.shields.io/badge/aberto%20a-todos-ffffff?style=for-the-badge&labelColor=121212" alt="Aberto a todos">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react&logoColor=121212" alt="React 19">
-  <img src="https://img.shields.io/badge/TypeScript-7-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 7">
-  <img src="https://img.shields.io/badge/Vite-8-646cff?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8">
-  <img src="https://img.shields.io/badge/Node.js-24-5fa04e?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js 24">
-  <img src="https://img.shields.io/badge/Vercel-s%C3%B3%20frontend-121212?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel, só frontend">
-  <img src="https://img.shields.io/badge/status-em%20constru%C3%A7%C3%A3o-f04c59?style=for-the-badge&labelColor=121212" alt="Status: em construção">
-  <img src="https://img.shields.io/badge/aberto%20a-todos-ffffff?style=for-the-badge&labelColor=121212" alt="Aberto a todos">
+  <img src="https://img.shields.io/badge/React-19-f04c59?style=for-the-badge&logo=react&logoColor=white&labelColor=f04c59" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-7-121212?style=for-the-badge&logo=typescript&logoColor=white&labelColor=121212" alt="TypeScript 7">
+  <img src="https://img.shields.io/badge/Vite-8-f04c59?style=for-the-badge&logo=vite&logoColor=white&labelColor=f04c59" alt="Vite 8">
+  <img src="https://img.shields.io/badge/Node.js-24-121212?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=121212" alt="Node.js 24">
+  <img src="https://img.shields.io/badge/Vercel-s%C3%B3%20frontend-f04c59?style=for-the-badge&logo=vercel&logoColor=white&labelColor=f04c59" alt="Vercel, só frontend">
 </p>
 
 <p align="center">
