@@ -101,7 +101,7 @@ O que a pessoa escreve em `O que senti` fica no navegador dela (`localStorage`),
 | `NOME_DO_SITE` | `Consagra-te` | `compartilhado/useTituloPagina` | O nome no título da aba (`Título · Consagra-te`). |
 | `TITULOS_DAS_TELAS` | Lições, Orações, Quem somos e Página não encontrada | `compartilhado/useTituloPagina` | O título de cada tela na aba e nas páginas geradas no build; o de cada lição vem de `tituloDaLicao` (`Lição 1: Maria no desígnio de Deus`). |
 | `ENDERECO_DO_SITE` | `https://consagrate.vercel.app` | `src/paginas.ts` | O endereço do site publicado, no `canonical`, no `og:url`, no sitemap, no `robots.txt` e no `llms.txt`. |
-| `DESCRICAO_DO_SITE` | `A consagração a Nossa Senhora, lição por lição, aberta a todos.` | `src/paginas.ts` | A descrição da página inicial (e da 404) para buscadores e prévias de link. |
+| `DESCRICAO_DO_SITE` | `A consagração a Nossa Senhora, lição por lição, aberta a todos.` | `compartilhado/useTituloPagina` | A frase que resume o site: no rodapé e na descrição da página inicial (e da 404) para buscadores e prévias de link. |
 | `PAGINAS` | as 38 páginas | `src/paginas.ts` | Cada endereço gerado no build, com `rota`, `nome` (no `llms.txt`), `titulo` (da aba) e `descricao`; a de cada lição traz o título e o subtítulo dela. A 404 fica em `PAGINA_NAO_ENCONTRADA`. |
 | `PORTA_DO_SITE` | `5190` | `frontend/vite.config.js` | A porta do `npm run dev`, só do Consagra-te. |
 | `engines.node` | `>=24.15.0` | `package.json` da raiz | A versão do Node que todos os computadores usam; o `npm run dev` avisa quando é anterior. |

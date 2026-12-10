@@ -15,7 +15,7 @@ function SecaoConteudos() {
       <h2 className="titulo-secao" id="secao-conteudos-titulo">
         Tudo da consagração, num só lugar.
       </h2>
-      <p className="texto-secao">O material da consagração, para ler e rezar onde você estiver.</p>
+      <p className="texto-secao">Para ler e rezar onde você estiver, no seu tempo.</p>
 
       <ul className="secao-conteudos__cartoes">
         {CONTEUDOS_SITE.map((conteudo, indice) => (

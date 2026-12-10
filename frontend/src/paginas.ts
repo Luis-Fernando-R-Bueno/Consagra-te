@@ -3,7 +3,12 @@
 // JavaScript lerem o site. Aqui ficam a lista das paginas e o que se monta com ela (o HTML de cada
 // uma, o sitemap.xml, o robots.txt e o llms.txt); o gerarPaginas.mjs, depois do build, grava os
 // arquivos. Tudo sai dos mesmos dados das telas, para nunca ficar diferente delas.
-import { TITULOS_DAS_TELAS, tituloDaAba, tituloDaLicao } from './componentes/compartilhado/useTituloPagina'
+import {
+  DESCRICAO_DO_SITE,
+  TITULOS_DAS_TELAS,
+  tituloDaAba,
+  tituloDaLicao,
+} from './componentes/compartilhado/useTituloPagina'
 import { LICOES, TOTAL_LICOES } from './componentes/licoes/licoesDados'
 import { ORACOES } from './componentes/oracoes/oracoesDados'
 import { ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES, ROTA_QUEM_SOMOS, rotaDaLicao, rotaDaOracao } from './rotas'
@@ -11,7 +16,6 @@ import { ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES, ROTA_QUEM_SOMOS, rotaDaLicao, r
 // Endereco do site publicado (Vercel).
 export const ENDERECO_DO_SITE = 'https://consagrate.vercel.app'
 
-export const DESCRICAO_DO_SITE = 'A consagração a Nossa Senhora, lição por lição, aberta a todos.'
 
 export type Pagina = {
   rota: string

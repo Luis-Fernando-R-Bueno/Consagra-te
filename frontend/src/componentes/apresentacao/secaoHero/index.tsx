@@ -15,8 +15,8 @@ function SecaoHero() {
           A Jesus, <em>por Maria.</em>
         </h1>
         <p className="secao-hero__descricao">
-          As lições, as orações e as curiosidades da consagração a Nossa Senhora, num só lugar. Gratuito, aberto a todos
-          e no seu celular.
+          As lições e as orações da consagração a Nossa Senhora, num só lugar. Gratuito, aberto a todos e no seu
+          celular.
         </p>
         {/* As letras dos dois botoes rolam no hover, como nos do topo do Divulga
             (compartilhado/textoQueRola). */}

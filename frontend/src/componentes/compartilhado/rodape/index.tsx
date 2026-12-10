@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ROTA_QUEM_SOMOS } from '../../../rotas'
 import { CONTATOS } from '../contatos'
 import Marca from '../marca'
+import { DESCRICAO_DO_SITE } from '../useTituloPagina'
 import { ITENS_MENU } from '../marcacaoMenu'
 import './styles.css'
 
@@ -33,7 +34,7 @@ function Rodape() {
           <p className="rodape__marca">
             <Marca />
           </p>
-          <p className="rodape__descricao">A consagração a Nossa Senhora, lição por lição, aberta a todos.</p>
+          <p className="rodape__descricao">{DESCRICAO_DO_SITE}</p>
 
           <ul className="rodape__contatos">
             {CONTATOS.map(({ rotulo, titulo, destino, Icone, externo }) => (
