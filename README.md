@@ -33,6 +33,8 @@
   <img src="https://img.shields.io/badge/Vercel-s%C3%B3%20frontend-f04c59?style=for-the-badge&logo=vercel&logoColor=white&labelColor=f04c59" alt="Vercel, só frontend">
 </p>
 
+---
+
 <p align="center">
   <img src="./frontend/assets/tela-inicio.png" width="100%" alt="Página inicial do Consagra-te no tema escuro, com o título A Jesus, por Maria., os botões Ver as lições e Rezar as orações e a arte do M num círculo vermelho, com a aura vermelha e a coroa de doze estrelas">
 </p>
