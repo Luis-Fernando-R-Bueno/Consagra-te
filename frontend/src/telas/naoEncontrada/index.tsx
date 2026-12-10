@@ -1,11 +1,11 @@
 // Pagina nao encontrada (qualquer endereco que nao existe).
 import { Link } from 'react-router-dom'
-import useTituloPagina from '../../componentes/compartilhado/useTituloPagina'
+import useTituloPagina, { TITULOS_DAS_TELAS } from '../../componentes/compartilhado/useTituloPagina'
 import { ROTA_INICIO } from '../../rotas'
 import './styles.css'
 
 function NaoEncontrada() {
-  useTituloPagina('Página não encontrada')
+  useTituloPagina(TITULOS_DAS_TELAS.naoEncontrada)
 
   return (
     <div className="conteudo pagina-nao-encontrada">

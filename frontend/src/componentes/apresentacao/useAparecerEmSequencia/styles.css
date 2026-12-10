@@ -1,3 +1,21 @@
+/* Pagina gerada no build (ver "Site aberto a buscadores e IAs" em docs/decisoes.md): o HTML chega com os
+   textos na tela antes de o JavaScript rodar. Para nao aparecerem e sumirem quando ele assume a
+   pagina e comeca a animacao, os textos ja chegam transparentes, ate o hook marcar a pagina como
+   pronta. Os seletores sao os de SELETOR_TEXTOS, menos os da chamada (que tem animacao propria).
+   Sem JavaScript, public/sem-javascript.css mostra os textos. */
+.apresentacao:not(.aparecer-pronto)
+  :is(
+    .secao-hero__titulo,
+    .secao-hero__descricao,
+    .secao-hero__acoes,
+    .titulo-secao,
+    .texto-secao,
+    .secao-citacao__frase,
+    .secao-citacao__fonte
+  ):not(.secao-chamada *) {
+  opacity: 0;
+}
+
 /* Aparecimento em sequencia (ver useAparecerEmSequencia). Antes de a secao entrar na tela, cada
    texto fica um pouco abaixo e transparente; depois, sobe para o lugar, um de cada vez (--ordem: 0
    no primeiro texto da secao, 1 no segundo...). */

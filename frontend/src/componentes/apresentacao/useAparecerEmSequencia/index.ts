@@ -27,18 +27,26 @@ const LIMIAR = 0.15
 
 const CLASSE = 'aparece'
 const CLASSE_VISIVEL = 'aparece--visivel'
+// Na pagina: o JavaScript ja cuida dos textos. Antes dela, o CSS deixa os textos transparentes (ver
+// styles.css), porque a pagina gerada no build chega com eles na tela antes de o JavaScript rodar.
+const CLASSE_PRONTA = 'aparecer-pronto'
 
 function useAparecerEmSequencia(raiz: RefObject<HTMLElement | null>) {
   // Antes de a pagina ser pintada: assim os textos ja comecam escondidos, sem piscar.
   useLayoutEffect(() => {
     const elemento = raiz.current
 
+    if (!elemento) {
+      return undefined
+    }
+
+    elemento.classList.add(CLASSE_PRONTA)
+
     if (
-      !elemento ||
       typeof IntersectionObserver === 'undefined' ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      return undefined
+      return () => elemento.classList.remove(CLASSE_PRONTA)
     }
 
     const textosPorSecao = new Map<Element, HTMLElement[]>()
@@ -74,6 +82,7 @@ function useAparecerEmSequencia(raiz: RefObject<HTMLElement | null>) {
 
     return () => {
       observador.disconnect()
+      elemento.classList.remove(CLASSE_PRONTA)
       textosPorSecao.forEach((textos) =>
         textos.forEach((texto) => {
           texto.classList.remove(CLASSE, CLASSE_VISIVEL)

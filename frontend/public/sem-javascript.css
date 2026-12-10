@@ -1,0 +1,18 @@
+/* So sem JavaScript (no <noscript> do index.html). A pagina gerada no build traz o conteudo, mas o
+   que e animado ao rolar comeca escondido, esperando o JavaScript: aqui, tudo aparece parado. Os
+   seletores sao os de useAparecerEmSequencia/styles.css e das classes de entrada do global.css. */
+.apresentacao:not(.aparecer-pronto)
+  :is(
+    .secao-hero__titulo,
+    .secao-hero__descricao,
+    .secao-hero__acoes,
+    .titulo-secao,
+    .texto-secao,
+    .secao-citacao__frase,
+    .secao-citacao__fonte
+  ),
+.cartao-sobe--escondido,
+.quadro-entra--escondido {
+  opacity: 1 !important;
+  transform: none !important;
+}

@@ -3,11 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- O titulo, a descricao e o endereco de cada pagina entram no build (src/paginas.ts); estes
+         sao os da pagina inicial. -->
     <meta name="description" content="A consagração a Nossa Senhora, lição por lição, aberta a todos." />
-    <!-- Fora das buscas enquanto as lições não estão no site. Tirar quando estiverem (ver docs/decisoes.md). -->
-    <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#121212" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Sem JavaScript, mostra o que comeca escondido para ser animado (a pagina gerada no build ja
+         traz o conteudo). -->
+    <noscript><link rel="stylesheet" href="/sem-javascript.css" /></noscript>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Consagra-te" />

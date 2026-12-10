@@ -10,8 +10,12 @@ const LIMIAR_PADRAO = 0.25
 // volta dele, porque o deslocado nunca seria detectado.
 function useRevelarAoRolar<T extends HTMLElement>(limiar = LIMIAR_PADRAO) {
   const referencia = useRef<T>(null)
-  // Navegador sem IntersectionObserver: mostra direto, sem animacao.
-  const [visivel, setVisivel] = useState(() => typeof IntersectionObserver === 'undefined')
+  // Navegador sem IntersectionObserver: mostra direto, sem animacao. Na pagina gerada no build (no
+  // Node, sem window), comeca escondido, como no navegador, para o React assumir a pagina sem
+  // diferenca entre as duas.
+  const [visivel, setVisivel] = useState(
+    () => typeof window !== 'undefined' && typeof IntersectionObserver === 'undefined',
+  )
 
   useEffect(() => {
     const elemento = referencia.current
