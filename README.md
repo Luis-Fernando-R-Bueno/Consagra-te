@@ -142,8 +142,9 @@ A origem da consagração no Tratado de Montfort, a formação Consagra-te, de o
 * ➡️ **Seta no hover** nos outros botões que levam a outra tela.
 * 📱 **Pensado para o celular:** layout que se reorganiza até 320px, sem rolagem lateral, com o menu de três itens que cabe na barra (em duas linhas, nas telas bem estreitas).
 * ♿ **Acessível:** link para pular direto ao conteúdo, navegação por teclado, contornos de foco visíveis, o acordeão no padrão da WAI-ARIA e todas as animações desligadas para quem pede menos movimento no sistema.
+* 🔎 **Encontrado nas buscas e lido por IAs:** cada página já chega com o texto inteiro, com título, descrição e endereço próprios, então buscadores e IAs que não rodam JavaScript também leem o conteúdo. O `sitemap.xml`, o `robots.txt` e o `llms.txt` (o guia do site para IAs) saem dos mesmos dados do site. No navegador, o React assume a página que chegou, sem desenhá-la de novo, e, sem JavaScript, o texto aparece inteiro.
 * 🔒 **Sem conta e sem rastreio:** nada de login, cadastro ou cookies; as fontes são servidas pelo próprio site, sem acessar o Google, e o `vercel.json` define cabeçalhos de segurança.
-* 🧪 **Testes automatizados** no título da aba, no menu, nos dados das orações e das lições, na lista que abre e fecha, na grade e na tela de cada lição (a troca de lição e o que fica guardado), nas telas Quem somos e 404, no rodapé, nas letras que rolam, no acerto do computador e no gerador da arte.
+* 🧪 **Testes automatizados** no título da aba, no menu, nos dados das orações e das lições, na lista que abre e fecha, na grade e na tela de cada lição (a troca de lição e o que fica guardado), nas telas Quem somos e 404, no rodapé, nas letras que rolam, nas páginas geradas no build (o HTML de cada uma, o sitemap, o `robots.txt`, o `llms.txt` e o React assumindo cada tela sem diferença), no acerto do computador e no gerador da arte.
 
 ---
 
@@ -200,38 +201,43 @@ As cores e as fontes foram inspiradas no **bible.com**, no tema escuro, com a pa
 
 ## 🏗️ Arquitetura
 
-O projeto é um **monorepositório** no mesmo modelo do Divulga, só com o frontend: um site estático, publicado na Vercel, sem servidor nem banco.
+O projeto é um **monorepositório** no mesmo modelo do Divulga, só com o frontend: um site estático, publicado na Vercel, sem servidor nem banco. O build já gera o HTML de cada página, com o texto da tela.
 
 ```text
 Consagra-te/
 │
-├── docs/                      documentação: visão geral, dicionário de dados, decisões e ideias
+├── docs/                        documentação: visão geral, dicionário de dados, decisões e ideias
 │
 ├── frontend/
-│   ├── assets/                imagens deste README
-│   ├── public/                ícone da aba e robots.txt
-│   ├── vercel.json            rotas do site e cabeçalhos de segurança
+│   ├── assets/                  imagens deste README
+│   ├── public/                  ícone da aba e o CSS de quem abre o site sem JavaScript
+│   ├── gerarPaginas.mjs         fim do build: o HTML de cada página, o sitemap.xml, o robots.txt e o llms.txt
+│   ├── vercel.json              comando do build, endereços sem .html e cabeçalhos de segurança
 │   └── src/
 │       ├── componentes/
-│       │   ├── apresentacao/  textos, seções, arte da coroa e hooks da página inicial
-│       │   ├── licoes/        títulos, subtítulos e textos das lições, a grade, a caixa de troca, o texto, a oração da lição e o O que senti
-│       │   ├── oracoes/       textos das orações e a lista que abre e fecha
-│       │   ├── quemSomos/     textos de Quem somos, as seções e o cartão de quem faz
-│       │   └── compartilhado/ layout, menu, rodapé, contatos, letras que rolam, topo das telas e hooks de rolagem
-│       ├── estilos/           tema e regras globais
-│       ├── telas/             uma pasta por tela: inicio, licoes, licao, oracoes, quemSomos e naoEncontrada
-│       ├── App.tsx            rotas do site
-│       ├── rotas.ts           caminhos das rotas
-│       └── main.tsx           fontes, CSS global e o roteador
+│       │   ├── apresentacao/    textos, seções, arte da coroa e hooks da página inicial
+│       │   ├── licoes/          títulos, subtítulos e textos das lições, a grade, a caixa de troca, o texto, a oração da lição e o O que senti
+│       │   ├── oracoes/         textos das orações e a lista que abre e fecha
+│       │   ├── quemSomos/       textos de Quem somos, as seções e o cartão de quem faz
+│       │   └── compartilhado/   layout, menu, rodapé, contatos, letras que rolam, topo das telas e hooks de rolagem
+│       ├── estilos/             tema e regras globais
+│       ├── telas/               uma pasta por tela: inicio, licoes, licao, oracoes, quemSomos e naoEncontrada
+│       ├── App.tsx              rotas do site
+│       ├── entradaServidor.tsx  a tela de cada endereço desenhada em HTML, no build
+│       ├── main.tsx             fontes, CSS global e o roteador, que assume a página já pronta
+│       ├── paginas.ts           título, descrição e endereço de cada página, o sitemap, o robots.txt e o llms.txt
+│       └── rotas.ts             caminhos das rotas
 │
 ├── scripts/
-│   ├── dev.mjs                acerta o computador e sobe o site (npm run dev)
-│   ├── preparar.mjs           o acerto: git, versão do Node e dependências (npm run preparar)
-│   └── gerar-arte.mjs         a coroa da página inicial e o ícone da aba, a partir do M da fonte (npm run arte)
-└── package.json               scripts da raiz (dev, preparar, arte, build, lint, typecheck, test)
+│   ├── dev.mjs                  acerta o computador e sobe o site (npm run dev)
+│   ├── preparar.mjs             o acerto: git, versão do Node e dependências (npm run preparar)
+│   └── gerar-arte.mjs           a coroa da página inicial e o ícone da aba, a partir do M da fonte (npm run arte)
+└── package.json                 scripts da raiz (dev, preparar, arte, build, lint, typecheck, test)
 ```
 
 Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (lições, orações, seções da página inicial e Quem somos) ficam em arquivos de dados tipados, separados da interface. Os títulos e os subtítulos das 34 lições ficam separados dos textos, que entram aos poucos; cada texto é uma lista de blocos (parágrafo, citação e oração), e uma oração da lição pode vir da tela Orações, pelo id.
+
+O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --ssr` prepara as telas para serem desenhadas no Node; e o `gerarPaginas.mjs` grava um HTML por endereço (o início, a grade, as 34 lições, as orações, Quem somos e a 404), cada um com o título, a descrição e o endereço que vêm do `paginas.ts`. O primeiro desenho de cada tela sai igual no Node e no navegador, para o React assumir o HTML sem diferença.
 
 ---
 
@@ -245,6 +251,7 @@ Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `in
 * **TypeScript 7** em modo estrito
 * **Vite 8** para desenvolvimento e build
 * **React Router** para as rotas (`/`, `/licoes`, `/licoes/:numero`, `/oracoes` e `/quem-somos`)
+* **Pré-renderização no build** (`react-dom/server` e `vite build --ssr`), para cada página já chegar com o texto
 * **CSS puro**, separado por componente, com variáveis de tema
 * **lucide-react** para os ícones
 * **Lenis** para a rolagem suave da página inicial
@@ -283,7 +290,7 @@ Outros comandos:
 ```bash
 npm run preparar                    # só o acerto do computador, sem subir nada
 npm run arte                        # gera de novo a coroa e o ícone da aba, depois de mudar o gerador
-npm run build                       # o site pronto para publicar, em frontend/dist
+npm run build                       # o site pronto para publicar, com o HTML de cada página, em frontend/dist
 npm --prefix frontend run preview   # abre o build em http://localhost:4173
 ```
 
@@ -304,7 +311,7 @@ O `test` roda os testes do frontend e os dos scripts da raiz. No PowerShell, se 
 
 ## 🚦 Estado do projeto
 
-🟡 **Em construção.** Já estão prontas a página inicial, a tela Orações, com 10 orações, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, nas lições 1 a 3, textos de exemplo) e a tela Quem somos. Os textos das lições estão sendo digitados a partir da apostila de papel e vão entrar aos poucos, no lugar dos de exemplo. O site já está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), mas fica fora das buscas do Google de propósito até as lições estarem nele.
+🟡 **Em construção.** Já estão prontas a página inicial, a tela Orações, com 10 orações, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, nas lições 1 a 3, textos de exemplo) e a tela Quem somos. Os textos das lições estão sendo digitados a partir da apostila de papel e vão entrar aos poucos, no lugar dos de exemplo. O site já está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), aberto aos buscadores e às IAs, com o texto de cada página no HTML.
 
 ---
 
