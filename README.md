@@ -99,6 +99,12 @@ Cada lição tem a própria tela (`/licoes/1`): a caixa no topo para pular para 
   <img src="./frontend/assets/tela-licao-fim.png" width="49%" alt="Fim da lição 1, com o quadro Oração da lição, o espaço O que senti com três linhas escritas e o cartão Próxima lição">
 </p>
 
+A caixa do topo abre a lista das 34 lições fixa no centro da tela, por cima da página escurecida, nas cores do site. Os títulos longos quebram em duas linhas, e a lição aberta fica marcada por uma bolinha vermelha. A lista é a da própria caixa do navegador, com CSS: é assim no Chrome, no Edge e no Safari 27; no Firefox, por enquanto, ela continua a lista nativa do sistema.
+
+<p align="center">
+  <img src="./frontend/assets/tela-licao-lista.png" width="90%" alt="Lista da caixa de troca de lição aberta no centro da tela, por cima da página escurecida, com as lições em linhas e a lição 8, A devoção à Virgem Maria é mais necessária nesses tempos — Capítulo I, em branco, com uma bolinha vermelha no fim">
+</p>
+
 ### 🌹 Quem somos
 
 A origem da consagração no Tratado de Montfort, a formação Consagra-te, de onde vem o conteúdo e quem faz o site, com os contatos. Fica no `Saiba mais` do rodapé.

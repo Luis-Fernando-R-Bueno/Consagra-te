@@ -64,6 +64,157 @@
   color: var(--color-marca);
   transform: translateY(-50%);
   pointer-events: none;
+  transition: rotate 0.2s ease;
+}
+
+/* A lista personalizavel (appearance: base-select), no Chrome, no Edge e no Safari 27: continua sendo a
+   caixa nativa, mas a lista abre fixa no centro da tela, por cima da pagina escurecida, nas cores do
+   site. Nos navegadores que ainda nao a aceitam (o Firefox, por enquanto), fica a lista nativa. */
+@supports (appearance: base-select) {
+  .seletor-licao__caixa,
+  .seletor-licao__caixa::picker(select) {
+    appearance: base-select;
+  }
+
+  /* O titulo fica numa linha, cortado antes da seta. Aqui o texto mora num elemento interno do
+     navegador, que nao aceita as reticencias: o fim dele some num degrade, desenhado por cima. */
+  .seletor-licao__caixa {
+    align-items: center;
+    overflow: clip;
+    overflow-clip-margin: content-box;
+    white-space: nowrap;
+  }
+
+  .seletor-licao__campo::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    right: 48px;
+    bottom: 1px;
+    width: 32px;
+    background: linear-gradient(to right, transparent, var(--color-surface-subtle));
+    pointer-events: none;
+  }
+
+  /* A seta da caixa e a do lucide, desenhada por cima (a mesma nos dois tipos de lista). */
+  .seletor-licao__caixa::picker-icon {
+    display: none;
+  }
+
+  /* Com a lista aberta, um clique fora so a fecha: sem isso, o clique na pagina escurecida tambem
+     seguiria o link que estivesse embaixo dele. */
+  body:has(.seletor-licao__caixa:open) {
+    pointer-events: none;
+  }
+
+  body:has(.seletor-licao__caixa:open) .seletor-licao__caixa {
+    pointer-events: auto;
+  }
+
+  .seletor-licao__campo:has(.seletor-licao__caixa:open) .seletor-licao__seta {
+    rotate: 180deg;
+  }
+
+  /* Fixa no centro, e nao presa embaixo da caixa: sem o posicionamento pela ancora que a lista traz.
+     A sombra enorme escurece a pagina em volta (a lista e a unica coisa clara na tela). */
+  .seletor-licao__caixa::picker(select) {
+    position: fixed;
+    position-area: none;
+    position-try-fallbacks: none;
+    inset: 0;
+    width: min(560px, calc(100vw - 32px));
+    min-width: 0;
+    height: fit-content;
+    max-height: min(600px, calc(100dvh - 48px));
+    margin: auto;
+    padding: 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--color-border);
+    border-radius: var(--raio-cartao);
+    background: var(--color-surface-subtle);
+    box-shadow:
+      0 0 0 100vmax rgba(0, 0, 0, 0.6),
+      0 24px 64px rgba(0, 0, 0, 0.5);
+    scrollbar-color: var(--color-border-strong) transparent;
+    scrollbar-width: thin;
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity 0.2s ease,
+      translate 0.2s ease,
+      overlay 0.2s ease allow-discrete,
+      display 0.2s ease allow-discrete;
+  }
+
+  .seletor-licao__caixa:open::picker(select) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .seletor-licao__caixa:open::picker(select) {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+
+  /* Cada licao numa linha que quebra (os titulos mais longos passam de 70 caracteres), com a bolinha
+     vermelha no fim da que esta aberta. */
+  .seletor-licao__caixa option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: normal;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .seletor-licao__caixa option:hover,
+  .seletor-licao__caixa option:focus {
+    background: var(--color-surface-forte);
+    color: var(--color-text);
+  }
+
+  .seletor-licao__caixa option:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+
+  .seletor-licao__caixa option:checked {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  /* No lugar do check, uma bolinha vermelha. */
+  .seletor-licao__caixa option::checkmark {
+    content: '';
+    flex-shrink: 0;
+    order: 1;
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--color-marca);
+  }
+
+  /* A regra global de menos movimento pega os elementos, mas nao a lista (um pseudo-elemento). */
+  @media (prefers-reduced-motion: reduce) {
+    .seletor-licao__caixa::picker(select) {
+      translate: none;
+      transition: none;
+    }
+  }
 }
 
 @media (max-width: 480px) {

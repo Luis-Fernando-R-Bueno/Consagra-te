@@ -145,7 +145,7 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 - **Escolhas da implementação:**
   - a lição é guardada em blocos tipados (parágrafo, citação e oração), e não em HTML ou Markdown, como as orações; uma oração da lição pode ser escrita nela ou ser uma das da tela Orações, pelo id, para não repetir o texto;
   - os textos de exemplo não são da apostila nem copiados dela (ver `Direitos sobre o texto` em `docs/ideias.md`); as orações neles são as tradicionais;
-  - a troca de lição é por uma caixa nativa do navegador (no celular, abre a lista do sistema, e o leitor de tela a reconhece), pelo link `Todas as lições` e pelos cartões da anterior e da próxima no fim;
+  - a troca de lição é por uma caixa nativa do navegador (o leitor de tela a reconhece, e a lista dela abre no centro da tela; ver `Lista da caixa de troca de lição`), pelo link `Todas as lições` e pelos cartões da anterior e da próxima no fim;
   - todas as lições abrem pela grade, pela caixa e pelos cartões, com ou sem o texto, para a pessoa ver o caminho inteiro e poder escrever o que sentiu enquanto segue a apostila de papel;
   - o que a pessoa escreve em `O que senti` fica só no navegador dela (`localStorage`), separado por lição: o site não tem conta nem servidor (ver `Site público, sem conta`), e nada sai do aparelho. Se o navegador bloquear o armazenamento, o texto vale enquanto a tela estiver aberta;
   - a caixa de texto é pautada, como a apostila de papel, com 5 linhas.
@@ -167,7 +167,7 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
   - o subtítulo é o que vinha entre parênteses na lista; o capítulo fica no título, separado do tema por um travessão com espaços (`Verdades fundamentais — Capítulo I`), e um teste confere que nenhum título usa o hífen no lugar dele. O hífen de `Consagra-te` não muda: ali ele faz parte da palavra;
   - o título da lição 1 entrou como `Maria no desígnio de Deus`: a lista dizia `designo`, lido como erro de digitação;
   - os textos de exemplo continuam nas lições 1 a 3, agora sob os títulos verdadeiros, sem aviso no site;
-  - a caixa de troca, como os cartões, mostra só o número e o título; com os capítulos em sequência, cada título é único (um teste confere). A caixa tem largura fixa (360px, ou a largura toda no celular), e o título longo termina em reticências: solta, ela ficava da largura da opção mais longa, caía para a linha de baixo do `Todas as lições` e deixava a seta fora dela;
+  - a caixa de troca, como os cartões, mostra só o número e o título; com os capítulos em sequência, cada título é único (um teste confere). A caixa tem largura fixa (360px, ou a largura toda no celular), e o título longo é cortado antes da seta (num degradê, ou em reticências na lista nativa; ver `Lista da caixa de troca de lição`): solta, ela ficava da largura da opção mais longa, caía para a linha de baixo do `Todas as lições` e deixava a seta fora dela;
   - no topo da lição, o título fica menor que o das outras telas (até 52px, e não 68px), porque os títulos da apostila têm até 76 caracteres;
   - o subtítulo usa a classe `.texto-com-linha` (no CSS global: texto cinza-claro com a linha vermelha ao lado), a mesma da frase do topo das telas Lições e Orações (ver `Frase do topo das telas Lições e Orações`), para ficarem sempre iguais.
 - **Em aberto:** conferir na apostila a grafia de dois títulos (ver `Conteúdo da apostila` em `docs/ideias.md`).
@@ -181,6 +181,23 @@ Este arquivo guarda os debates já fechados: o que foi decidido, **por quê** e 
 - **Escolhas da implementação:**
   - a frase usa a mesma classe do subtítulo (`.texto-com-linha`) e fica à mesma distância do título (20px);
   - o topo das telas é um componente só (`compartilhado/cabecalhoTela`), e o estilo novo é uma opção dele (`textoComLinha`): a tela Quem somos, que usa o mesmo topo, continua com a frase no estilo do texto das seções, porque o pedido citou só as duas frases.
+- **Data:** 09/12/2026.
+
+### Lista da caixa de troca de lição
+
+- **Decisão:** a lista que a caixa de troca de lição abre fica fixa no centro da tela, por cima da página escurecida, nas cores do site: um quadro na superfície `#1c1a1a`, com cantos de `24px`, cada lição numa linha que quebra quando o título é longo e uma bolinha vermelha no fim da lição aberta.
+- **Por quê:** pedido do usuário, com a captura da lista nativa do Windows ("faça o css dessa lista interna. Deixe ela como posição fixa no centro da tela"); depois, "troque o check da lista por uma bolinha vermelha".
+- **Descartado:**
+  - a lista nativa do sistema, a primeira versão: presa embaixo da caixa, branca e azul no Windows e sem o estilo do site. O usuário pediu a lista com CSS, no centro;
+  - o check vermelho (o sinal que a lista personalizável traz) na lição aberta: o usuário pediu uma bolinha vermelha;
+  - trocar a caixa nativa por uma lista feita do zero (um botão que abre um quadro), que funcionaria igual em todos os navegadores: perderia o que a caixa nativa já faz (o teclado, o leitor de tela, o teste da troca e a página gerada no build igual à do navegador), e o pedido era o CSS da lista.
+- **Escolhas da implementação:**
+  - continua a caixa nativa, com a lista personalizável do navegador (`appearance: base-select`), que o Chrome, o Edge e o Safari 27 aceitam, também no celular. Nos outros (o Firefox, por enquanto), fica a lista nativa: as regras ficam num `@supports (appearance: base-select)`;
+  - a lista sai do lugar de sempre, embaixo da caixa, e fica no centro com `position: fixed`, `inset: 0` e `margin: auto`, até 560px de largura e 600px de altura, com rolagem;
+  - a página em volta escurece com uma sombra enorme da própria lista, que aparece e some junto com ela (subindo 12px e aparecendo, em 0,2s; sem movimento para quem pede menos movimento no sistema);
+  - com a lista aberta, um clique fora só a fecha: a página para de receber cliques (`pointer-events: none` no `body`) enquanto ela está aberta. Sem isso, o clique na página escurecida também seguia o link que estivesse embaixo dele (testado no `Todas as lições`);
+  - na caixa fechada, o título fica numa linha e some num degradê antes da seta: com a lista personalizável, o texto mora num elemento interno do navegador, que não aceita as reticências. Na lista nativa, continuam as reticências;
+  - a regra da lista aberta usa `:open` na caixa (`.seletor-licao__caixa:open::picker(select)`), e não `:popover-open` na lista: o minificador de CSS do build (lightningcss) recusa a segunda forma.
 - **Data:** 09/12/2026.
 
 ## Visual
