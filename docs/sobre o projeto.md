@@ -245,8 +245,6 @@ npm run test
 npm run build
 ```
 
-No PowerShell, se a política de execução bloquear o `npm`, use `npm.cmd` (ex.: `npm.cmd run build`).
-
 ## Testes
 
 `npm run test`, na raiz, roda os testes do frontend (Vitest) e os dos scripts (`node --test scripts/*.test.mjs`).

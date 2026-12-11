@@ -173,11 +173,15 @@ As cores e as fontes foram inspiradas no **bible.com**, no tema escuro, com a pa
   <img src="https://img.shields.io/badge/Vermelho-%23F04C59-f04c59?style=for-the-badge&labelColor=121212" alt="Vermelho #F04C59">
 </p>
 
+<div align="center">
+
 | Fonte | Onde |
-|---|---|
+|:---:|:---:|
 | **Playfair Display** | Títulos |
 | **Inter** | Texto da interface |
 | **Source Serif 4** | Leitura das orações, das lições e das leituras do dia |
+
+</div>
 
 ---
 
@@ -261,35 +265,6 @@ Depois, é só abrir:
 ```text
 http://localhost:5190
 ```
-
-**O que o `npm run dev` faz sozinho**, a cada vez, para cada computador ficar igual aos outros depois de um `git pull`:
-
-* avisa quando este computador está atrás, à frente ou separado do GitHub (só avisa: nunca puxa nem manda nada);
-* avisa quando a versão do Node é anterior à do projeto;
-* instala as dependências de novo quando o `package-lock` mudou;
-* sobe o site na porta `5190`, só do Consagra-te (fora da `5173`, a padrão do Vite, para não bater com outros projetos abertos).
-
-Outros comandos:
-
-```bash
-npm run preparar                    # só o acerto do computador, sem subir nada
-npm run arte                        # gera de novo a coroa e o ícone da aba, depois de mudar o gerador
-npm run build                       # o site pronto para publicar, com o HTML de cada página, em frontend/dist
-npm --prefix frontend run preview   # abre o build em http://localhost:4173
-```
-
----
-
-## ✅ Validação
-
-```bash
-npm run lint
-npm run typecheck
-npm run test
-npm run build
-```
-
-O `test` roda os testes do frontend e os dos scripts da raiz. No PowerShell, se a política de execução bloquear o `npm`, use `npm.cmd` (ex.: `npm.cmd run build`).
 
 ---
 
