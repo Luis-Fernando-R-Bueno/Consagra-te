@@ -97,16 +97,16 @@ As orações básicas da vida cristã e as de Nossa Senhora, em ordem alfabétic
 
 ### 📖 Lições
 
-A grade das 34 lições, com o número em vermelho e o título de cada uma, do sumário da apostila. Todas abrem a própria tela. Por enquanto, só as lições 1 a 3 têm texto, e ele é um **exemplo**, escrito só para mostrar o formato, até as lições da apostila serem digitadas.
+A grade das 34 lições, com o número em vermelho e o título de cada uma, do sumário da apostila. Todas abrem a própria tela. Por enquanto, só a lição 1 tem texto, e ele é um **exemplo**, escrito só para mostrar o formato, até as lições da apostila serem digitadas.
 
 <p align="center">
   <img src="./frontend/assets/tela-licoes.png" width="90%" alt="Tela Uma lição de cada vez., com a frase do topo ao lado de uma linha vermelha e a grade das lições, cada uma com o número em vermelho e o título, como Maria no desígnio de Deus e Verdades fundamentais — Capítulo I">
 </p>
 
-Cada lição tem a própria tela (`/licoes/1`): a caixa no topo para pular para outra lição, o título e, quando há, o subtítulo, o texto em serifa de leitura com citações e orações no meio, a oração da lição no fim, o espaço `O que senti` (5 linhas pautadas, guardado só no navegador da pessoa) e a lição anterior e a próxima. A lição que ainda não tem o texto no site mostra o título, o subtítulo e o `O que senti`.
+Cada lição tem a própria tela (`/licoes/1`): a caixa no topo para pular para outra lição, o título e, quando há, o subtítulo, o texto em serifa de leitura com citações e orações no meio, o quadro `Medite` com as três saudações da Ave-Maria (igual em todas as lições), a oração da lição no fim, o espaço `O que senti` (5 linhas pautadas, guardado só no navegador da pessoa) e a lição anterior e a próxima. A lição que ainda não tem o texto no site mostra o título, o subtítulo, o quadro `Medite` e o `O que senti`.
 
 <p align="center">
-  <img src="./frontend/assets/tela-licao.png" width="49%" alt="Lição 1, Maria no desígnio de Deus, com a caixa para escolher a lição, o texto, uma citação de Romanos e a Ave-Maria num quadro com o rótulo Reze">
+  <img src="./frontend/assets/tela-licao.png" width="49%" alt="Lição 1, Maria no desígnio de Deus, com a caixa para escolher a lição, o texto, uma citação de Romanos e o quadro Medite com as três saudações, cada uma seguida de Ave Maria…">
   <img src="./frontend/assets/tela-licao-fim.png" width="49%" alt="Fim da lição 1, com o quadro Oração da lição, o espaço O que senti com três linhas escritas e o cartão Próxima lição">
 </p>
 
@@ -151,7 +151,7 @@ A origem da consagração no Tratado de Montfort, a formação Consagra-te, de o
 ## ✨ Destaques
 
 * ✝️ **Evangelho do dia sem atualizar o site:** a primeira leitura, o salmo, a segunda leitura (nos domingos e nas solenidades) e o Evangelho de hoje, buscados ao abrir a tela na Liturgia Diária da CNBB, pelo dia no horário de Brasília, com os versículos numerados, as aclamações da missa e a fonte citada.
-* 📖 **Lições no formato da apostila:** as 34 lições com os títulos e os subtítulos do sumário, o texto com orações no meio, a oração da lição e o espaço para escrever o que sentiu, com a troca de lição pela caixa no topo ou pelos cartões da anterior e da próxima.
+* 📖 **Lições no formato da apostila:** as 34 lições com os títulos e os subtítulos do sumário, o texto com orações no meio, o quadro `Medite`, a oração da lição e o espaço para escrever o que sentiu, com a troca de lição pela caixa no topo ou pelos cartões da anterior e da próxima.
 * 📝 **O que senti guardado no aparelho:** o que a pessoa escreve em cada lição volta quando ela abre a lição de novo, sem conta e sem sair do navegador.
 * 🙏 **Orações que abrem e fecham:** Ave-Maria, Creio, Glória ao Pai, Lembrai-vos, Ó meu Jesus, Ó Senhora minha, Pai-Nosso, Salve-Rainha, Santo Anjo e Sinal da Cruz, em ordem alfabética, nos textos usados no Brasil (o Pai-Nosso na 3ª edição do Missal Romano). A altura abre com animação, e a âncora do endereço abre a oração dela, para as lições poderem apontar para uma oração.
 * 🌹 **Quem somos** com a origem da consagração em Montfort, a formação, de onde vem o conteúdo e quem faz o site.
@@ -226,7 +226,7 @@ O projeto é um **monorepositório** no mesmo modelo do Divulga, só com o front
 ```text
 Consagra-te/
 │
-├── docs/                        documentação: visão geral, dicionário de dados, decisões e ideias
+├── docs/                        documentação: o panorama do projeto e o que falta fazer
 │
 ├── frontend/
 │   ├── assets/                  imagens deste README
@@ -236,8 +236,8 @@ Consagra-te/
 │   └── src/
 │       ├── componentes/
 │       │   ├── apresentacao/    textos, seções, arte da coroa e hooks da página inicial
-│       │   ├── evangelho/       a busca das leituras do dia na API, a leitura da resposta e os quadros das leituras
-│       │   ├── licoes/          títulos, subtítulos e textos das lições, a grade, a caixa de troca, o texto, a oração da lição e o O que senti
+│       │   ├── evangelho/       a busca das leituras do dia na API, a leitura da resposta e o texto das leituras
+│       │   ├── licoes/          títulos, subtítulos e textos das lições, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição e o O que senti
 │       │   ├── oracoes/         textos das orações e a lista que abre e fecha
 │       │   ├── quemSomos/       textos de Quem somos, as seções e o cartão de quem faz
 │       │   └── compartilhado/   layout, menu, rodapé, contatos, letras que rolam, topo das telas e hooks de rolagem
@@ -333,18 +333,14 @@ O `test` roda os testes do frontend e os dos scripts da raiz. No PowerShell, se 
 
 ## 🚦 Estado do projeto
 
-🟡 **Em construção.** Já estão prontas a página inicial, a tela Evangelho do dia, com as leituras e o Evangelho de cada dia, a tela Orações, com 10 orações, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, nas lições 1 a 3, textos de exemplo) e a tela Quem somos. Os textos das lições estão sendo digitados a partir da apostila de papel e vão entrar aos poucos, no lugar dos de exemplo. O site já está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), aberto aos buscadores e às IAs, com o texto de cada página no HTML.
+🟡 **Em construção.** Já estão prontas a página inicial, a tela Evangelho do dia, com as leituras e o Evangelho de cada dia, a tela Orações, com 10 orações, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, na lição 1, um texto de exemplo) e a tela Quem somos. Os textos das lições estão sendo digitados a partir da apostila de papel e vão entrar aos poucos, no lugar do exemplo. O site já está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), aberto aos buscadores e às IAs, com o texto de cada página no HTML.
 
 ---
 
 ## 📚 Documentação
 
-A documentação descreve o site como ele está hoje.
-
-* [`docs/sobre o projeto.md`](./docs/sobre%20o%20projeto.md): visão geral, convenções, rotas, tema visual e cada tela como está hoje.
-* [`docs/dicionário de dados.md`](./docs/dicion%C3%A1rio%20de%20dados.md): os conteúdos (orações, lições, leituras do dia e textos), as regras em constantes, as rotas, as variáveis de tema e um mapa curto dos módulos.
-* [`docs/decisoes.md`](./docs/decisoes.md): debates já fechados, com o que foi decidido, o porquê e o que foi descartado.
-* [`docs/ideias.md`](./docs/ideias.md): pendências, debates abertos e próximas ideias.
+* [`docs/sobre o projeto.md`](./docs/sobre%20o%20projeto.md): o panorama completo do site: o que cada tela faz, a estrutura, as convenções, a publicação e como rodar e validar.
+* [`docs/ideias.md`](./docs/ideias.md): o que falta fazer ou decidir.
 
 ---
 
