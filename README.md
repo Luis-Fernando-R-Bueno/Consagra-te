@@ -80,11 +80,11 @@ Longa e de apresentação: a abertura com a arte da coroa de doze estrelas (Ap 1
 As leituras da missa de hoje, na ordem da missa: a primeira leitura, o salmo responsorial (com o refrão em destaque), a segunda leitura, nos domingos e nas solenidades, e o Evangelho. Os textos vêm da Liturgia Diária da CNBB, pela [API Liturgia Diária](https://github.com/Dancrf/liturgia-diaria): o navegador busca as leituras do dia ao abrir a tela, então elas mudam sozinhas todo dia, sem atualizar o site. Os números dos versículos ficam pequenos e em vermelho, e, se a API não responder, a tela mostra um aviso, o link da CNBB e o botão `Tentar de novo`.
 
 <p align="center">
-  <img src="./frontend/assets/tela-evangelho.png" width="90%" alt="Tela Evangelho do dia., com o ícone de calendário e o dia 10 de dezembro de 2026, 5ª feira da 2ª Semana do Advento, e o quadro da primeira leitura, Leitura do livro do profeta Isaías, com os números dos versículos em vermelho">
+  <img src="./frontend/assets/tela-evangelho.png" width="90%" alt="Tela Evangelho do dia., com o ícone de calendário e o dia 11 de dezembro de 2026, 6ª feira da 2ª Semana do Advento, a primeira leitura direto na página, com o título grande Leitura do livro do profeta Isaías e os números dos versículos em vermelho, e o começo do quadro do salmo">
 </p>
 
 <p align="center">
-  <img src="./frontend/assets/tela-evangelho-salmo.png" width="90%" alt="Quadro do salmo responsorial, Sl 144(145), com o refrão Misericórdia e piedade é o Senhor! em serifa itálica, depois do R. em vermelho, e as estrofes com uma linha cinza ao lado">
+  <img src="./frontend/assets/tela-evangelho-salmo.png" width="90%" alt="Quadro do salmo responsorial, Sl 1, com o refrão Senhor, quem vos seguir terá a luz da vida. em serifa itálica, depois do R. em vermelho, e as estrofes com uma linha cinza ao lado">
 </p>
 
 ### 🙏 Orações
