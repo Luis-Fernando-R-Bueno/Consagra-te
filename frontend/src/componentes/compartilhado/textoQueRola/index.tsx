@@ -9,8 +9,7 @@ type TextoQueRolaProps = {
 // sobe uma linha, e uma copia dela (a sombra do texto, na mesma cor) entra por baixo, uma letra
 // depois da outra, da esquerda para a direita. A palavra parece se trocar por ela mesma. Quem le
 // com leitor de tela ouve o texto inteiro, e nao letra por letra (as letras ficam escondidas dele).
-// So com mouse; desligado para quem pede menos movimento. Ver "Letras que rolam nos botões" em
-// docs/decisoes.md.
+// So com mouse; desligado para quem pede menos movimento.
 function TextoQueRola({ texto }: TextoQueRolaProps) {
   return (
     <>

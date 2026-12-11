@@ -1,7 +1,6 @@
 // As leituras do dia (a primeira, o salmo, a segunda, quando ha, e o Evangelho) vem da API Liturgia Diaria
 // (https://github.com/Dancrf/liturgia-diaria), que traz a liturgia da CNBB de cada dia. O navegador
-// busca ao abrir a tela, e o site nunca precisa ser atualizado (ver "Evangelho do dia pela API
-// Liturgia Diária" em docs/decisoes.md).
+// busca ao abrir a tela, e o site nunca precisa ser atualizado.
 export const ENDERECO_DA_API = 'https://liturgia.up.railway.app/v2/'
 
 // Onde ler a liturgia do dia se a API nao responder.

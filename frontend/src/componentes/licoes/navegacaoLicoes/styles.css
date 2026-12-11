@@ -6,8 +6,7 @@
   padding-bottom: clamp(64px, 10vw, 120px);
 }
 
-/* Cartao na mesma cor dos cartoes das oracoes (ver "Cor dos cartões das lições" em
-   docs/decisoes.md). */
+/* Cartao na mesma cor dos cartoes das oracoes. */
 .navegacao-licoes__vizinha {
   display: grid;
   gap: 8px;

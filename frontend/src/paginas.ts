@@ -1,6 +1,5 @@
-// As paginas geradas no build (ver "Site aberto a buscadores e IAs" em docs/decisoes.md): cada endereco do
-// site vira um arquivo HTML com o conteudo da tela ja escrito, para buscadores e IAs que nao rodam
-// JavaScript lerem o site. Aqui ficam a lista das paginas e o que se monta com ela (o HTML de cada
+// As paginas geradas no build: cada endereco do site vira um arquivo HTML com o conteudo da tela ja
+// escrito, para buscadores e IAs que nao rodam JavaScript lerem o site. Aqui ficam a lista das paginas e o que se monta com ela (o HTML de cada
 // uma, o sitemap.xml, o robots.txt e o llms.txt); o gerarPaginas.mjs, depois do build, grava os
 // arquivos. Tudo sai dos mesmos dados das telas, para nunca ficar diferente delas.
 import {

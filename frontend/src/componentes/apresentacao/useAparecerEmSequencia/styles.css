@@ -1,7 +1,6 @@
-/* Pagina gerada no build (ver "Site aberto a buscadores e IAs" em docs/decisoes.md): o HTML chega com os
-   textos na tela antes de o JavaScript rodar. Para nao aparecerem e sumirem quando ele assume a
-   pagina e comeca a animacao, os textos ja chegam transparentes, ate o hook marcar a pagina como
-   pronta. Os seletores sao os de SELETOR_TEXTOS, menos os da chamada (que tem animacao propria).
+/* Pagina gerada no build: o HTML chega com os textos na tela antes de o JavaScript rodar. Para nao
+   aparecerem e sumirem quando ele assume a pagina e comeca a animacao, os textos ja chegam
+   transparentes, ate o hook marcar a pagina como pronta. Os seletores sao os de SELETOR_TEXTOS, menos os da chamada (que tem animacao propria).
    Sem JavaScript, public/sem-javascript.css mostra os textos. */
 .apresentacao:not(.aparecer-pronto)
   :is(

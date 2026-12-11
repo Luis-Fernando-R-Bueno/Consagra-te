@@ -4,9 +4,8 @@
 // - o icone da aba (frontend/public/favicon.svg): o M branco no circulo vermelho.
 // O M vira caminho (o contorno da letra), porque a fonte da web nao carrega dentro de uma imagem nem
 // no icone da aba. As animacoes sao do proprio SVG (SMIL), sem <style> nem script, para valerem
-// dentro de <img> e com a politica de conteudo do site (ver "Visual inspirado no bible.com" em
-// docs/decisoes.md). A fonte e o leitor dela (opentype.js) ficam nas dependencias de
-// desenvolvimento do frontend.
+// dentro de <img> e com a politica de conteudo do site. A fonte e o leitor dela (opentype.js) ficam
+// nas dependencias de desenvolvimento do frontend.
 import { createRequire } from 'node:module'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'

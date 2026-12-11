@@ -4,8 +4,7 @@ import { LICOES } from '../licoesDados'
 import './styles.css'
 
 // As 34 licoes em grade, na ordem da apostila: o numero e o titulo de cada uma, que abre a licao. O
-// subtitulo fica so dentro da licao (ver "Títulos e subtítulos das lições, da apostila" em
-// docs/decisoes.md).
+// subtitulo fica so dentro da licao.
 function ListaLicoes() {
   return (
     <section className="lista-licoes" aria-label="Todas as lições">

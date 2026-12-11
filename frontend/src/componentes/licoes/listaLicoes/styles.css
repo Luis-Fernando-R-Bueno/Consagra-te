@@ -16,7 +16,7 @@
 }
 
 /* Cada licao e um cartao na mesma cor dos cartoes das oracoes (a superficie um pouco mais clara
-   que o fundo), com o numero em vermelho. Ver "Cor dos cartões das lições" em docs/decisoes.md. */
+   que o fundo), com o numero em vermelho. */
 .lista-licoes__cartao {
   display: grid;
   align-content: start;

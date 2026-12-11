@@ -53,10 +53,9 @@ function assinar(avisar: () => void) {
 }
 
 // O que a pessoa escreveu na licao, guardado so neste navegador (localStorage): o site nao tem conta
-// nem servidor. A pagina gerada no build (ver "Site aberto a buscadores e IAs" em
-// docs/decisoes.md) traz o espaco vazio, porque o texto so existe no navegador da pessoa; ao
-// assumir a pagina, o React comeca igual a ela (vazio) e logo troca pelo texto guardado, sem
-// diferenca entre as duas.
+// nem servidor. A pagina gerada no build traz o espaco vazio, porque o texto so existe no navegador
+// da pessoa; ao assumir a pagina, o React comeca igual a ela (vazio) e logo troca pelo texto
+// guardado, sem diferenca entre as duas.
 function useAnotacaoLicao(numero: number): [string, (texto: string) => void] {
   const chave = chaveDaAnotacao(numero)
   const texto = useSyncExternalStore(

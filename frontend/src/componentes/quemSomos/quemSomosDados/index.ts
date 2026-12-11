@@ -1,8 +1,7 @@
 // Textos da tela Quem somos (versao inicial, para o autor revisar e completar). Cada secao tem o
 // titulo, os paragrafos e, quando ha, o fecho: a frase final, maior, em serifa. O Consagra-te e
 // uma formacao de consagracao a Nossa Senhora, que o autor nao criou: ele so levou a apostila dela
-// para o site (ver "A apostila da consagração como site" em docs/decisoes.md). A origem da
-// consagracao (Montfort) vem de um texto de referencia que o autor passou.
+// para o site. A origem da consagracao (Montfort) vem de um texto de referencia que o autor passou.
 
 export type SecaoQuemSomos = {
   id: string

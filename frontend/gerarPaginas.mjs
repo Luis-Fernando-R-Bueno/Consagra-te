@@ -1,7 +1,7 @@
 // Depois do build (npm run build): grava em dist o HTML de cada pagina, ja com o conteudo da tela,
 // a pagina nao encontrada (404.html), o sitemap.xml, o robots.txt e o llms.txt. O que vai em cada
 // arquivo fica em src/paginas.ts; o desenho de cada tela vem do build do servidor (dist-ssr), feito
-// antes deste script (ver "Site aberto a buscadores e IAs" em docs/decisoes.md).
+// antes deste script.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'

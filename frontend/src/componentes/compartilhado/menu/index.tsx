@@ -6,8 +6,7 @@ import './styles.css'
 
 // Menu fixo no topo, o mais simples possivel: o nome do site a esquerda (leva ao inicio) e os quatro
 // itens (Inicio, Evangelho, Oracoes e Licoes) no centro, em pilulas. O item da tela aberta fica
-// branco. Sem o simbolo, que fica so no icone da aba (ver "Menu com Início, Evangelho, Orações e
-// Lições" em docs/decisoes.md).
+// branco. Sem o simbolo, que fica so no icone da aba.
 function Menu() {
   const { pathname } = useLocation()
 

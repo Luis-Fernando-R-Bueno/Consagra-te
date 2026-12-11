@@ -10,9 +10,9 @@ import NaoEncontrada from './telas/naoEncontrada'
 import Oracoes from './telas/oracoes'
 import QuemSomos from './telas/quemSomos'
 
-// Rotas do site. Tudo e publico: nao ha login nem area interna (ver "Site público, sem conta" em
-// docs/decisoes.md). Com poucas telas, todas vao no mesmo arquivo; quando crescerem (as 34
-// licoes), cada tela passa a ser baixada so quando aberta (lazy), como no Divulga.
+// Rotas do site. Tudo e publico: nao ha login nem area interna. Com poucas telas, todas vao no mesmo
+// arquivo; quando crescerem (as 34 licoes), cada tela passa a ser baixada so quando aberta (lazy),
+// como no Divulga.
 function App() {
   // A cada navegacao: o topo, a ancora (ex.: /oracoes#ave-maria) ou, ao voltar, onde estava.
   useRolagemNavegacao()

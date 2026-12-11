@@ -1,6 +1,5 @@
-/* Cores e fontes inspiradas no bible.com, no tema escuro dele (ver "Visual inspirado no bible.com"
-   e "Tema escuro como padrão" em docs/decisoes.md). A paleta do site e so preto, branco, cinza e
-   vermelho (ver "Paleta em preto, branco, cinza e vermelho"). Os valores sao os do CSS do bible.com
+/* Cores e fontes inspiradas no bible.com, no tema escuro dele. A paleta do site e so preto, branco,
+   cinza e vermelho. Os valores sao os do CSS do bible.com
    (as versoes "dm", de dark mode, quando ha). */
 :root {
   --color-background: #121212;
@@ -257,8 +256,7 @@ button {
 
 /* Cor dos cartoes cinza da pagina inicial (os das licoes ficam na cor dos cartoes das oracoes): o
    fundo cinza (a superficie escura tingida com 14% do cinza
-   #828080) e o destaque vermelho (numero e circulo do icone). Ver "Paleta em preto, branco, cinza e
-   vermelho" em docs/decisoes.md. */
+   #828080) e o destaque vermelho (numero e circulo do icone). */
 .cor-cartao {
   --cor-fundo: color-mix(in srgb, var(--color-border-strong) 14%, var(--color-surface-subtle));
   --cor-destaque: var(--color-marca);
