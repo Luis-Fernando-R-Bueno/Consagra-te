@@ -62,7 +62,7 @@ function TextoLeituras({ leituras }: TextoLeiturasProps) {
         </span>
       </p>
       {primeiraLeitura && (
-        <QuadroLeitura
+        <BlocoLeitura
           id="primeira-leitura"
           rotulo="Primeira leitura"
           referencia={primeiraLeitura.referencia}
@@ -72,16 +72,17 @@ function TextoLeituras({ leituras }: TextoLeiturasProps) {
         />
       )}
       {salmo && (
-        <QuadroLeitura
+        <BlocoLeitura
           id="salmo"
           rotulo="Salmo responsorial"
           referencia={salmo.referencia}
           refrao={salmo.refrao}
+          emQuadro
           paragrafos={dividirEstrofes(salmo.texto)}
         />
       )}
       {segundaLeitura && (
-        <QuadroLeitura
+        <BlocoLeitura
           id="segunda-leitura"
           rotulo="Segunda leitura"
           referencia={segundaLeitura.referencia}
@@ -90,7 +91,7 @@ function TextoLeituras({ leituras }: TextoLeiturasProps) {
           aclamacao="Palavra do Senhor."
         />
       )}
-      <QuadroLeitura
+      <BlocoLeitura
         id="evangelho"
         rotulo="Evangelho"
         referencia={evangelho.referencia}
@@ -109,7 +110,7 @@ function TextoLeituras({ leituras }: TextoLeiturasProps) {
   )
 }
 
-type QuadroLeituraProps = {
+type BlocoLeituraProps = {
   id: string
   rotulo: string
   referencia: string
@@ -120,13 +121,15 @@ type QuadroLeituraProps = {
   paragrafos: string[]
   // A resposta do fim, como na missa: "Palavra do Senhor." ou "Palavra da Salvação.". O salmo nao tem.
   aclamacao?: string
+  // So o salmo fica num quadro; as leituras e o Evangelho ficam direto na pagina.
+  emQuadro?: boolean
 }
 
-// Uma leitura num quadro: o nome e a referencia, o titulo (ou o refrao, no salmo), o texto com os
+// Uma leitura (o salmo, num quadro): o nome e a referencia, o titulo (ou o refrao, no salmo), o texto com os
 // numeros dos versiculos e a aclamacao.
-function QuadroLeitura({ id, rotulo, referencia, titulo, refrao, paragrafos, aclamacao }: QuadroLeituraProps) {
+function BlocoLeitura({ id, rotulo, referencia, titulo, refrao, paragrafos, aclamacao, emQuadro = false }: BlocoLeituraProps) {
   return (
-    <section className="leitura" id={id} aria-labelledby={`${id}-titulo`}>
+    <section className={emQuadro ? 'leitura leitura--quadro' : 'leitura'} id={id} aria-labelledby={`${id}-titulo`}>
       <h2 className="leitura__rotulo" id={`${id}-titulo`}>
         {rotulo} <span className="leitura__referencia">· {referencia}</span>
       </h2>

@@ -1,9 +1,9 @@
-/* As leituras uma embaixo da outra, cada uma num quadro na cor dos cartoes, como a oracao da licao,
-   com o texto em serifa de leitura. */
+/* As leituras uma embaixo da outra, direto na pagina e bem separadas, com o texto em serifa de
+   leitura. So o salmo fica num quadro. */
 .leituras {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: clamp(48px, 7vw, 64px);
 }
 
 /* O dia, com o icone do calendario na cor da marca, alinhado a primeira linha quando o texto quebra. */
@@ -24,10 +24,14 @@
 }
 
 .leitura {
+  scroll-margin-top: calc(var(--menu-altura) + 16px);
+}
+
+/* O salmo, que o povo responde, num quadro na cor dos cartoes, como a oracao da licao. */
+.leitura--quadro {
   padding: clamp(28px, 5vw, 48px);
   border-radius: var(--raio-quadro);
   background: var(--color-surface-subtle);
-  scroll-margin-top: calc(var(--menu-altura) + 16px);
 }
 
 .leitura__rotulo {
@@ -42,20 +46,29 @@
   color: var(--color-text-muted);
 }
 
+/* O titulo das leituras e do Evangelho, do tamanho do titulo da tela de cada licao
+   (.pagina-licao__titulo, com o .titulo-grande). A quebra e a normal: cada linha enche a largura da
+   coluna antes de passar para a de baixo. */
 .leitura__titulo {
-  margin-top: 8px;
+  margin-top: 12px;
   font-family: var(--fonte-titulo);
-  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
   font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: wrap;
+}
+
+/* O refrao do salmo, no lugar do titulo e menor que ele: em italico, com o "R." (de resposta) em
+   vermelho. */
+.leitura__refrao {
+  margin-top: 8px;
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  font-style: italic;
+  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-wrap: balance;
-}
-
-/* O refrao do salmo, no lugar do titulo: em italico, com o "R." (de resposta) em vermelho. */
-.leitura__refrao {
-  font-style: italic;
-  font-weight: 500;
 }
 
 .leitura__refrao-marca {
@@ -105,7 +118,8 @@
 }
 
 .leituras__fonte {
-  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
   font-size: 0.875rem;
   line-height: 1.6;
