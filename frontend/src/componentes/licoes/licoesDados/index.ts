@@ -148,6 +148,16 @@ export type BlocoLicao =
   | { tipo: 'citacao'; texto: string; fonte: string }
   | { tipo: 'oracao'; oracao: OracaoEscrita | OracaoDoSite }
 
+// O quadro Medite, igual em todas as licoes: o nome da oracao (so o nome, sem o texto) e as
+// saudacoes, cada uma seguida do que se reza depois dela.
+export const ORACAO_DO_MEDITE: OracaoDoSite = { id: 'ave-maria' }
+export const SAUDACOES_DO_MEDITE = [
+  'Salve Virgem Maria em honra a Deus Pai que nos criou',
+  'Salve Virgem Maria a Deus Filho que nos remiu',
+  'Salve Virgem Maria ao Espírito Santo que nos santifica',
+]
+export const RESPOSTA_DAS_SAUDACOES = 'Ave Maria…'
+
 // O texto de uma licao, que entra no site quando e digitado.
 export type ConteudoLicao = {
   // O numero da licao em TITULOS_LICOES.
@@ -160,9 +170,9 @@ export type ConteudoLicao = {
   oracaoFinal: OracaoEscrita | OracaoDoSite
 }
 
-// Os textos ja no site, em ordem. Por enquanto, os das licoes 1 a 3 sao EXEMPLOS, escritos so para
-// ver como a tela fica (com os titulos verdadeiros da apostila): saem quando as licoes da apostila
-// forem digitadas.
+// Os textos ja no site, em ordem. Por enquanto, so o da licao 1, e ele e um EXEMPLO, escrito so para
+// ver como a tela fica (com o titulo verdadeiro da apostila): sai quando as licoes da apostila forem
+// digitadas.
 export const CONTEUDOS_LICOES: ConteudoLicao[] = [
   {
     numero: 1,
@@ -185,23 +195,6 @@ export const CONTEUDOS_LICOES: ConteudoLicao[] = [
       },
       {
         tipo: 'paragrafo',
-        texto: 'Antes de seguir, faça uma pausa e reze devagar, prestando atenção em cada palavra:',
-      },
-      { tipo: 'oracao', oracao: { id: 'ave-maria' } },
-      {
-        tipo: 'paragrafo',
-        texto:
-          'Ao longo do dia, quando perceber que o coração ficou agitado, repita em silêncio uma frase curta, como quem segura a mão da mãe:',
-      },
-      {
-        tipo: 'oracao',
-        oracao: {
-          titulo: 'Jaculatória',
-          paragrafos: ['Ó Maria concebida sem pecado, rogai por nós que recorremos a vós.'],
-        },
-      },
-      {
-        tipo: 'paragrafo',
         texto: 'Amanhã o caminho continua. Por hoje, basta isto: querer começar.',
       },
     ],
@@ -214,68 +207,6 @@ export const CONTEUDOS_LICOES: ConteudoLicao[] = [
         'Oremos: Ó Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo, concedei-nos que no mesmo Espírito saibamos o que é reto e gozemos sempre de sua consolação. Por Cristo, Senhor nosso. Amém.',
       ],
     },
-  },
-  {
-    numero: 2,
-    exemplo: true,
-    blocos: [
-      {
-        tipo: 'paragrafo',
-        texto:
-          'Pense no dia de ontem. O que ocupou a maior parte dos seus pensamentos? Uma preocupação, um desejo, uma mágoa, uma tela? Aquilo em que mais pensamos costuma ser aquilo que mais amamos, mesmo sem perceber.',
-      },
-      {
-        tipo: 'citacao',
-        texto: 'Onde está o teu tesouro, aí estará também o teu coração.',
-        fonte: 'Mateus 6,21',
-      },
-      {
-        tipo: 'paragrafo',
-        texto:
-          'Não é preciso resolver tudo hoje. Basta olhar com sinceridade e entregar a Deus o que você encontrou, do jeito que está. Jesus ensinou a pedir o pão de cada dia: um dia de cada vez.',
-      },
-      { tipo: 'oracao', oracao: { id: 'pai-nosso' } },
-      {
-        tipo: 'paragrafo',
-        texto:
-          'Peça a Nossa Senhora que guarde o seu coração. Ela guardava todas as coisas e as meditava no coração; com ela, aprendemos a guardar o que é de Deus e a soltar o resto.',
-      },
-    ],
-    oracaoFinal: {
-      titulo: 'À vossa proteção',
-      paragrafos: [
-        'À vossa proteção recorremos, Santa Mãe de Deus; não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita. Amém.',
-      ],
-    },
-  },
-  {
-    numero: 3,
-    exemplo: true,
-    blocos: [
-      {
-        tipo: 'paragrafo',
-        texto:
-          'Para Montfort, a devoção a Maria nunca é um fim em si mesma. Ela é o caminho mais rápido, fácil, seguro e perfeito para chegar a Jesus. Assim como Deus veio ao mundo por meio dela, por ela também chegamos a Ele.',
-      },
-      {
-        tipo: 'paragrafo',
-        texto:
-          'Quem se consagra não troca Jesus por Maria: entrega-se a Jesus pelas mãos dela, como quem pede à mãe que leve o presente ao filho. O que passa pelas mãos de Maria chega mais bonito.',
-      },
-      {
-        tipo: 'oracao',
-        oracao: {
-          titulo: 'Totus tuus',
-          paragrafos: ['Sou todo teu, e tudo o que é meu te pertence.'],
-        },
-      },
-      {
-        tipo: 'paragrafo',
-        texto:
-          'São João Paulo II fez dessas palavras o lema do seu pontificado. Repita-as hoje, devagar, e deixe que elas digam o que o seu coração ainda não sabe dizer.',
-      },
-    ],
-    oracaoFinal: { id: 'o-senhora-minha' },
   },
 ]
 

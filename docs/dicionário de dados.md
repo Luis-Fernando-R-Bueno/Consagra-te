@@ -41,7 +41,7 @@ O site não tem servidor, e as fontes e os ícones vêm do próprio site. O úni
 
 ### Lições
 
-Em `licoes/licoesDados`. `TOTAL_LICOES` guarda quantas a apostila tem. O nome de cada lição (`TITULOS_LICOES`) e o texto dela (`CONTEUDOS_LICOES`) ficam separados: os nomes das 34 já estão no site, e os textos entram aos poucos, conforme são digitados. Por enquanto, `CONTEUDOS_LICOES` tem os textos de **exemplo** das lições 1 a 3, escritos só para ver o formato da tela; eles saem quando as lições da apostila entrarem (ver `Conteúdo da apostila` em `docs/ideias.md`).
+Em `licoes/licoesDados`. `TOTAL_LICOES` guarda quantas a apostila tem. O nome de cada lição (`TITULOS_LICOES`) e o texto dela (`CONTEUDOS_LICOES`) ficam separados: os nomes das 34 já estão no site, e os textos entram aos poucos, conforme são digitados. Por enquanto, `CONTEUDOS_LICOES` tem só o texto de **exemplo** da lição 1, escrito só para ver o formato da tela; ele sai quando as lições da apostila entrarem (ver `Conteúdo da apostila` em `docs/ideias.md`).
 
 O nome de cada lição (`TituloLicao`), como no sumário da apostila. `TITULOS_LICOES` tem as 34, em ordem:
 
@@ -60,7 +60,7 @@ O texto de uma lição (`ConteudoLicao`), em `CONTEUDOS_LICOES`, em ordem:
 | `blocos` | lista de `BlocoLicao` | O texto, na ordem (ver abaixo). |
 | `oracaoFinal` | `OracaoEscrita` ou `OracaoDoSite` | A oração do fim, antes do espaço para escrever o que sentiu. |
 
-`LICOES` junta os dois: as 34 lições (`Licao`), em ordem, cada uma com o nome e, quando já está no site, o texto (`conteudo`). `licaoDoNumero(numero)` devolve uma delas. A lição sem `conteudo` já tem a tela, só com o título, o subtítulo e o espaço `O que senti`.
+`LICOES` junta os dois: as 34 lições (`Licao`), em ordem, cada uma com o nome e, quando já está no site, o texto (`conteudo`). `licaoDoNumero(numero)` devolve uma delas. A lição sem `conteudo` já tem a tela, só com o título, o subtítulo, o quadro `Medite` e o espaço `O que senti`.
 
 Cada bloco (`BlocoLicao`) tem um `tipo`:
 
@@ -71,6 +71,8 @@ Cada bloco (`BlocoLicao`) tem um `tipo`:
 | `oracao` | `oracao` (`OracaoEscrita` ou `OracaoDoSite`) | Uma oração no meio do texto, para rezar ali. |
 
 Uma oração da lição é escrita nela (`OracaoEscrita`: `titulo` e `paragrafos`, como uma jaculatória) ou é uma das orações da tela Orações (`OracaoDoSite`: só o `id`, ex.: `ave-maria`), de onde vêm o nome e o texto.
+
+O quadro `Medite`, igual em todas as lições, não é um bloco: a tela o põe sozinha, depois do texto. Os textos dele ficam em `licoesDados`: `ORACAO_DO_MEDITE` (a `ave-maria` da tela Orações, de onde vem só o nome), `SAUDACOES_DO_MEDITE` (as três saudações, sem os dois-pontos, que a tela põe) e `RESPOSTA_DAS_SAUDACOES` (`Ave Maria…`, o que vem depois de cada saudação).
 
 O que a pessoa escreve em `O que senti` fica no navegador dela (`localStorage`), na chave `consagra-te:anotacao:<número>` (ex.: `consagra-te:anotacao:1`); com o texto apagado (ou só com espaços), a chave sai. Uma aba avisa as outras abertas do site quando a anotação muda. Se o navegador bloquear o armazenamento, o texto vale só enquanto a página estiver aberta. Nada vai para fora do aparelho.
 

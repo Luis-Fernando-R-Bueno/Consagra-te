@@ -23,7 +23,8 @@ describe('Licao', () => {
     // No topo, so o titulo (e o subtitulo, quando ha): o aviso dos exemplos fica na tela Licoes.
     expect(screen.queryByText(/Texto de exemplo/)).not.toBeInTheDocument()
     expect(screen.getByText('Lição 1 de 34')).toBeInTheDocument()
-    expect(screen.getByRole('complementary', { name: 'Oração: Ave-Maria' })).toBeInTheDocument()
+    // O quadro Medite, igual em todas as licoes (o conteudo dele e testado no QuadroMedite).
+    expect(screen.getByRole('complementary', { name: 'Medite' })).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Vinde, Espírito Santo' })).toBeInTheDocument()
     expect(screen.getByRole('textbox', { name: /o que esta lição tocou em você/ })).toHaveAttribute('rows', '5')
     expect(screen.getByRole('link', { name: /Próxima lição/ })).toHaveAttribute('href', rotaDaLicao(2))
@@ -79,7 +80,7 @@ describe('Licao', () => {
     expect(screen.getByRole('textbox')).toHaveValue('Senti paz.')
   })
 
-  it('licao sem o texto tem so o titulo, o subtitulo e o espaco para escrever', () => {
+  it('licao sem o texto tem so o titulo, o subtitulo, o quadro Medite e o espaco para escrever', () => {
     abrir(rotaDaLicao(15))
 
     expect(
@@ -89,7 +90,9 @@ describe('Licao', () => {
       screen.getByText('Temos necessidade de um mediador junto ao Mediador mesmo que é Jesus Cristo'),
     ).toBeInTheDocument()
     expect(document.title).toBe('Lição 15: Verdades fundamentais — Capítulo V · Consagra-te')
-    expect(screen.queryByRole('complementary')).not.toBeInTheDocument()
+    expect(screen.getAllByRole('complementary').map((quadro) => quadro.getAttribute('aria-label'))).toEqual([
+      'Medite',
+    ])
     expect(screen.queryByText('Oração da lição')).not.toBeInTheDocument()
 
     fireEvent.change(screen.getByRole('textbox', { name: /o que esta lição tocou em você/ }), {

@@ -1,0 +1,51 @@
+/* O quadro Medite: o mesmo quadro das oracoes no meio do texto (o "Reze"), com as saudacoes. */
+.quadro-medite {
+  margin-top: clamp(40px, 6vw, 56px);
+  padding: clamp(22px, 4vw, 32px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--raio-cartao);
+  background: var(--color-surface-subtle);
+  font-family: var(--fonte-leitura);
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  line-height: 1.75;
+}
+
+.quadro-medite__rotulo {
+  color: var(--color-marca);
+  font-family: var(--fonte-base);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.quadro-medite__titulo {
+  margin-top: 4px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* As saudacoes, uma por linha, em branco, cada uma com uma barra vermelha no comeco e o
+   "Ave Maria…" em vermelho e italico. */
+.quadro-medite__saudacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  color: var(--color-text);
+  list-style: none;
+}
+
+.quadro-medite__saudacoes li {
+  padding-left: 16px;
+  border-left: 2px solid var(--color-marca);
+}
+
+.quadro-medite__resposta {
+  color: var(--color-marca);
+  font-style: italic;
+  white-space: nowrap;
+}

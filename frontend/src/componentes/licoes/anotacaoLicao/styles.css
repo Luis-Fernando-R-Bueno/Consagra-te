@@ -17,8 +17,10 @@
   font-size: 1.0625rem;
 }
 
-/* Caderno pautado: 5 linhas, cada uma com o filete embaixo. As linhas acompanham o texto ao rolar
-   (background-attachment: local). */
+/* Caderno pautado: comeca com 5 linhas, cada uma com o filete embaixo, e a pauta se repete ate o fim
+   do quadro quando o usuario o aumenta. As linhas acompanham o texto ao rolar (background-attachment:
+   local). A primeira camada, da cor do fundo, cobre o respiro de cima, para a repeticao nao desenhar
+   um filete colado na borda. */
 .anotacao-licao__campo {
   --linha: 2.25rem;
 
@@ -33,18 +35,24 @@
   border: 1px solid var(--color-border);
   border-radius: var(--raio-cartao);
   background-color: var(--color-surface-subtle);
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(var(--linha) - 1px),
-    var(--color-border) calc(var(--linha) - 1px),
-    var(--color-border) var(--linha)
-  );
+  background-image:
+    linear-gradient(var(--color-surface-subtle), var(--color-surface-subtle)),
+    linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--linha) - 1px),
+      var(--color-border) calc(var(--linha) - 1px),
+      var(--color-border) var(--linha)
+    );
   background-attachment: local;
-  background-position: 0 12px;
+  background-position:
+    0 0,
+    0 12px;
   background-origin: border-box;
-  background-repeat: no-repeat;
-  background-size: 100% calc(5 * var(--linha));
+  background-repeat: no-repeat, repeat-y;
+  background-size:
+    100% 12px,
+    100% var(--linha);
   color: var(--color-text);
   font-family: var(--fonte-leitura);
   font-size: 1.125rem;

@@ -27,7 +27,7 @@
 
 Consagra-te é o nome de uma formação de consagração a Nossa Senhora, que o usuário está fazendo e não criou. Este é o site dela: leva para a internet a apostila da formação: as 34 lições, as orações e as curiosidades, abertas a qualquer pessoa, sem cadastro.
 
-O projeto começou em 09/12/2026. A apostila é física e será digitada aos poucos pelo usuário; por isso, o site já tem a página inicial, a tela Orações (com as orações básicas), a tela Evangelho do dia (que traz sozinha, a cada dia, as leituras e o Evangelho da liturgia) e as telas das lições, com os títulos e os subtítulos das 34 lições da apostila e, nas lições 1 a 3, textos de exemplo, só para ver o formato (ver `Conteúdo da apostila` em `docs/ideias.md`).
+O projeto começou em 09/12/2026. A apostila é física e será digitada aos poucos pelo usuário; por isso, o site já tem a página inicial, a tela Orações (com as orações básicas), a tela Evangelho do dia (que traz sozinha, a cada dia, as leituras e o Evangelho da liturgia) e as telas das lições, com os títulos e os subtítulos das 34 lições da apostila e, na lição 1, um texto de exemplo, só para ver o formato (ver `Conteúdo da apostila` em `docs/ideias.md`).
 
 O repositório segue o modelo do Divulga (que por sua vez segue o SC Censo Diário): monorepositório com `frontend/`, `docs/` e `scripts/` na raiz, as mesmas convenções de código e o mesmo formato de documentação. Diferente do Divulga, não há backend: o site é só frontend, publicado na Vercel. O visual (cores e fontes) é inspirado no bible.com, e a página inicial segue a mecânica da apresentação do Divulga.
 
@@ -44,7 +44,7 @@ Objetivos iniciais, a refinar conforme as telas forem criadas:
 - ajudar a pessoa a seguir o processo lição por lição;
 - levar a consagração a mais pessoas, com links fáceis de compartilhar.
 
-Hoje existem a página inicial, a tela Orações, com 10 orações, a tela Lições, com a grade das 34 lições e os nomes delas, a tela de cada lição (por enquanto, com textos de exemplo nas lições 1 a 3, escritos só para ver o formato, e só o título, o subtítulo e o `O que senti` nas outras), a tela Evangelho do dia, com as leituras e o Evangelho de hoje buscados na Liturgia Diária da CNBB, e a tela Quem somos (versão inicial), aberta pelo rodapé.
+Hoje existem a página inicial, a tela Orações, com 10 orações, a tela Lições, com a grade das 34 lições e os nomes delas, a tela de cada lição (por enquanto, com um texto de exemplo na lição 1, escrito só para ver o formato, e só o título, o subtítulo e o `O que senti` nas outras), a tela Evangelho do dia, com as leituras e o Evangelho de hoje buscados na Liturgia Diária da CNBB, e a tela Quem somos (versão inicial), aberta pelo rodapé.
 
 ## Tecnologias
 
@@ -71,7 +71,7 @@ Consagra-te/
 │   ├── src/
 │   │   ├── componentes/
 │   │   │   ├── apresentacao/   dados, seções e o aparecer em sequência da página inicial
-│   │   │   ├── licoes/         dados das lições, a grade, a caixa de troca, o texto, a oração da lição, o O que senti e a anterior e a próxima
+│   │   │   ├── licoes/         dados das lições, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição, o O que senti e a anterior e a próxima
 │   │   │   ├── oracoes/        textos das orações e a lista que abre e fecha
 │   │   │   ├── evangelho/      a busca das leituras do dia na API, a leitura da resposta e os textos
 │   │   │   ├── quemSomos/      textos de Quem somos, as seções e o cartão de quem faz
@@ -153,9 +153,10 @@ Em `/licoes/1` até `/licoes/34`, numa coluna de leitura estreita (720px):
 - **Barra do topo:** `Todas as lições` (volta para a grade) à esquerda e, à direita, a caixa para pular para outra lição (`Lição 1 · Maria no desígnio de Deus`), em pílula, com a seta vermelha. É a caixa nativa do navegador. A caixa mostra o número e o título, sem o subtítulo, tem largura fixa (o título longo some num degradê antes da seta), e todas as 34 lições podem ser escolhidas. No celular, a caixa ocupa a largura toda, embaixo do link.
 - **Lista da caixa:** abre fixa no centro da tela, também no celular, por cima da página escurecida: um quadro na cor dos cartões das orações, com cantos de `24px`, até 560px de largura e 600px de altura, com rolagem. Cada lição fica numa linha que quebra quando o título é longo; o hover e o foco clareiam a linha, e a lição aberta fica em branco, com uma bolinha vermelha (8px) no fim. A seta da caixa vira para cima enquanto a lista está aberta, e um clique fora só fecha a lista, sem seguir o link que estiver embaixo. É a lista personalizável do navegador (`appearance: base-select`), que o Chrome, o Edge e o Safari 27 aceitam. Nos outros (o Firefox, por enquanto), continua a lista nativa do sistema, e o título longo na caixa termina em reticências.
 - **Topo da lição:** `Lição 1 de 34` em vermelho, pequeno e em maiúsculas, o título em serifa (menor que o das outras telas, porque os títulos da apostila são longos) e, quando há, o subtítulo, em cinza-claro com a linha vermelha ao lado, no mesmo estilo da frase do topo das telas Lições e Orações.
-- **Texto:** em `Source Serif 4`, como o das orações. No meio dele podem vir citações (da Bíblia ou de um santo: serifa itálica grande, com a linha vermelha ao lado e a fonte embaixo) e orações para rezar ali mesmo, num quadro com borda, o rótulo `Reze` em vermelho, o nome e o texto em itálico. A oração do meio pode ser escrita na própria lição (ex.: uma jaculatória) ou ser uma das da tela Orações, pelo id (ex.: a Ave-Maria).
-- **Oração da lição:** no fim do texto, num quadro grande na cor dos cartões das orações, com o rótulo `Oração da lição` em vermelho, o nome em serifa e o texto. Também pode ser escrita na lição ou vir da tela Orações.
-- **O que senti:** o espaço para escrever o que sentiu, como na apostila: o título, a pergunta e uma caixa de texto com 5 linhas pautadas (as linhas acompanham o texto ao rolar), em serifa. O texto fica guardado só no navegador da pessoa, separado por lição, e volta quando ela abre a lição de novo.
+- **Texto:** em `Source Serif 4`, como o das orações. No meio dele podem vir citações (da Bíblia ou de um santo: serifa itálica grande, com a linha vermelha ao lado e a fonte embaixo) e orações para rezar ali mesmo, num quadro com borda, o rótulo `Reze` em vermelho, o nome e o texto em itálico. A oração do meio pode ser escrita na própria lição (ex.: uma jaculatória) ou ser uma das da tela Orações, pelo id.
+- **Medite:** um quadro igual em todas as lições, depois do texto (e, na lição que ainda não tem o texto, logo depois do título), no mesmo estilo do quadro `Reze`: o rótulo `Medite`, o nome da oração (`Ave-Maria`, sem o texto dela) e as três saudações, uma por linha, em branco e com uma barra vermelha no começo, cada uma seguida de `Ave Maria…` em vermelho e itálico (ex.: `Salve Virgem Maria em honra a Deus Pai que nos criou: Ave Maria…`).
+- **Oração da lição:** depois do quadro `Medite`, num quadro grande na cor dos cartões das orações, com o rótulo `Oração da lição` em vermelho, o nome em serifa e o texto. Também pode ser escrita na lição ou vir da tela Orações.
+- **O que senti:** o espaço para escrever o que sentiu, como na apostila: o título, a pergunta e uma caixa de texto com 5 linhas pautadas, em serifa. As linhas acompanham o texto ao rolar e, quando a pessoa aumenta a caixa (puxando o canto), a pauta vai até o fim dela. O texto fica guardado só no navegador da pessoa, separado por lição, e volta quando ela abre a lição de novo.
 - **Lição anterior e próxima:** dois cartões no fim, na cor dos cartões das orações, lado a lado (um embaixo do outro no celular), com o número e o título, sem o subtítulo. A próxima fica sempre à direita, mesmo na primeira lição.
 
 Uma lição que ainda não tem o texto no site tem a mesma tela, só sem o texto e a oração da lição: a caixa, o título, o subtítulo, o `O que senti` e os cartões. Um número fora de 1 a 34 cai na página não encontrada.

@@ -24,7 +24,7 @@ A apostila é física, e o usuário vai digitar as lições aos poucos (ver `A a
 - **Direitos sobre o texto:** quem escreveu ou organizou a apostila (uma comunidade, uma paróquia, um autor ou uma editora) e se o site pode publicá-la. A base é o Tratado de São Luís Maria Grignion de Montfort, um texto antigo em domínio público, mas a tradução e a organização da apostila ainda podem ter dono. Caminhos: pedir autorização, citar a fonte, ou escrever o site com texto próprio, a partir das mesmas fontes.
 - **As 34 lições e os 33 dias:** a formação segue o Tratado de Montfort, que tem 33 dias de preparação em quatro etapas (doze dias, depois três semanas). Falta ver na apostila como as 34 lições se dividem nessas etapas, o que pode agrupar as lições no site.
 - **Conferir dois títulos:** o da lição 1 entrou como `Maria no desígnio de Deus` (a lista dizia `designo`), e o das lições 26 a 29, `Motivos que nos devem abraçar a devoção`, parece ter perdido uma palavra (por exemplo, `fazer abraçar`). Conferir na apostila e, se for o caso, corrigir em `licoes/licoesDados` (ver `Títulos e subtítulos das lições, da apostila` em `docs/decisoes.md`).
-- **Formato de cada lição:** o modelo da tela já existe, com os textos de exemplo das lições 1 a 3 (texto, citações, orações no meio, oração da lição e `O que senti`; ver `Telas das lições com lições de exemplo` em `docs/decisoes.md`). Falta conferir com a primeira lição digitada se a apostila tem outras partes (por exemplo, um propósito do dia ou perguntas para refletir) e, então, trocar os exemplos pelas lições reais.
+- **Formato de cada lição:** o modelo da tela já existe, com o texto de exemplo da lição 1 (texto, citações, orações no meio, oração da lição e `O que senti`; ver `Telas das lições com lições de exemplo` em `docs/decisoes.md`). Falta conferir com a primeira lição digitada se a apostila tem outras partes (por exemplo, um propósito do dia ou perguntas para refletir) e, então, trocar o exemplo pelas lições reais.
 - **Como digitar:** um arquivo de texto por lição (Markdown, por exemplo), que o site lê, deixa a digitação mais fácil que escrever direto em TypeScript; a escolha vem com a primeira lição.
 - **Orações das lições:** as que a apostila traz e ainda não estão no site entram em `Orações`; as lições podem apontar para elas pela âncora (`/oracoes#id`).
 - **Curiosidades:** se ficam numa tela própria (`/curiosidades`; hoje, as curiosidades não aparecem no site, nem na página inicial), dentro das lições ou nos dois lugares.
@@ -39,7 +39,7 @@ A apostila é física, e o usuário vai digitar as lições aos poucos (ver `A a
 
 ## Telas que faltam
 
-Já existem `/` (página inicial), `/licoes` (a grade), `/licoes/:numero` (as 34 lições: as três primeiras com textos de exemplo, as outras só com o título, o subtítulo e o `O que senti`), `/oracoes`, `/evangelho` e `/quem-somos` (versão inicial). Falta, a confirmar com o usuário:
+Já existem `/` (página inicial), `/licoes` (a grade), `/licoes/:numero` (as 34 lições: a primeira com um texto de exemplo, as outras só com o título, o subtítulo, o quadro `Medite` e o `O que senti`), `/oracoes`, `/evangelho` e `/quem-somos` (versão inicial). Falta, a confirmar com o usuário:
 
 - `/curiosidades`;
 
