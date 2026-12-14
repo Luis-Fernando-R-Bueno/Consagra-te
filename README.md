@@ -22,6 +22,9 @@
     <img src="https://img.shields.io/badge/Executar%20localmente-121212?style=for-the-badge&logo=vite&logoColor=f04c59" alt="Executar localmente">
   </a>
   <img src="https://img.shields.io/badge/status-em%20constru%C3%A7%C3%A3o-f04c59?style=for-the-badge&labelColor=121212" alt="Status: em construção">
+  <a href="https://github.com/Luis-Fernando-R-Bueno/Consagra-te/actions/workflows/validar.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/Luis-Fernando-R-Bueno/Consagra-te/validar.yml?branch=main&style=for-the-badge&label=testes&labelColor=121212" alt="Resultado da última checagem automática: lint, tipos, testes e build">
+  </a>
   <img src="https://img.shields.io/badge/aberto%20a-todos-ffffff?style=for-the-badge&labelColor=121212" alt="Aberto a todos">
 </p>
 
@@ -199,7 +202,7 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
 * ♿ **Acessível:** link para pular direto ao conteúdo, navegação por teclado, contornos de foco visíveis, o acordeão no padrão da WAI-ARIA e todas as animações desligadas para quem pede menos movimento no sistema.
 * 🔎 **Encontrado nas buscas e lido por IAs:** cada página já chega com o texto inteiro, com título, descrição e endereço próprios, então buscadores e IAs que não rodam JavaScript também leem o conteúdo. O `sitemap.xml`, o `robots.txt` e o `llms.txt` (o guia do site para IAs) saem dos mesmos dados do site. No navegador, o React assume a página que chegou, sem desenhá-la de novo, e, sem JavaScript, o texto aparece inteiro.
 * 🔒 **Sem conta e sem rastreio:** nada de login, cadastro ou cookies; as fontes são servidas pelo próprio site, sem acessar o Google; o único endereço de fora é a API das leituras do dia, e o `vercel.json` define cabeçalhos de segurança que só liberam ela.
-* 🧪 **Testes automatizados** nas telas, nos dados das lições, das orações e do terço, nas leituras do dia, nas páginas geradas no build e nos scripts da raiz.
+* 🧪 **Testes automatizados** nas telas, nos dados das lições, das orações e do terço, nas leituras do dia, nas páginas geradas no build e nos scripts da raiz. A cada envio, o GitHub Actions roda o lint, os tipos, os testes e o build.
 
 ---
 
@@ -234,6 +237,8 @@ O projeto é um **monorepositório** só com o frontend: um site estático, publ
 ```text
 Consagra-te/
 │
+├── .github/workflows/           a checagem automática a cada envio (lint, tipos, testes e build)
+│
 ├── docs/                        documentação: o panorama do projeto e o que falta fazer
 │
 ├── frontend/
@@ -251,7 +256,7 @@ Consagra-te/
 │       │   ├── terco/           textos dos passos e dos mistérios do terço, o desenho e os passos
 │       │   ├── sobre/           textos da tela Sobre e o cartão de quem faz
 │       │   ├── naoEncontrada/   o aviso da página não encontrada
-│       │   └── compartilhado/   layout, menu, rodapé, contatos, arte da coroa, letras que rolam, topo das telas, faixa da citação, link de voltar, seções de leitura, a data de hoje em Brasília e hooks de rolagem
+│       │   └── compartilhado/   layout, menu, rodapé, contatos, arte da coroa, letras que rolam, topo das telas, cartão da oração, faixa da citação, link de voltar, seções de leitura, a data de hoje em Brasília e hooks de rolagem
 │       ├── estilos/             tema e regras globais
 │       ├── telas/               uma pasta por tela: inicio, consagracao, evangelho, oracoes, terco, licoes, licao, sobre e naoEncontrada
 │       ├── App.tsx              rotas do site
@@ -291,6 +296,7 @@ O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --
 * **Playfair Display**, **Inter** e **Source Serif 4**, hospedadas no próprio site (Fontsource)
 * **Vitest** e **Testing Library** para os testes automatizados
 * **ESLint 10** para padronização
+* **GitHub Actions** para a checagem automática
 * **Vercel** para a publicação
 
 ---

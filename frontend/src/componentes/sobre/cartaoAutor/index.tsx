@@ -3,7 +3,7 @@ import useRevelarAoRolar from '../../compartilhado/useRevelarAoRolar'
 import { AUTOR } from '../sobreDados'
 import './styles.css'
 
-// Secao "Quem faz" de Sobre (como no Divulga): o autor, com as iniciais num circulo vermelho,
+// Secao "Quem faz" de Sobre: o autor, com as iniciais num circulo vermelho,
 // e os contatos (Instagram e e-mail) em pilulas. O cartao sobe ao rolar ate ele, como os da
 // pagina inicial.
 function CartaoAutor() {

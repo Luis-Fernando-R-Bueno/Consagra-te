@@ -1,0 +1,121 @@
+/* Na superficie um pouco mais clara; aberto, passa para o fundo da pagina, com a borda. */
+.cartao-oracao {
+  border: 1px solid transparent;
+  border-radius: var(--raio-cartao);
+  background: var(--color-surface-subtle);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.cartao-oracao--aberta {
+  border-color: var(--color-border);
+  background: var(--color-background);
+}
+
+.cartao-oracao__botao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 22px clamp(20px, 3vw, 28px);
+  border: 0;
+  border-radius: var(--raio-cartao);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cartao-oracao__cabecalho {
+  display: grid;
+  gap: 4px;
+}
+
+.cartao-oracao__nome {
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cartao-oracao__descricao {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* A seta num circulo, que gira ao abrir. */
+.cartao-oracao__seta {
+  flex: none;
+  box-sizing: content-box;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--color-background);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+.cartao-oracao--aberta .cartao-oracao__seta {
+  background: var(--color-surface-subtle);
+  transform: rotate(180deg);
+}
+
+/* Abrir e fechar com animacao da altura: a linha da grade vai de 0fr (fechado) a 1fr (aberto), e a
+   dobra corta o texto enquanto isso. Sem JavaScript, public/sem-javascript.css deixa tudo aberto. */
+.cartao-oracao__corpo {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.cartao-oracao--aberta .cartao-oracao__corpo {
+  grid-template-rows: 1fr;
+}
+
+.cartao-oracao__dobra {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* O texto na fonte de leitura (Source Serif 4, a do texto biblico do bible.com), grande e com linhas
+   folgadas, para rezar lendo no celular. */
+.cartao-oracao__texto {
+  display: grid;
+  gap: 16px;
+  max-width: 62ch;
+  padding: 0 clamp(20px, 3vw, 28px) 28px;
+  font-family: var(--fonte-leitura);
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+/* Dentro de um passo do terco: menor, e com o texto na largura toda do cartao. */
+.cartao-oracao--compacto .cartao-oracao__botao {
+  padding-block: 16px;
+}
+
+.cartao-oracao--compacto .cartao-oracao__nome {
+  font-size: 1.125rem;
+  letter-spacing: normal;
+}
+
+.cartao-oracao--compacto .cartao-oracao__seta {
+  padding: 8px;
+}
+
+.cartao-oracao--compacto .cartao-oracao__texto {
+  gap: 14px;
+  max-width: none;
+  padding-block: 4px 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartao-oracao,
+  .cartao-oracao__seta,
+  .cartao-oracao__corpo {
+    transition: none;
+  }
+}

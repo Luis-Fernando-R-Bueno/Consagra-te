@@ -19,8 +19,7 @@ function SecaoHero() {
           O Evangelho do dia, as orações e as lições da consagração a Nossa Senhora, num só lugar. Gratuito, aberto a
           todos e no seu celular.
         </p>
-        {/* As letras dos dois botoes rolam no hover, como nos do topo do Divulga
-            (compartilhado/textoQueRola). */}
+        {/* As letras dos dois botoes rolam no hover (compartilhado/textoQueRola). */}
         <div className="secao-hero__acoes">
           <Link to={BOTAO_COMECAR.destino} className="botao botao--primario">
             <TextoQueRola texto={BOTAO_COMECAR.rotulo} />

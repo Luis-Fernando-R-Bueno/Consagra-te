@@ -1,5 +1,5 @@
+import CartaoOracao from '../../compartilhado/cartaoOracao'
 import MisteriosTerco from '../misteriosTerco'
-import OracaoDoPasso from '../oracaoDoPasso'
 import { PASSOS_TERCO } from '../tercoDados'
 import './styles.css'
 
@@ -23,9 +23,19 @@ function PassosTerco() {
                 ))}
               </ul>
             )}
-            {oracoes.map((oracao) => (
-              <OracaoDoPasso key={oracao.titulo} oracao={oracao} />
-            ))}
+            {oracoes.length > 0 && (
+              <div className="passo-terco__oracoes">
+                {oracoes.map((oracao) => (
+                  <CartaoOracao
+                    key={oracao.titulo}
+                    nivel="h3"
+                    titulo={oracao.titulo}
+                    paragrafos={oracao.paragrafos}
+                    compacto
+                  />
+                ))}
+              </div>
+            )}
             {comMisterios && <MisteriosTerco />}
           </div>
         </li>

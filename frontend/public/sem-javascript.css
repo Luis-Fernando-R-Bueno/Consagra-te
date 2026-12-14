@@ -19,8 +19,8 @@
   transform: none !important;
 }
 
-/* As oracoes do terco, que abrem e fecham, ficam abertas. */
-.oracao-passo__corpo {
+/* As oracoes, que abrem e fecham (compartilhado/cartaoOracao), ficam abertas. */
+.cartao-oracao__corpo {
   grid-template-rows: 1fr !important;
 }
 

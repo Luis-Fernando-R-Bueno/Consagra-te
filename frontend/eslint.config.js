@@ -31,8 +31,8 @@ export default defineConfig([
     },
   },
   // TypeScript (.ts e .tsx), lido pelo parser do Babel. O typescript-eslint ainda nao aceita o
-  // TypeScript 7 (ver docs/decisoes.md, "ESLint nos arquivos TypeScript"); o Babel so tira os
-  // tipos e entrega o codigo para as mesmas regras do JavaScript, inclusive as do react-hooks.
+  // TypeScript 7; o Babel so tira os tipos e entrega o codigo para as mesmas regras do
+  // JavaScript, inclusive as do react-hooks.
   {
     files: ['**/*.{ts,tsx}'],
     extends: regrasDoSite,

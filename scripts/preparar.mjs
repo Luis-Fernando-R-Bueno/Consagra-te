@@ -1,6 +1,6 @@
 // Deixa este computador igual aos outros onde o Consagra-te roda (npm run preparar; o npm run dev
 // roda antes de subir). O codigo e os docs chegam pelo git; o que fica so em cada maquina e acertado
-// aqui, sem perguntar, como no Divulga (sem a parte do backend):
+// aqui, sem perguntar:
 // 0. o git: so um aviso quando este computador esta atras, a frente ou separado do GitHub;
 // 1. a versao do Node: so um aviso quando e anterior a do projeto;
 // 2. as dependencias do frontend, instaladas de novo quando o package-lock mudou.

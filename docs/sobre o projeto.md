@@ -65,6 +65,7 @@ O site existe para:
 
 ```text
 Consagra-te/
+├── .github/workflows/          a validação automática no GitHub
 ├── docs/                       sobre o projeto e ideias
 ├── frontend/
 │   ├── assets/                 imagens do README da raiz (capturas das telas)
@@ -79,7 +80,7 @@ Consagra-te/
 │   │   │   ├── evangelho/      a busca das leituras do dia na API, a leitura da resposta e os textos
 │   │   │   ├── sobre/          textos da tela Sobre e o cartão de quem faz
 │   │   │   ├── naoEncontrada/  o aviso da página não encontrada
-│   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, a coroa de estrelas, topo das telas, faixa da citação, link de voltar, seções de leitura, pular para o conteúdo, a data de hoje em Brasília e hooks de rolagem (a suave e o aparecer em sequência)
+│   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, a coroa de estrelas, topo das telas, cartão da oração que abre e fecha, faixa da citação, link de voltar, seções de leitura, pular para o conteúdo, a data de hoje em Brasília e hooks de rolagem (a suave e o aparecer em sequência)
 │   │   ├── estilos/            tema e regras globais
 │   │   ├── telas/              inicio, consagracao, licoes, licao, oracoes, terco, evangelho, sobre e naoEncontrada
 │   │   ├── App.tsx             rotas do site
@@ -289,6 +290,8 @@ npm run build
 ## Testes
 
 `npm run test`, na raiz, roda os testes do frontend (Vitest) e os dos scripts (`node --test scripts/*.test.mjs`).
+
+A cada envio para a `main` e em cada pull request, o GitHub Actions (`.github/workflows/validar.yml`) roda o lint, a checagem de tipos, os testes e o build. O resultado aparece na aba `Actions` e ao lado do commit.
 
 - **Frontend:** o menu de cada parte do site, o título da aba e a rolagem ao trocar de tela; os dados das orações e das lições (ids, ordem, títulos e as orações apontadas pelo id); a lista das orações e a âncora; o cartão do terço, que abre a tela dele, os nove passos, os mistérios de cada dia da semana (a tela abre nos do dia) e as contas do desenho; a grade e a tela de cada lição (o texto, o quadro `Medite`, a troca de lição e o `O que senti` guardado por lição); as leituras do dia (a data em Brasília, a leitura da resposta da API, os versículos e as estrofes, o aviso enquanto busca, o erro com o `Tentar de novo` e as leituras já buscadas); a tela Sobre, o rodapé e a página não encontrada.
 - **Páginas geradas no build:** a lista das 41 páginas, o HTML montado de cada uma, o sitemap, o `robots.txt` e o `llms.txt`, e o React assumindo o HTML gerado sem nenhuma diferença.

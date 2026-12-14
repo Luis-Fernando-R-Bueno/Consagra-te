@@ -108,7 +108,7 @@ button {
   outline-offset: 3px;
 }
 
-/* Layout: impede rolagem lateral sem quebrar o menu fixo (position: sticky), como no Divulga. */
+/* Layout: impede rolagem lateral sem quebrar o menu fixo (position: sticky). */
 .app {
   display: flex;
   flex-direction: column;
@@ -219,7 +219,7 @@ button {
   border-color: var(--color-text);
 }
 
-/* Botao com seta (como no Divulga): no hover, o texto desliza para a esquerda e a seta aparece a
+/* Botao com seta: no hover, o texto desliza para a esquerda e a seta aparece a
    direita, sem mudar a largura do botao. */
 .botao--seta {
   --seta-deslocamento: 14px;
@@ -262,7 +262,7 @@ button {
   --cor-destaque: var(--color-marca);
 }
 
-/* Quadro que entra pela esquerda ao rolar ate ele (como no Divulga). Antes de entrar na
+/* Quadro que entra pela esquerda ao rolar ate ele. Antes de entrar na
    tela: deslocado para a esquerda, do tamanho do proprio quadro, e transparente. A secao parada em
    volta e que e observada (useRevelarAoRolar), porque o quadro deslocado nunca seria detectado. */
 .quadro-entra {

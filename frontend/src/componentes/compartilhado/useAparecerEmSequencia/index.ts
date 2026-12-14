@@ -2,7 +2,7 @@ import { useLayoutEffect } from 'react'
 import type { RefObject } from 'react'
 import './styles.css'
 
-// Aparecimento em sequencia (como no Divulga): quando uma secao entra na tela, os textos dela
+// Aparecimento em sequencia: quando uma secao entra na tela, os textos dela
 // (titulo, descricao, paragrafos e botoes) sobem um depois do outro, em vez de estarem ali parados.
 // A abertura (ou o topo da tela) faz isso ao abrir a pagina e, so nela, o texto tambem chega
 // desfocado. Nas telas da apresentacao: Inicio, A consagracao e Sobre. A raiz passada para o

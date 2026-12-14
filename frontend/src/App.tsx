@@ -23,8 +23,7 @@ import Terco from './telas/terco'
 
 // Rotas do site. Tudo e publico: nao ha login. A parte de dentro (Evangelho, oracoes e licoes)
 // so tem outro menu (compartilhado/marcacaoMenu). Com poucas telas, todas vao no mesmo
-// arquivo; quando crescerem (as 34 licoes), cada tela passa a ser baixada so quando aberta (lazy),
-// como no Divulga.
+// arquivo; quando crescerem (as 34 licoes), cada tela passa a ser baixada so quando aberta (lazy).
 function App() {
   // A cada navegacao: o topo, a ancora (ex.: /oracoes#ave-maria) ou, ao voltar, onde estava.
   useRolagemNavegacao()

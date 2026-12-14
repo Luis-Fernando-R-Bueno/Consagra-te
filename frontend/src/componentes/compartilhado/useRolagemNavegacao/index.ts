@@ -2,7 +2,7 @@ import { useLayoutEffect } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
 import { irParaOTopo, rolarAteElemento } from '../rolagemSuave'
 
-// Rolagem a cada navegacao (uma versao curta da do Divulga):
+// Rolagem a cada navegacao:
 // - ao voltar ou avancar pelo navegador, nada: o proprio navegador devolve a posicao;
 // - com ancora (ex.: /oracoes#ave-maria), rola ate o elemento dela;
 // - nas outras (inclusive clicar de novo no mesmo link), vai para o topo.

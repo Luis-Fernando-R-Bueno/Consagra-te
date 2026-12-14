@@ -25,7 +25,7 @@ export const SECOES_SOBRE: SecaoDeLeitura[] = [
   },
 ]
 
-// Quem faz o site (e nao a formacao), no cartao do fim da tela. O mesmo autor do Divulga.
+// Quem faz o site (e nao a formacao), no cartao do fim da tela.
 export const AUTOR = {
   nome: 'Luis Fernando Rodrigues Bueno',
   iniciais: 'LF',

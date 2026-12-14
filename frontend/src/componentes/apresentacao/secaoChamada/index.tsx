@@ -4,8 +4,8 @@ import { ROTA_ORACOES } from '../../../rotas'
 import useRevelarAoRolar from '../../compartilhado/useRevelarAoRolar'
 import './styles.css'
 
-// Quadro do fim da pagina, que entra pela esquerda ao rolar ate ele (como o "Divulgue" do
-// Divulga): o convite para comecar pelas oracoes enquanto as licoes chegam.
+// Quadro do fim da pagina, que entra pela esquerda ao rolar ate ele: o convite para comecar
+// pelas oracoes enquanto as licoes chegam.
 function SecaoChamada() {
   // A secao (parada) e observada; o quadro dentro dela e que entra pela esquerda (.quadro-entra).
   const { referencia, visivel } = useRevelarAoRolar<HTMLElement>()

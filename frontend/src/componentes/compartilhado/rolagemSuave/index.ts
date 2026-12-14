@@ -2,7 +2,7 @@ import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { useLayoutEffect } from 'react'
 
-// Rolagem suave com a roda do mouse (biblioteca Lenis, como no Divulga): cada giro move um alvo, e
+// Rolagem suave com a roda do mouse (biblioteca Lenis): cada giro move um alvo, e
 // a pagina desliza ate ele e vai freando, em vez de pular. So nas telas da apresentacao (Inicio, A
 // consagracao e Sobre): na parte de dentro (Evangelho, oracoes e licoes), feita para ler e
 // rezar, a rolagem com "atraso" atrapalharia.

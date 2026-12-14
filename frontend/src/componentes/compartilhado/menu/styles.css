@@ -1,4 +1,4 @@
-/* Barra fixa no topo, quase opaca, com o conteudo passando desfocado por baixo (como no Divulga). */
+/* Barra fixa no topo, quase opaca, com o conteudo passando desfocado por baixo. */
 .menu {
   position: sticky;
   top: 0;

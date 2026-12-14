@@ -1,5 +1,5 @@
 // Caminhos das rotas do site. Ficam aqui (e nao no App.tsx) porque o App, o menu, o rodape e as
-// telas importam os mesmos caminhos, como no Divulga.
+// telas importam os mesmos caminhos.
 export const ROTA_INICIO = '/'
 // A historia e o sentido da consagracao, na parte de apresentacao, como o inicio.
 export const ROTA_CONSAGRACAO = '/a-consagracao'

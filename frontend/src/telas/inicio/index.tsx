@@ -1,4 +1,4 @@
-// Pagina inicial (/): a apresentacao, longa, no formato da do Divulga. So composicao: o conteudo de
+// Pagina inicial (/): a apresentacao, longa. So composicao: o conteudo de
 // cada secao fica em componentes/apresentacao (a faixa da citacao, em compartilhado).
 import { useRef } from 'react'
 import { CITACAO } from '../../componentes/apresentacao/apresentacaoDados'

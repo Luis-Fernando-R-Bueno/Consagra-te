@@ -51,6 +51,12 @@
   color: var(--color-marca);
 }
 
+.passo-terco__oracoes {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
 /* Celular: o numero em cima do titulo, para o resto usar a largura toda. */
 @media (max-width: 560px) {
   .passo-terco {

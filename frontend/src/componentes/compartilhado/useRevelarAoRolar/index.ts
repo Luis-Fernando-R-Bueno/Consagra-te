@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 // Parte do elemento que precisa estar na tela para ele ser revelado (0.25 = 25%).
 const LIMIAR_PADRAO = 0.25
 
-// Avisa quando o elemento entra na tela pela primeira vez durante a rolagem (como no Divulga).
+// Avisa quando o elemento entra na tela pela primeira vez durante a rolagem.
 // Depois disso, para de observar: a revelacao acontece uma vez so.
 // Pode observar o proprio elemento animado quando o deslocamento e pequeno (ex.: subir 80px). Se o
 // deslocamento tirar o elemento da tela (ex.: -100% na horizontal), observe um elemento parado em

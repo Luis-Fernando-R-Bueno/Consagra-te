@@ -1,4 +1,4 @@
-/* Rodape como o do Divulga: superficie um pouco mais clara que a pagina, o nome do site e os
+/* Superficie um pouco mais clara que a pagina, o nome do site e os
    contatos a esquerda e os grupos de links a direita. */
 .rodape {
   margin-top: clamp(64px, 9vw, 120px);
@@ -30,7 +30,7 @@
   margin-top: 20px;
 }
 
-/* Como no Divulga: cor mais forte e um leve deslize para a direita no hover. */
+/* Cor mais forte e um leve deslize para a direita no hover. */
 .rodape__contato {
   display: inline-flex;
   align-items: center;
@@ -67,7 +67,7 @@
   text-decoration: none;
 }
 
-/* Hover dos links e dos contatos (como no Divulga): o sublinhado sobe de baixo para cima (de 10px
+/* Hover dos links e dos contatos: o sublinhado sobe de baixo para cima (de 10px
    ate 4px do texto) e aparece aos poucos. Tambem no foco pelo teclado. */
 .rodape__links a,
 .rodape__contato span {

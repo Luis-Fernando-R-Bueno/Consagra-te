@@ -14,13 +14,13 @@ type GrupoRodape = {
   links: LinkRodape[]
 }
 
-// Os grupos, como no rodape do Divulga: Explorar (a parte de dentro) e Saiba mais (a apresentacao).
+// Os grupos: Explorar (a parte de dentro) e Saiba mais (a apresentacao).
 const GRUPOS_RODAPE: GrupoRodape[] = [
   { titulo: 'Explorar', links: ITENS_DE_DENTRO },
   { titulo: 'Saiba mais', links: ITENS_APRESENTACAO },
 ]
 
-// Rodape organizado como o do Divulga: o nome do site, uma frase e os contatos (Instagram e
+// Rodape: o nome do site, uma frase e os contatos (Instagram e
 // e-mail) a esquerda, os grupos de links a direita e o ano embaixo.
 function Rodape() {
   const anoAtual = new Date().getFullYear()

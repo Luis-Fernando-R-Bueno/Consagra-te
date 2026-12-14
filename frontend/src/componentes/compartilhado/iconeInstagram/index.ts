@@ -1,6 +1,6 @@
 import { createLucideIcon } from 'lucide-react'
 
-// Icone do Instagram, desenhado aqui (o mesmo do Divulga): a biblioteca de icones (lucide-react)
+// Icone do Instagram, desenhado aqui: a biblioteca de icones (lucide-react)
 // tirou os icones de marcas na versao 1. E o desenho do Instagram numa cor so (a camera: o quadrado
 // de cantos redondos, a lente e o flash), com o mesmo traco dos outros icones, e funciona como eles
 // (size, strokeWidth, cor do texto).

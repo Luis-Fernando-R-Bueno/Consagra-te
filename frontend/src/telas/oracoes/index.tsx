@@ -1,6 +1,6 @@
-// Tela Oracoes (/oracoes). So composicao: o topo, o cartao em destaque do terco e a lista das oracoes, que abrem e fecham. A
-// ancora do endereco (ex.: /oracoes#ave-maria) abre a oracao dela; a lista e recriada a cada
-// ancora (key) para abrir a nova.
+// Tela Oracoes (/oracoes). So composicao: o topo, o cartao em destaque do terco e a lista das oracoes,
+// que abrem e fecham. A ancora do endereco (ex.: /oracoes#ave-maria) abre a oracao dela; a lista e
+// recriada a cada ancora (key) para abrir a nova.
 import { useLocation } from 'react-router-dom'
 import CabecalhoTela from '../../componentes/compartilhado/cabecalhoTela'
 import useTituloPagina, { TITULOS_DAS_TELAS } from '../../componentes/compartilhado/useTituloPagina'
