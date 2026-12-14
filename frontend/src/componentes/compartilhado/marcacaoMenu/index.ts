@@ -4,7 +4,7 @@ import {
   ROTA_INICIO,
   ROTA_LICOES,
   ROTA_ORACOES,
-  ROTA_QUEM_SOMOS,
+  ROTA_SOBRE,
 } from '../../../rotas'
 
 export type ItemMenu = {
@@ -17,7 +17,7 @@ export type ItemMenu = {
 export const ITENS_APRESENTACAO: ItemMenu[] = [
   { rotulo: 'Início', destino: ROTA_INICIO },
   { rotulo: 'A consagração', destino: ROTA_CONSAGRACAO },
-  { rotulo: 'Quem somos', destino: ROTA_QUEM_SOMOS },
+  { rotulo: 'Sobre', destino: ROTA_SOBRE },
 ]
 
 export const ITENS_DE_DENTRO: ItemMenu[] = [

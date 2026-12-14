@@ -1,4 +1,4 @@
-/* Coluna de leitura, um pouco mais estreita que a do Quem somos: a licao e para ler devagar. */
+/* Coluna de leitura, um pouco mais estreita que a da tela Sobre: a licao e para ler devagar. */
 .pagina-licao {
   max-width: calc(720px + 2 * var(--conteudo-margem));
 }

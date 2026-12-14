@@ -12,7 +12,7 @@ import {
 import './styles.css'
 
 // Menu fixo no topo: o nome do site a esquerda (leva ao inicio) e os itens no centro, em pilulas, com
-// o da tela aberta marcado. Na apresentacao, os itens sao Inicio, A consagracao e Quem somos, e a
+// o da tela aberta marcado. Na apresentacao, os itens sao Inicio, A consagracao e Sobre, e a
 // direita fica o botao que leva a parte de dentro; la, os itens sao Evangelho, Oracoes e Licoes, e a
 // direita fica a casa, que volta ao inicio.
 function Menu() {

@@ -13,7 +13,7 @@ export const ROTA_ORACOES = '/oracoes'
 export const ROTA_EVANGELHO = '/evangelho'
 
 // Quem faz o site e de onde vem o conteudo (na parte de apresentacao).
-export const ROTA_QUEM_SOMOS = '/quem-somos'
+export const ROTA_SOBRE = '/sobre'
 
 export function rotaDaOracao(id: string): string {
   return `${ROTA_ORACOES}#${id}`

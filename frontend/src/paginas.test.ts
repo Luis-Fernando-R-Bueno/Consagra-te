@@ -29,7 +29,7 @@ const MODELO = `<!doctype html>
 const licao3 = PAGINAS.find(({ rota }) => rota === '/licoes/3')!
 
 describe('PAGINAS', () => {
-  it('tem o inicio, A consagracao, a grade, as 34 licoes, as oracoes, o Evangelho e Quem somos, sem endereco repetido', () => {
+  it('tem o inicio, A consagracao, a grade, as 34 licoes, as oracoes, o Evangelho e Sobre, sem endereco repetido', () => {
     const rotas = PAGINAS.map(({ rota }) => rota)
 
     expect(rotas).toHaveLength(TOTAL_LICOES + 6)
@@ -43,7 +43,7 @@ describe('PAGINAS', () => {
         '/licoes/34',
         '/oracoes',
         '/evangelho',
-        '/quem-somos',
+        '/sobre',
       ]),
     )
   })
@@ -70,7 +70,7 @@ describe('arquivoDaPagina', () => {
     expect(arquivoDaPagina('/')).toBe('index.html')
     expect(arquivoDaPagina('/licoes')).toBe('licoes.html')
     expect(arquivoDaPagina('/licoes/12')).toBe('licoes/12.html')
-    expect(arquivoDaPagina('/quem-somos')).toBe('quem-somos.html')
+    expect(arquivoDaPagina('/sobre')).toBe('sobre.html')
   })
 })
 

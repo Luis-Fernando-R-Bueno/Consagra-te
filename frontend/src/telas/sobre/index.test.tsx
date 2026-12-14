@@ -2,19 +2,19 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { EMAIL_CONTATO } from '../../componentes/compartilhado/contatos'
-import { AUTOR, SECOES_QUEM_SOMOS } from '../../componentes/quemSomos/quemSomosDados'
-import QuemSomos from '.'
+import { AUTOR, SECOES_SOBRE } from '../../componentes/sobre/sobreDados'
+import Sobre from '.'
 
-describe('QuemSomos', () => {
+describe('Sobre', () => {
   it('mostra as secoes de texto, quem faz o site e os contatos', () => {
     render(
       <MemoryRouter>
-        <QuemSomos />
+        <Sobre />
       </MemoryRouter>,
     )
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Quem somos.' })).toBeInTheDocument()
-    for (const { titulo } of SECOES_QUEM_SOMOS) {
+    expect(screen.getByRole('heading', { level: 1, name: 'Sobre o site.' })).toBeInTheDocument()
+    for (const { titulo } of SECOES_SOBRE) {
       expect(screen.getByRole('heading', { level: 2, name: titulo })).toBeInTheDocument()
     }
     expect(screen.getByRole('heading', { level: 3, name: AUTOR.nome })).toBeInTheDocument()
@@ -23,6 +23,6 @@ describe('QuemSomos', () => {
       'href',
       `mailto:${EMAIL_CONTATO}`,
     )
-    expect(document.title).toBe('Quem somos · Consagra-te')
+    expect(document.title).toBe('Sobre o site · Consagra-te')
   })
 })

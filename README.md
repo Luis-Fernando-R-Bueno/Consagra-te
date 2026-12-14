@@ -65,7 +65,7 @@ O site tem duas partes, as duas abertas a todos e sem login, cada uma com o pró
 
 | | Parte | Telas |
 |:---:|---|---|
-| 🌹 | **Apresentação** | Início, A consagração e Quem somos |
+| 🌹 | **Apresentação** | Início, A consagração e Sobre |
 | 🙏 | **Para ler e rezar** | Evangelho do dia, Orações e Lições |
 
 O botão `Começar` leva da apresentação para a parte de dentro, e o ícone da casa volta ao início.
@@ -133,12 +133,12 @@ A caixa do topo abre a lista das 34 lições fixa no centro da tela, por cima da
   <img src="./frontend/assets/tela-licao-lista.png" width="90%" alt="Lista da caixa de troca de lição aberta no centro da tela, por cima da página escurecida, com as lições em linhas e a lição 8, A devoção à Virgem Maria é mais necessária nesses tempos — Capítulo I, em branco, com uma bolinha vermelha no fim">
 </p>
 
-### 👤 Quem somos
+### 👤 Sobre
 
 O que é o site, de onde vem o conteúdo e quem faz, com os contatos.
 
 <p align="center">
-  <img src="./frontend/assets/tela-quem-somos.png" width="90%" alt="Tela Quem somos., com as seções O site e De onde vem o conteúdo e o cartão Quem faz">
+  <img src="./frontend/assets/tela-sobre.png" width="90%" alt="Tela Sobre o site., com as seções O que é e De onde vem o conteúdo e o cartão Quem faz">
 </p>
 
 ### 🧭 Página não encontrada
@@ -158,7 +158,7 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
 ### 📱 No celular
 
 <p align="center">
-  <img src="./frontend/assets/celular-inicio.png" width="15%" alt="Página inicial no celular, com o menu em duas linhas: o nome Consagra-te e o botão Começar em cima e Início, A consagração e Quem somos embaixo">
+  <img src="./frontend/assets/celular-inicio.png" width="15%" alt="Página inicial no celular, com o menu em duas linhas: o nome Consagra-te e o botão Começar em cima e Início, A consagração e Sobre embaixo">
   &nbsp;
   <img src="./frontend/assets/celular-caminho.png" width="15%" alt="Os passos da consagração no celular">
   &nbsp;
@@ -168,7 +168,7 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
   &nbsp;
   <img src="./frontend/assets/celular-licao.png" width="15%" alt="Lição 1 no celular, com a caixa para escolher a lição em largura total">
   &nbsp;
-  <img src="./frontend/assets/celular-quem-somos.png" width="15%" alt="Cartão Quem faz no celular">
+  <img src="./frontend/assets/celular-sobre.png" width="15%" alt="Cartão Quem faz no celular">
 </p>
 
 ---
@@ -223,7 +223,7 @@ Consagra-te/
 │   ├── assets/                  imagens deste README
 │   ├── public/                  ícones da aba e do celular, a imagem da prévia do link, o manifesto e o CSS de quem abre o site sem JavaScript
 │   ├── gerarPaginas.mjs         fim do build: o HTML de cada página, o sitemap.xml, o robots.txt e o llms.txt
-│   ├── vercel.json              comando do build, endereços sem .html e cabeçalhos de segurança
+│   ├── vercel.json              comando do build, endereços sem .html, o endereço antigo da tela Sobre e cabeçalhos de segurança
 │   └── src/
 │       ├── componentes/
 │       │   ├── apresentacao/    textos e seções da página inicial
@@ -231,11 +231,11 @@ Consagra-te/
 │       │   ├── evangelho/       a busca das leituras do dia na API, a leitura da resposta e o texto das leituras
 │       │   ├── licoes/          títulos, subtítulos e textos das lições, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição e o O que senti
 │       │   ├── oracoes/         textos das orações e a lista que abre e fecha
-│       │   ├── quemSomos/       textos de Quem somos e o cartão de quem faz
+│       │   ├── sobre/           textos da tela Sobre e o cartão de quem faz
 │       │   ├── naoEncontrada/   o aviso da página não encontrada
 │       │   └── compartilhado/   layout, menu, rodapé, contatos, arte da coroa, letras que rolam, topo das telas, seções de leitura e hooks de rolagem
 │       ├── estilos/             tema e regras globais
-│       ├── telas/               uma pasta por tela: inicio, consagracao, evangelho, oracoes, licoes, licao, quemSomos e naoEncontrada
+│       ├── telas/               uma pasta por tela: inicio, consagracao, evangelho, oracoes, licoes, licao, sobre e naoEncontrada
 │       ├── App.tsx              rotas do site
 │       ├── entradaServidor.tsx  a tela de cada endereço desenhada em HTML, no build
 │       ├── main.tsx             fontes, CSS global e o roteador, que assume a página já pronta
@@ -249,9 +249,9 @@ Consagra-te/
 └── package.json                 scripts da raiz (dev, preparar, arte, build, lint, typecheck, test)
 ```
 
-Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (lições, orações, seções da página inicial, A consagração e Quem somos) ficam em arquivos de dados tipados, separados da interface. Os títulos e os subtítulos das 34 lições ficam separados dos textos, que entram aos poucos; cada texto é uma lista de blocos (parágrafo, citação e oração), e uma oração da lição pode vir da tela Orações, pelo id. O quadro `Medite` é o mesmo em todas as lições, com as saudações escritas num lugar só.
+Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (lições, orações, seções da página inicial, A consagração e a tela Sobre) ficam em arquivos de dados tipados, separados da interface. Os títulos e os subtítulos das 34 lições ficam separados dos textos, que entram aos poucos; cada texto é uma lista de blocos (parágrafo, citação e oração), e uma oração da lição pode vir da tela Orações, pelo id. O quadro `Medite` é o mesmo em todas as lições, com as saudações escritas num lugar só.
 
-O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --ssr` prepara as telas para serem desenhadas no Node; e o `gerarPaginas.mjs` grava um HTML por endereço (o início, A consagração, o Evangelho do dia, as orações, a grade, as 34 lições, Quem somos e a 404), cada um com o título, a descrição e o endereço que vêm do `paginas.ts`. O primeiro desenho de cada tela sai igual no Node e no navegador, para o React assumir o HTML sem diferença. As leituras do dia são a exceção: chegam só no navegador, buscadas na API, e o HTML gerado traz o aviso de que estão sendo buscadas.
+O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --ssr` prepara as telas para serem desenhadas no Node; e o `gerarPaginas.mjs` grava um HTML por endereço (o início, A consagração, o Evangelho do dia, as orações, a grade, as 34 lições, a tela Sobre e a 404), cada um com o título, a descrição e o endereço que vêm do `paginas.ts`. O primeiro desenho de cada tela sai igual no Node e no navegador, para o React assumir o HTML sem diferença. As leituras do dia são a exceção: chegam só no navegador, buscadas na API, e o HTML gerado traz o aviso de que estão sendo buscadas.
 
 ---
 
@@ -264,7 +264,7 @@ O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --
 * **React 19** para a interface
 * **TypeScript 7** em modo estrito
 * **Vite 8** para desenvolvimento e build
-* **React Router** para as rotas (`/`, `/a-consagracao`, `/evangelho`, `/oracoes`, `/licoes`, `/licoes/:numero` e `/quem-somos`)
+* **React Router** para as rotas (`/`, `/a-consagracao`, `/evangelho`, `/oracoes`, `/licoes`, `/licoes/:numero` e `/sobre`)
 * **[API Liturgia Diária](https://github.com/Dancrf/liturgia-diaria)** para as leituras do dia, da Liturgia Diária da CNBB
 * **Pré-renderização no build** (`react-dom/server` e `vite build --ssr`), para cada página já chegar com o texto
 * **CSS puro**, separado por componente, com variáveis de tema
@@ -297,7 +297,7 @@ http://localhost:5190
 
 ## 🚦 Estado do projeto
 
-🟡 **Em construção.** Estão prontas a página inicial, a tela A consagração, a tela Evangelho do dia, com as leituras e o Evangelho de cada dia, a tela Orações, com 10 orações, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, na lição 1, um texto de exemplo) e a tela Quem somos. Os textos das lições entram conforme a apostila de papel é digitada, no lugar do exemplo. O site está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), aberto aos buscadores e às IAs, com o texto de cada página no HTML.
+🟡 **Em construção.** Estão prontas a página inicial, a tela A consagração, a tela Evangelho do dia, com as leituras e o Evangelho de cada dia, a tela Orações, com 10 orações, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, na lição 1, um texto de exemplo) e a tela Sobre. Os textos das lições entram conforme a apostila de papel é digitada, no lugar do exemplo. O site está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), aberto aos buscadores e às IAs, com o texto de cada página no HTML.
 
 ---
 

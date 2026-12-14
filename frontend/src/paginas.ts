@@ -17,7 +17,7 @@ import {
   ROTA_INICIO,
   ROTA_LICOES,
   ROTA_ORACOES,
-  ROTA_QUEM_SOMOS,
+  ROTA_SOBRE,
   rotaDaLicao,
   rotaDaOracao,
 } from './rotas'
@@ -44,7 +44,7 @@ function descricaoDaLicao(numero: number, titulo: string, subtitulo?: string): s
 const NOMES_DAS_ORACOES = ORACOES.map(({ titulo }) => titulo)
 
 // Todas as paginas do site, na ordem dos menus: o inicio, A consagracao, o Evangelho do dia, as oracoes, as licoes (a
-// grade e cada uma) e Quem somos.
+// grade e cada uma) e Sobre.
 export const PAGINAS: Pagina[] = [
   { rota: ROTA_INICIO, nome: 'Início', titulo: tituloDaAba(), descricao: DESCRICAO_DO_SITE },
   {
@@ -80,9 +80,9 @@ export const PAGINAS: Pagina[] = [
     descricao: descricaoDaLicao(numero, titulo, subtitulo),
   })),
   {
-    rota: ROTA_QUEM_SOMOS,
-    nome: TITULOS_DAS_TELAS.quemSomos,
-    titulo: tituloDaAba(TITULOS_DAS_TELAS.quemSomos),
+    rota: ROTA_SOBRE,
+    nome: TITULOS_DAS_TELAS.sobre,
+    titulo: tituloDaAba(TITULOS_DAS_TELAS.sobre),
     descricao: 'O site da formação Consagra-te, de consagração a Nossa Senhora: de onde vem o conteúdo e quem faz.',
   },
 ]

@@ -13,7 +13,7 @@ export const TITULOS_DAS_TELAS = {
   licoes: 'Lições',
   oracoes: 'Orações',
   evangelho: 'Evangelho do dia',
-  quemSomos: 'Quem somos',
+  sobre: 'Sobre o site',
   naoEncontrada: 'Página não encontrada',
 } as const
 

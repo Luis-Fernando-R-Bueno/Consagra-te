@@ -25,7 +25,7 @@ Só o que ainda não foi feito ou decidido. Quando um item é concluído, ele sa
 
 - A tela tem, por enquanto, só a história, o sentido e a preparação. Decidir o que mais entra nela.
 
-## Quem somos
+## Sobre
 
 - Pôr a fonte e os créditos da apostila, depois de resolver os direitos sobre o texto.
 - Decidir se a tela ganha mais seções (missão, valores e uma chamada no fim).

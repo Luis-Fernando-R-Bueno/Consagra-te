@@ -8,7 +8,7 @@ export type SecaoDeLeitura = {
   fecho?: string
 }
 
-// Secoes de texto numa coluna de leitura, em Source Serif 4, nas telas A consagracao e Quem somos.
+// Secoes de texto numa coluna de leitura, em Source Serif 4, nas telas A consagracao e Sobre.
 function SecoesDeLeitura({ secoes }: { secoes: SecaoDeLeitura[] }) {
   return (
     <>

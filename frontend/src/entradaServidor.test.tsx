@@ -95,7 +95,7 @@ describe('desenharPagina', () => {
 })
 
 describe('React assumindo a pagina gerada no build', () => {
-  it.each(['/', '/a-consagracao', '/licoes', '/licoes/1', '/licoes/15', '/oracoes', '/evangelho', '/quem-somos'])(
+  it.each(['/', '/a-consagracao', '/licoes', '/licoes/1', '/licoes/15', '/oracoes', '/evangelho', '/sobre'])(
     '%s: o HTML e o React desenham igual',
     async (rota) => {
       expect(await assumirPagina(rota)).toEqual([])

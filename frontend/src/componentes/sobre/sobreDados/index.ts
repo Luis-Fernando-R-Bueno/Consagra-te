@@ -1,12 +1,12 @@
 import type { SecaoDeLeitura } from '../../compartilhado/secoesDeLeitura'
 
-// Textos da tela Quem somos: o site, de onde vem o conteudo e quem faz. A historia da consagracao e a
+// Textos da tela Sobre: o site, de onde vem o conteudo e quem faz. A historia da consagracao e a
 // formacao ficam na tela A consagracao. O autor nao criou a formacao: so levou a apostila dela para o
 // site.
-export const SECOES_QUEM_SOMOS: SecaoDeLeitura[] = [
+export const SECOES_SOBRE: SecaoDeLeitura[] = [
   {
-    id: 'o-site',
-    titulo: 'O site',
+    id: 'o-que-e',
+    titulo: 'O que é',
     paragrafos: [
       'Este site leva para a internet a apostila da formação Consagra-te, para que qualquer pessoa, em qualquer lugar, possa se preparar pelo celular. Ele não criou a formação nem muda o conteúdo dela.',
       'As lições entram no site uma a uma. Enquanto isso, as orações e o Evangelho do dia já estão prontos para rezar.',

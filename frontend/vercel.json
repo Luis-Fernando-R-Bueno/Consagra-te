@@ -3,6 +3,7 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [{ "source": "/quem-somos", "destination": "/sobre", "permanent": true }],
   "headers": [
     {
       "source": "/(.*)",
