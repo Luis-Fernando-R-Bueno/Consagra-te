@@ -34,3 +34,5 @@ Só o que ainda não foi feito ou decidido. Quando um item é concluído, ele sa
 
 1. A primeira lição digitada, para conferir o formato e trocar o exemplo pelas lições reais.
 2. Os direitos sobre o texto da apostila, antes de publicar as lições.
+
+

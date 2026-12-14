@@ -2,7 +2,7 @@ import { useLayoutEffect } from 'react'
 
 export const NOME_DO_SITE = 'Consagra-te'
 
-// A frase que resume o site: no rodape e na descricao da pagina inicial (e da 404) para buscadores
+// A frase que resume o site: na descricao da pagina inicial (e da 404) para buscadores
 // e previas de link (src/paginas.ts).
 export const DESCRICAO_DO_SITE = 'A consagração a Nossa Senhora, lição por lição, aberta a todos.'
 

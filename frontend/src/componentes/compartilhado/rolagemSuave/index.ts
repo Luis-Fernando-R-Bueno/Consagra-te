@@ -1,6 +1,6 @@
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 
 // Rolagem suave com a roda do mouse (biblioteca Lenis, como no Divulga): cada giro move um alvo, e
 // a pagina desliza ate ele e vai freando, em vez de pular. So na pagina inicial: nas telas de
@@ -30,7 +30,10 @@ export function rolarAteElemento(elemento: HTMLElement) {
 }
 
 function useRolagemSuave() {
-  useEffect(() => {
+  // useLayoutEffect, e nao useEffect: ao sair da pagina inicial, a rolagem e desligada antes de a
+  // outra tela ir para o topo (useRolagemNavegacao). Com o useEffect, ela seguia ligada por um
+  // instante e, se a pagina ainda deslizava no clique, puxava a tela nova de volta para baixo.
+  useLayoutEffect(() => {
     if (window.matchMedia(CONSULTA_MENOS_MOVIMENTO).matches || window.matchMedia(CONSULTA_TOQUE).matches) {
       return undefined
     }
