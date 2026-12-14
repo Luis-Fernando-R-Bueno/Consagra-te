@@ -1,0 +1,61 @@
+.contas-terco__cordao {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+}
+
+/* As pequenas (Ave-Maria) em branco e as grandes (Pai-Nosso) em vermelho. */
+.contas-terco__conta,
+.contas-terco__cruz {
+  fill: var(--color-text);
+}
+
+.contas-terco__conta-grande,
+.contas-terco__medalha {
+  fill: var(--color-marca);
+}
+
+/* O M da medalha da lugar ao 8 e ao 9 enquanto eles estao nela. */
+.contas-terco__letra {
+  opacity: calc(1 - var(--no-lugar, 0));
+  fill: #ffffff;
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.contas-terco__sete {
+  fill: var(--color-marca);
+  font-family: var(--fonte-titulo);
+  font-size: 88px;
+  font-variant-numeric: lining-nums;
+  font-weight: 600;
+}
+
+/* Cada numero vai da legenda, ao lado do terco, ate a conta onde o passo se reza, e encolhe para
+   caber nela. --no-lugar vai de 0 (na legenda) a 1 (na conta): quem muda e a lupa (useLupa). */
+.contas-terco__numero {
+  --escala-na-conta: 0.6;
+
+  transform: translate(
+      calc((var(--legenda-x) + (var(--lugar-x) - var(--legenda-x)) * var(--no-lugar, 0)) * 1px),
+      calc((var(--legenda-y) + (var(--lugar-y) - var(--legenda-y)) * var(--no-lugar, 0)) * 1px)
+    )
+    scale(calc(1 + (var(--escala-na-conta) - 1) * var(--no-lugar, 0)));
+}
+
+.contas-terco__numero--so-no-lugar {
+  opacity: var(--no-lugar, 0);
+}
+
+.contas-terco__numero circle {
+  fill: var(--color-surface-subtle);
+  stroke: var(--color-marca);
+  stroke-width: 1.5;
+}
+
+.contas-terco__numero text {
+  fill: var(--color-text);
+  font-size: 15px;
+  font-weight: 700;
+}

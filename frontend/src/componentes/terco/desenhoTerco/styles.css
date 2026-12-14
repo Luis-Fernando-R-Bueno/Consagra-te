@@ -1,53 +1,63 @@
+/* Por cima da lista dos passos, para a lupa nao passar por baixo do texto perto da borda. */
 .desenho-terco {
-  width: 100%;
-  height: auto;
+  position: relative;
+  z-index: 1;
 }
 
-.desenho-terco text {
+.desenho-terco__imagem {
+  /* Na cruz, a lupa passa da borda do desenho e cobre a dica, em vez de ficar atras dela. */
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  /* O toque duplo nao da zoom na pagina; arrastar o dedo continua rolando. */
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.desenho-terco__imagem text {
   dominant-baseline: central;
   text-anchor: middle;
 }
 
-.desenho-terco__cordao {
+/* Com a lupa aberta, ela faz o papel do cursor, que taparia o numero do meio. */
+.desenho-terco--com-lupa {
+  cursor: none;
+}
+
+.desenho-terco__lupa {
+  pointer-events: none;
+}
+
+.desenho-terco__fundo-da-lupa {
+  fill: var(--color-background);
+}
+
+.desenho-terco__aro {
   fill: none;
   stroke: var(--color-border-strong);
-  stroke-width: 1.5;
+  stroke-width: 2;
 }
 
-/* As pequenas (Ave-Maria) em branco e as grandes (Pai-Nosso) em vermelho. */
-.desenho-terco__conta,
-.desenho-terco__cruz {
-  fill: var(--color-text);
+.desenho-terco__dica {
+  margin-top: 20px;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.desenho-terco__conta-grande,
-.desenho-terco__medalha {
-  fill: var(--color-marca);
+.desenho-terco__dica-toque {
+  display: none;
 }
 
-.desenho-terco__letra {
-  fill: #ffffff;
-  font-family: var(--fonte-titulo);
-  font-size: 22px;
-  font-weight: 600;
-}
+@media (hover: none) and (pointer: coarse) {
+  .desenho-terco__dica-mouse {
+    display: none;
+  }
 
-.desenho-terco__sete {
-  fill: var(--color-marca);
-  font-family: var(--fonte-titulo);
-  font-size: 88px;
-  font-variant-numeric: lining-nums;
-  font-weight: 600;
-}
-
-.desenho-terco__numero circle {
-  fill: var(--color-surface-subtle);
-  stroke: var(--color-marca);
-  stroke-width: 1.5;
-}
-
-.desenho-terco__numero text {
-  fill: var(--color-text);
-  font-size: 15px;
-  font-weight: 700;
+  .desenho-terco__dica-toque {
+    display: inline;
+  }
 }
