@@ -1,0 +1,74 @@
+/* O fundo e a superficie dos cartoes tingida com o vermelho da marca, mais forte a direita. */
+.cartao-terco {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding: clamp(28px, 4.5vw, 40px) clamp(20px, 3vw, 28px);
+  border: 1px solid color-mix(in srgb, var(--color-marca) 45%, transparent);
+  border-radius: var(--raio-cartao);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--color-marca) 12%, var(--color-surface-subtle)),
+    color-mix(in srgb, var(--color-marca) 38%, var(--color-surface-subtle))
+  );
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.cartao-terco:hover,
+.cartao-terco:focus-visible {
+  border-color: var(--color-marca);
+  transform: translateY(-4px);
+}
+
+.cartao-terco__textos {
+  display: grid;
+  gap: 8px;
+}
+
+.cartao-terco__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.cartao-terco__texto {
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+/* A seta num circulo vermelho, que anda um pouco no hover. */
+.cartao-terco__seta {
+  flex: none;
+  box-sizing: content-box;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--color-marca);
+  color: var(--color-sobre-destaque);
+  transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.cartao-terco:hover .cartao-terco__seta,
+.cartao-terco:focus-visible .cartao-terco__seta {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartao-terco,
+  .cartao-terco__seta {
+    transition: none;
+  }
+
+  .cartao-terco:hover,
+  .cartao-terco:focus-visible,
+  .cartao-terco:hover .cartao-terco__seta,
+  .cartao-terco:focus-visible .cartao-terco__seta {
+    transform: none;
+  }
+}

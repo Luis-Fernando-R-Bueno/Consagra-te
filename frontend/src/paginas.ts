@@ -18,6 +18,7 @@ import {
   ROTA_LICOES,
   ROTA_ORACOES,
   ROTA_SOBRE,
+  ROTA_TERCO,
   rotaDaLicao,
   rotaDaOracao,
 } from './rotas'
@@ -43,7 +44,7 @@ function descricaoDaLicao(numero: number, titulo: string, subtitulo?: string): s
 
 const NOMES_DAS_ORACOES = ORACOES.map(({ titulo }) => titulo)
 
-// Todas as paginas do site, na ordem dos menus: o inicio, A consagracao, o Evangelho do dia, as oracoes, as licoes (a
+// Todas as paginas do site, na ordem dos menus: o inicio, A consagracao, o Evangelho do dia, as oracoes, o terco, as licoes (a
 // grade e cada uma) e Sobre.
 export const PAGINAS: Pagina[] = [
   { rota: ROTA_INICIO, nome: 'Início', titulo: tituloDaAba(), descricao: DESCRICAO_DO_SITE },
@@ -66,6 +67,12 @@ export const PAGINAS: Pagina[] = [
     nome: TITULOS_DAS_TELAS.oracoes,
     titulo: tituloDaAba(TITULOS_DAS_TELAS.oracoes),
     descricao: `As orações básicas da vida cristã e as de Nossa Senhora: ${NOMES_DAS_ORACOES.slice(0, -1).join(', ')} e ${NOMES_DAS_ORACOES.at(-1)}.`,
+  },
+  {
+    rota: ROTA_TERCO,
+    nome: TITULOS_DAS_TELAS.terco,
+    titulo: tituloDaAba(TITULOS_DAS_TELAS.terco),
+    descricao: 'Como rezar o Santo Terço, passo a passo.',
   },
   {
     rota: ROTA_LICOES,

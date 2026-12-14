@@ -4,18 +4,19 @@ import './styles.css'
 type CabecalhoTelaProps = {
   // O titulo pode ter uma palavra em italico (<em>), que fica em vermelho.
   titulo: ReactNode
-  texto: string
+  texto?: string
   // A frase no estilo do subtitulo das licoes (cinza-claro, com a linha vermelha ao lado), e nao no
   // do texto de secao. Nas telas Licoes, Oracoes e Evangelho.
   textoComLinha?: boolean
 }
 
-// Topo das telas de conteudo (A consagracao, Evangelho, Oracoes, Licoes e Sobre): o titulo grande em serifa e uma frase.
+// Topo das telas de conteudo (A consagracao, Evangelho, Oracoes, Santo Terco, Licoes e
+// Sobre): o titulo grande em serifa e, se houver, uma frase.
 function CabecalhoTela({ titulo, texto, textoComLinha = false }: CabecalhoTelaProps) {
   return (
     <header className="cabecalho-tela">
       <h1 className="titulo-grande cabecalho-tela__titulo">{titulo}</h1>
-      <p className={textoComLinha ? 'cabecalho-tela__texto texto-com-linha' : 'texto-secao'}>{texto}</p>
+      {texto && <p className={textoComLinha ? 'cabecalho-tela__texto texto-com-linha' : 'texto-secao'}>{texto}</p>}
     </header>
   )
 }

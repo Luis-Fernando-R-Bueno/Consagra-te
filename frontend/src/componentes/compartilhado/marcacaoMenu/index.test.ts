@@ -9,7 +9,7 @@ describe('itens dos menus', () => {
 })
 
 describe('estaNaParteDeDentro', () => {
-  it.each(['/evangelho', '/oracoes', '/licoes', '/licoes/8'])('%s fica na parte de dentro', (rota) => {
+  it.each(['/evangelho', '/oracoes', '/oracoes/terco', '/licoes', '/licoes/8'])('%s fica na parte de dentro', (rota) => {
     expect(estaNaParteDeDentro(rota)).toBe(true)
   })
 

@@ -9,6 +9,7 @@ import {
   ROTA_LICOES,
   ROTA_ORACOES,
   ROTA_SOBRE,
+  ROTA_TERCO,
 } from './rotas'
 import Consagracao from './telas/consagracao'
 import Evangelho from './telas/evangelho'
@@ -18,6 +19,7 @@ import Licoes from './telas/licoes'
 import NaoEncontrada from './telas/naoEncontrada'
 import Oracoes from './telas/oracoes'
 import Sobre from './telas/sobre'
+import Terco from './telas/terco'
 
 // Rotas do site. Tudo e publico: nao ha login. A parte de dentro (Evangelho, oracoes e licoes)
 // so tem outro menu (compartilhado/marcacaoMenu). Com poucas telas, todas vao no mesmo
@@ -35,6 +37,7 @@ function App() {
         <Route path={ROTA_LICOES} element={<Licoes />} />
         <Route path={ROTA_LICAO} element={<Licao />} />
         <Route path={ROTA_ORACOES} element={<Oracoes />} />
+        <Route path={ROTA_TERCO} element={<Terco />} />
         <Route path={ROTA_EVANGELHO} element={<Evangelho />} />
         <Route path={ROTA_SOBRE} element={<Sobre />} />
         <Route path="*" element={<NaoEncontrada />} />

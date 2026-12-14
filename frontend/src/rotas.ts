@@ -9,6 +9,8 @@ export const ROTA_LICAO = '/licoes/:numero'
 // As oracoes, cada uma abrindo e fechando. Uma oracao pode ser aberta direto pela ancora
 // (ex.: /oracoes#ave-maria), com o id dela em oracoesDados.
 export const ROTA_ORACOES = '/oracoes'
+// Como rezar o terco, aberta pelo cartao em destaque da tela Oracoes.
+export const ROTA_TERCO = '/oracoes/terco'
 // O Evangelho do dia, que o navegador busca a cada dia na API Liturgia Diaria.
 export const ROTA_EVANGELHO = '/evangelho'
 

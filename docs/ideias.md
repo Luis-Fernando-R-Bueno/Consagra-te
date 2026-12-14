@@ -16,6 +16,10 @@ Só o que ainda não foi feito ou decidido. Quando um item é concluído, ele sa
 
 - **Marcador da última lição:** mostrar em que lição a pessoa parou, guardado no navegador, sem conta. Fica para depois. O site não controla atraso nem marca lições como feitas.
 
+## Santo Terço
+
+- **Conteúdo da tela:** ensinar a rezar o terço, passo a passo. A tela (`/oracoes/terco`) existe só com o título, à espera do direcionamento.
+
 ## Evangelho do dia
 
 - **Direitos do texto:** confirmar com a CNBB se citar a fonte com o link basta para mostrar o texto inteiro da liturgia.

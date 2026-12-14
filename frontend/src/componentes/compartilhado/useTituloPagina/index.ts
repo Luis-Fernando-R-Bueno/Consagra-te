@@ -12,6 +12,7 @@ export const TITULOS_DAS_TELAS = {
   consagracao: 'A consagração',
   licoes: 'Lições',
   oracoes: 'Orações',
+  terco: 'Santo Terço',
   evangelho: 'Evangelho do dia',
   sobre: 'Sobre o site',
   naoEncontrada: 'Página não encontrada',

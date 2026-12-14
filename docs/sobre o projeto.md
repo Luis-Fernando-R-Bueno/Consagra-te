@@ -14,6 +14,7 @@
 - [Tela Lições](#tela-lições)
 - [Tela de cada lição](#tela-de-cada-lição)
 - [Tela Orações](#tela-orações)
+- [Tela Santo Terço](#tela-santo-terço)
 - [Tela Evangelho do dia](#tela-evangelho-do-dia)
 - [Tela Sobre](#tela-sobre)
 - [Página não encontrada](#página-não-encontrada)
@@ -30,7 +31,7 @@ Consagra-te é uma formação de consagração a Nossa Senhora, no caminho de S�
 O site é só frontend, sem backend nem conta, publicado na Vercel em `https://consagrate.vercel.app`. Tem duas partes, as duas abertas e sem login:
 
 - **Apresentação:** a página inicial, a tela A consagração (a história, o sentido e a preparação) e a tela Sobre.
-- **Parte de dentro**, para ler e rezar: a tela Evangelho do dia (as leituras da missa de hoje, buscadas sozinhas a cada dia), a tela Orações (10 orações), a tela Lições (as 34 lições, com os títulos e os subtítulos da apostila) e a tela de cada lição.
+- **Parte de dentro**, para ler e rezar: a tela Evangelho do dia (as leituras da missa de hoje, buscadas sozinhas a cada dia), a tela Orações (10 orações e o cartão do Santo Terço), a tela Santo Terço, a tela Lições (as 34 lições, com os títulos e os subtítulos da apostila) e a tela de cada lição.
 
 As lições entram no site conforme a apostila é digitada. Hoje só a lição 1 tem texto, e ele é um exemplo, escrito só para mostrar o formato; as outras têm o título, o subtítulo, o quadro `Medite` e o espaço `O que senti`.
 
@@ -73,13 +74,13 @@ Consagra-te/
 │   │   │   ├── apresentacao/   dados e seções da página inicial
 │   │   │   ├── consagracao/    textos da tela A consagração
 │   │   │   ├── licoes/         dados das lições, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição, o O que senti e a anterior e a próxima
-│   │   │   ├── oracoes/        textos das orações e a lista que abre e fecha
+│   │   │   ├── oracoes/        textos das orações, o cartão do terço e a lista que abre e fecha
 │   │   │   ├── evangelho/      a busca das leituras do dia na API, a leitura da resposta e os textos
 │   │   │   ├── sobre/          textos da tela Sobre e o cartão de quem faz
 │   │   │   ├── naoEncontrada/  o aviso da página não encontrada
 │   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, a coroa de estrelas, topo das telas, seções de leitura, pular para o conteúdo e hooks de rolagem (a suave e o aparecer em sequência)
 │   │   ├── estilos/            tema e regras globais
-│   │   ├── telas/              inicio, consagracao, licoes, licao, oracoes, evangelho, sobre e naoEncontrada
+│   │   ├── telas/              inicio, consagracao, licoes, licao, oracoes, terco, evangelho, sobre e naoEncontrada
 │   │   ├── App.tsx             rotas do site
 │   │   ├── configuracaoTestes.ts
 │   │   ├── entradaServidor.tsx a tela de cada endereço em HTML, no build (vite build --ssr)
@@ -168,9 +169,15 @@ Uma lição que ainda não tem o texto no site tem a mesma tela, sem o texto e a
 
 ## Tela Orações
 
+No topo, antes da lista, um cartão em destaque, em vermelho, leva à tela Santo Terço.
+
 A lista das 10 orações, em ordem alfabética: Ave-Maria, Creio, Glória ao Pai, Lembrai-vos, Ó meu Jesus, Ó Senhora minha, Pai-Nosso, Salve-Rainha, Santo Anjo e Sinal da Cruz. Cada oração é um cartão com o nome e uma frase, que abre o texto inteiro; várias podem ficar abertas ao mesmo tempo, e o texto fechado fica fora do Tab e do leitor de tela.
 
 A âncora do endereço abre a oração dela e rola até ela (ex.: `/oracoes#ave-maria`), para as lições poderem apontar para uma oração.
+
+## Tela Santo Terço
+
+Para ensinar a rezar o terço (`/oracoes/terco`), aberta pelo cartão em destaque da tela Orações, que continua marcada no menu. Tem só o título.
 
 ## Tela Evangelho do dia
 
@@ -212,6 +219,7 @@ Para qualquer endereço que não existe e para as lições fora de 1 a 34, com o
 | `/licoes` | Lições |
 | `/licoes/1` até `/licoes/34` | Cada lição |
 | `/oracoes` | Orações (com `#id` para abrir uma) |
+| `/oracoes/terco` | Santo Terço |
 | `/evangelho` | Evangelho do dia |
 | `/sobre` | Sobre (o endereço antigo, `/quem-somos`, leva a ela) |
 | qualquer outra | Página não encontrada |
@@ -226,7 +234,7 @@ O `npm run build` gera, em `frontend/dist`, um HTML por endereço, já com o con
 
 1. `vite build`: o site (o JavaScript, o CSS e o `index.html`, que é o modelo das páginas);
 2. `vite build --ssr src/entradaServidor.tsx`: as telas desenhadas no Node, em `frontend/dist-ssr` (fora do git);
-3. `node gerarPaginas.mjs`: grava as 40 páginas (o início, A consagração, a grade, as 34 lições, as orações, o Evangelho e a tela Sobre) e a `404.html`, cada uma com o título, a descrição, o endereço e o texto da tela, além do `sitemap.xml`, do `robots.txt` (tudo liberado) e do `llms.txt` (o guia do site para IAs).
+3. `node gerarPaginas.mjs`: grava as 41 páginas (o início, A consagração, a grade, as 34 lições, as orações, o terço, o Evangelho e a tela Sobre) e a `404.html`, cada uma com o título, a descrição, o endereço e o texto da tela, além do `sitemap.xml`, do `robots.txt` (tudo liberado) e do `llms.txt` (o guia do site para IAs).
 
 No navegador, o `main.tsx` assume o HTML pronto quando ele é do endereço aberto (`data-rota` no `#root`); na 404 e com âncora (`/oracoes#ave-maria`), desenha a tela de novo. Sem JavaScript, o texto aparece inteiro.
 
@@ -273,7 +281,7 @@ npm run build
 
 `npm run test`, na raiz, roda os testes do frontend (Vitest) e os dos scripts (`node --test scripts/*.test.mjs`).
 
-- **Frontend:** o menu de cada parte do site, o título da aba e a rolagem ao trocar de tela; os dados das orações e das lições (ids, ordem, títulos e as orações apontadas pelo id); a lista das orações e a âncora; a grade e a tela de cada lição (o texto, o quadro `Medite`, a troca de lição e o `O que senti` guardado por lição); as leituras do dia (a data em Brasília, a leitura da resposta da API, os versículos e as estrofes, o aviso enquanto busca, o erro com o `Tentar de novo` e as leituras já buscadas); a tela Sobre, o rodapé e a página não encontrada.
-- **Páginas geradas no build:** a lista das 40 páginas, o HTML montado de cada uma, o sitemap, o `robots.txt` e o `llms.txt`, e o React assumindo o HTML gerado sem nenhuma diferença.
+- **Frontend:** o menu de cada parte do site, o título da aba e a rolagem ao trocar de tela; os dados das orações e das lições (ids, ordem, títulos e as orações apontadas pelo id); a lista das orações e a âncora; o cartão do terço, que abre a tela dele; a grade e a tela de cada lição (o texto, o quadro `Medite`, a troca de lição e o `O que senti` guardado por lição); as leituras do dia (a data em Brasília, a leitura da resposta da API, os versículos e as estrofes, o aviso enquanto busca, o erro com o `Tentar de novo` e as leituras já buscadas); a tela Sobre, o rodapé e a página não encontrada.
+- **Páginas geradas no build:** a lista das 41 páginas, o HTML montado de cada uma, o sitemap, o `robots.txt` e o `llms.txt`, e o React assumindo o HTML gerado sem nenhuma diferença.
 - **Scripts:** a versão do Node, a quebra de linha do `package-lock`, o aviso do git e a arte (os arquivos iguais aos do gerador e o tamanho dos ícones e da prévia).
 - A rolagem suave e as animações da apresentação e a arte são conferidas no navegador.
