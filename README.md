@@ -66,7 +66,7 @@ O site tem duas partes, as duas abertas a todos e sem login, cada uma com o pró
 | | Parte | Telas |
 |:---:|---|---|
 | 🌹 | **Apresentação** | Início, A consagração e Sobre |
-| 🙏 | **Para ler e rezar** | Evangelho do dia, Orações e Lições |
+| 🙏 | **Para ler e rezar** | Evangelho do dia, Orações, Santo Terço e Lições |
 
 O botão `Começar` leva da apresentação para a parte de dentro, e o ícone da casa volta ao início.
 
@@ -106,10 +106,24 @@ As leituras da missa de hoje, na ordem da missa: a primeira leitura, o salmo res
 
 ### 🙏 Orações
 
-As orações básicas da vida cristã e as de Nossa Senhora, em ordem alfabética, em cartões que abrem e fecham. O texto aparece em serifa de leitura, várias podem ficar abertas ao mesmo tempo, e um link como `/oracoes#ave-maria` já abre a oração dele.
+As orações básicas da vida cristã e as de Nossa Senhora, em ordem alfabética, em cartões que abrem e fecham. O texto aparece em serifa de leitura, várias podem ficar abertas ao mesmo tempo, e um link como `/oracoes#ave-maria` já abre a oração dele. No topo, o cartão em vermelho leva à tela do Santo Terço.
 
 <p align="center">
-  <img src="./frontend/assets/tela-oracoes.png" width="90%" alt="Tela Orações para cada dia., com a lista das orações em ordem alfabética e a Ave-Maria aberta">
+  <img src="./frontend/assets/tela-oracoes.png" width="90%" alt="Tela Orações para cada dia., com o cartão vermelho do Santo Terço no topo e a lista das orações em ordem alfabética, com a Ave-Maria aberta">
+</p>
+
+### 📿 Santo Terço
+
+Para aprender a rezar o terço, ou rezar junto: o pedido de Nossa Senhora em Fátima, o desenho de um terço com o número de cada passo no lugar dele e os **nove passos**, do oferecimento à Salve-Rainha. Cada passo diz onde a mão está no terço e o que fazer, e a oração abre e fecha ali mesmo. Tocar num passo da lista leva direto a ele.
+
+<p align="center">
+  <img src="./frontend/assets/tela-terco.png" width="90%" alt="Tela Santo Terço., com a faixa da frase Rezem o terço todos os dias., de Nossa Senhora em Fátima, e o quadro O caminho do terço, com o desenho do terço numerado de 1 a 9 ao lado da lista dos nove passos">
+</p>
+
+No passo das dezenas, os mistérios ficam em quatro pílulas (gozosos, dolorosos, gloriosos e luminosos), e a tela **já abre nos do dia**, no horário de Brasília.
+
+<p align="center">
+  <img src="./frontend/assets/tela-terco-misterios.png" width="90%" alt="Os passos 6 e 7 do terço: o Glória ao Pai aberto, o Ó meu Jesus fechado e, nas cinco dezenas, as quatro pílulas dos mistérios com os dias da semana, com os Mistérios Gozosos escolhidos e os cinco mistérios no cartão">
 </p>
 
 ### 📖 Lições
@@ -158,17 +172,19 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
 ### 📱 No celular
 
 <p align="center">
-  <img src="./frontend/assets/celular-inicio.png" width="15%" alt="Página inicial no celular, com o menu em duas linhas: o nome Consagra-te e o botão Começar em cima e Início, A consagração e Sobre embaixo">
+  <img src="./frontend/assets/celular-inicio.png" width="12%" alt="Página inicial no celular, com o menu em duas linhas: o nome Consagra-te e o botão Começar em cima e Início, A consagração e Sobre embaixo">
   &nbsp;
-  <img src="./frontend/assets/celular-caminho.png" width="15%" alt="Os passos da consagração no celular">
+  <img src="./frontend/assets/celular-caminho.png" width="12%" alt="Os passos da consagração no celular">
   &nbsp;
-  <img src="./frontend/assets/celular-evangelho.png" width="15%" alt="Evangelho do dia no celular, com o dia e o começo da primeira leitura">
+  <img src="./frontend/assets/celular-evangelho.png" width="12%" alt="Evangelho do dia no celular, com o dia e o começo da primeira leitura">
   &nbsp;
-  <img src="./frontend/assets/celular-oracoes.png" width="15%" alt="Orações no celular, com a Ave-Maria aberta">
+  <img src="./frontend/assets/celular-oracoes.png" width="12%" alt="Orações no celular, com o cartão do Santo Terço e a Ave-Maria aberta">
   &nbsp;
-  <img src="./frontend/assets/celular-licao.png" width="15%" alt="Lição 1 no celular, com a caixa para escolher a lição em largura total">
+  <img src="./frontend/assets/celular-terco.png" width="12%" alt="Santo Terço no celular, com a frase de Nossa Senhora em Fátima e o começo do desenho do terço">
   &nbsp;
-  <img src="./frontend/assets/celular-sobre.png" width="15%" alt="Cartão Quem faz no celular">
+  <img src="./frontend/assets/celular-licao.png" width="12%" alt="Lição 1 no celular, com a caixa para escolher a lição em largura total">
+  &nbsp;
+  <img src="./frontend/assets/celular-sobre.png" width="12%" alt="Cartão Quem faz no celular">
 </p>
 
 ---
@@ -176,13 +192,14 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
 ## ✨ Destaques
 
 * ✝️ **Evangelho do dia sem atualizar o site:** a primeira leitura, o salmo, a segunda leitura (nos domingos e nas solenidades) e o Evangelho de hoje, buscados ao abrir a tela na Liturgia Diária da CNBB, pelo dia no horário de Brasília, com os versículos numerados, as aclamações da missa e a fonte citada.
+* 📿 **O terço, passo a passo:** o desenho numerado, os nove passos com as orações para rezar ali mesmo e os mistérios do dia já escolhidos.
 * 📖 **Lições no formato da apostila:** as 34 lições com os títulos e os subtítulos do sumário, o texto com orações no meio, o quadro `Medite`, a oração da lição e o espaço para escrever o que sentiu, com a troca de lição pela caixa no topo ou pelos cartões da anterior e da próxima.
 * 📝 **O que senti guardado no aparelho:** o que a pessoa escreve em cada lição volta quando ela abre a lição de novo, sem conta e sem sair do navegador.
 * 👑 **A consagração explicada:** a história no Tratado de Montfort, o sentido de ir a Jesus por Maria e a preparação, para quem ainda não conhece.
 * ♿ **Acessível:** link para pular direto ao conteúdo, navegação por teclado, contornos de foco visíveis, o acordeão no padrão da WAI-ARIA e todas as animações desligadas para quem pede menos movimento no sistema.
 * 🔎 **Encontrado nas buscas e lido por IAs:** cada página já chega com o texto inteiro, com título, descrição e endereço próprios, então buscadores e IAs que não rodam JavaScript também leem o conteúdo. O `sitemap.xml`, o `robots.txt` e o `llms.txt` (o guia do site para IAs) saem dos mesmos dados do site. No navegador, o React assume a página que chegou, sem desenhá-la de novo, e, sem JavaScript, o texto aparece inteiro.
 * 🔒 **Sem conta e sem rastreio:** nada de login, cadastro ou cookies; as fontes são servidas pelo próprio site, sem acessar o Google; o único endereço de fora é a API das leituras do dia, e o `vercel.json` define cabeçalhos de segurança que só liberam ela.
-* 🧪 **Testes automatizados** nas telas, nos dados das lições e das orações, nas leituras do dia, nas páginas geradas no build e nos scripts da raiz.
+* 🧪 **Testes automatizados** nas telas, nos dados das lições, das orações e do terço, nas leituras do dia, nas páginas geradas no build e nos scripts da raiz.
 
 ---
 
@@ -230,12 +247,13 @@ Consagra-te/
 │       │   ├── consagracao/     textos da tela A consagração
 │       │   ├── evangelho/       a busca das leituras do dia na API, a leitura da resposta e o texto das leituras
 │       │   ├── licoes/          títulos, subtítulos e textos das lições, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição e o O que senti
-│       │   ├── oracoes/         textos das orações e a lista que abre e fecha
+│       │   ├── oracoes/         textos das orações, o cartão do terço e a lista que abre e fecha
+│       │   ├── terco/           textos dos passos e dos mistérios do terço, o desenho e os passos
 │       │   ├── sobre/           textos da tela Sobre e o cartão de quem faz
 │       │   ├── naoEncontrada/   o aviso da página não encontrada
-│       │   └── compartilhado/   layout, menu, rodapé, contatos, arte da coroa, letras que rolam, topo das telas, seções de leitura e hooks de rolagem
+│       │   └── compartilhado/   layout, menu, rodapé, contatos, arte da coroa, letras que rolam, topo das telas, faixa da citação, link de voltar, seções de leitura, a data de hoje em Brasília e hooks de rolagem
 │       ├── estilos/             tema e regras globais
-│       ├── telas/               uma pasta por tela: inicio, consagracao, evangelho, oracoes, licoes, licao, sobre e naoEncontrada
+│       ├── telas/               uma pasta por tela: inicio, consagracao, evangelho, oracoes, terco, licoes, licao, sobre e naoEncontrada
 │       ├── App.tsx              rotas do site
 │       ├── entradaServidor.tsx  a tela de cada endereço desenhada em HTML, no build
 │       ├── main.tsx             fontes, CSS global e o roteador, que assume a página já pronta
@@ -249,9 +267,9 @@ Consagra-te/
 └── package.json                 scripts da raiz (dev, preparar, arte, build, lint, typecheck, test)
 ```
 
-Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (lições, orações, seções da página inicial, A consagração e a tela Sobre) ficam em arquivos de dados tipados, separados da interface. Os títulos e os subtítulos das 34 lições ficam separados dos textos, que entram aos poucos; cada texto é uma lista de blocos (parágrafo, citação e oração), e uma oração da lição pode vir da tela Orações, pelo id. O quadro `Medite` é o mesmo em todas as lições, com as saudações escritas num lugar só.
+Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (lições, orações, terço, seções da página inicial, A consagração e a tela Sobre) ficam em arquivos de dados tipados, separados da interface. Os títulos e os subtítulos das 34 lições ficam separados dos textos, que entram aos poucos; cada texto é uma lista de blocos (parágrafo, citação e oração), e uma oração da lição pode vir da tela Orações, pelo id. O quadro `Medite` é o mesmo em todas as lições, com as saudações escritas num lugar só.
 
-O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --ssr` prepara as telas para serem desenhadas no Node; e o `gerarPaginas.mjs` grava um HTML por endereço (o início, A consagração, o Evangelho do dia, as orações, a grade, as 34 lições, a tela Sobre e a 404), cada um com o título, a descrição e o endereço que vêm do `paginas.ts`. O primeiro desenho de cada tela sai igual no Node e no navegador, para o React assumir o HTML sem diferença. As leituras do dia são a exceção: chegam só no navegador, buscadas na API, e o HTML gerado traz o aviso de que estão sendo buscadas.
+O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --ssr` prepara as telas para serem desenhadas no Node; e o `gerarPaginas.mjs` grava um HTML por endereço (o início, A consagração, o Evangelho do dia, as orações, o terço, a grade, as 34 lições, a tela Sobre e a 404), cada um com o título, a descrição e o endereço que vêm do `paginas.ts`. O primeiro desenho de cada tela sai igual no Node e no navegador, para o React assumir o HTML sem diferença. O que depende do dia muda só no navegador: as leituras são buscadas na API (o HTML gerado traz o aviso de que estão sendo buscadas), e o terço troca para os mistérios de hoje.
 
 ---
 
@@ -264,7 +282,7 @@ O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --
 * **React 19** para a interface
 * **TypeScript 7** em modo estrito
 * **Vite 8** para desenvolvimento e build
-* **React Router** para as rotas (`/`, `/a-consagracao`, `/evangelho`, `/oracoes`, `/licoes`, `/licoes/:numero` e `/sobre`)
+* **React Router** para as rotas (`/`, `/a-consagracao`, `/evangelho`, `/oracoes`, `/oracoes/terco`, `/licoes`, `/licoes/:numero` e `/sobre`)
 * **[API Liturgia Diária](https://github.com/Dancrf/liturgia-diaria)** para as leituras do dia, da Liturgia Diária da CNBB
 * **Pré-renderização no build** (`react-dom/server` e `vite build --ssr`), para cada página já chegar com o texto
 * **CSS puro**, separado por componente, com variáveis de tema
@@ -297,7 +315,7 @@ http://localhost:5190
 
 ## 🚦 Estado do projeto
 
-🟡 **Em construção.** Estão prontas a página inicial, a tela A consagração, a tela Evangelho do dia, com as leituras e o Evangelho de cada dia, a tela Orações, com 10 orações, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, na lição 1, um texto de exemplo) e a tela Sobre. Os textos das lições entram conforme a apostila de papel é digitada, no lugar do exemplo. O site está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), aberto aos buscadores e às IAs, com o texto de cada página no HTML.
+🟡 **Em construção.** Estão prontas a página inicial, a tela A consagração, a tela Evangelho do dia, com as leituras e o Evangelho de cada dia, a tela Orações, com 10 orações, a tela Santo Terço, com os nove passos e os mistérios do dia, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, na lição 1, um texto de exemplo) e a tela Sobre. Os textos das lições entram conforme a apostila de papel é digitada, no lugar do exemplo. O site está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), aberto aos buscadores e às IAs, com o texto de cada página no HTML.
 
 ---
 
