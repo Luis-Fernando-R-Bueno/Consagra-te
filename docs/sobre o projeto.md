@@ -71,7 +71,8 @@ Consagra-te/
 │   │   │   ├── oracoes/        textos das orações e a lista que abre e fecha
 │   │   │   ├── evangelho/      a busca das leituras do dia na API, a leitura da resposta e os textos
 │   │   │   ├── quemSomos/      textos de Quem somos, as seções e o cartão de quem faz
-│   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, topo das telas, pular para o conteúdo e hooks de rolagem
+│   │   │   ├── naoEncontrada/  o aviso da página não encontrada
+│   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, a coroa de estrelas, topo das telas, pular para o conteúdo e hooks de rolagem
 │   │   ├── estilos/            tema e regras globais
 │   │   ├── telas/              inicio, licoes, licao, oracoes, evangelho, quemSomos e naoEncontrada
 │   │   ├── App.tsx             rotas do site
@@ -182,7 +183,7 @@ Os textos ficam em `quemSomos/quemSomosDados`.
 
 ## Página não encontrada
 
-Para qualquer endereço que não existe: o aviso `Página não encontrada.` e o link `Voltar para o início`, com o menu e o rodapé.
+Para qualquer endereço que não existe e para as lições fora de 1 a 34, com o menu e o rodapé: o `404` com a coroa de doze estrelas no lugar do zero, o aviso `Página não encontrada.`, uma frase que lembra o Menino Jesus perdido e encontrado no Templo (Lucas 2,41-50) e os botões `Voltar para o início` e `Ver as lições`.
 
 ## Rotas
 

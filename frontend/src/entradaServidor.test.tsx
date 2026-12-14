@@ -92,7 +92,7 @@ describe('desenharPagina', () => {
   })
 
   it('desenha a pagina nao encontrada para um endereco que nao existe', () => {
-    expect(desenharPagina('/404')).toContain('Página não encontrada.')
+    expect(desenharPagina('/404')).toContain('Página <em>não encontrada.</em>')
   })
 })
 

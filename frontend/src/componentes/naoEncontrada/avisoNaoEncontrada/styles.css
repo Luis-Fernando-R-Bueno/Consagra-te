@@ -1,0 +1,66 @@
+.aviso-nao-encontrada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(40px, 6vw, 72px) clamp(64px, 9vw, 112px);
+  text-align: center;
+}
+
+/* Os dois 4 e a coroa no meio, na mesma linha. Tudo acompanha o tamanho da letra. */
+.aviso-nao-encontrada__numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.06em;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(8rem, 24vw, 17rem);
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+.aviso-nao-encontrada__numero .coroa {
+  flex-shrink: 0;
+  width: 0.86em;
+  /* Desce ate o meio dos algarismos, que ficam abaixo do meio da linha. */
+  translate: 0 0.055em;
+}
+
+/* Sem a sombra da pagina inicial, que aqui escureceria o primeiro 4. */
+.aviso-nao-encontrada__numero .coroa__imagem {
+  box-shadow: none;
+}
+
+.aviso-nao-encontrada__titulo {
+  margin-top: 24px;
+}
+
+.aviso-nao-encontrada__texto {
+  margin-top: 20px;
+  max-width: 52ch;
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+  text-wrap: balance;
+}
+
+.aviso-nao-encontrada__referencia {
+  margin-top: 8px;
+  color: var(--color-marca);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.aviso-nao-encontrada__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+@media (max-width: 420px) {
+  .aviso-nao-encontrada__acoes {
+    flex-direction: column;
+    width: 100%;
+  }
+}

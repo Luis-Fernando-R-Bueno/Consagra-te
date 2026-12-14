@@ -124,6 +124,14 @@ A origem da consagração no Tratado de Montfort, a formação Consagra-te, de o
   <img src="./frontend/assets/tela-quem-somos.png" width="90%" alt="Tela Quem somos., com as seções A consagração, O Consagra-te e De onde vem o conteúdo e o cartão Quem faz">
 </p>
 
+### 🧭 Página não encontrada
+
+Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no lugar do zero, uma frase que lembra o Menino Jesus perdido e encontrado no Templo (Lucas 2,41-50) e os botões para o início e para as lições.
+
+<p align="center">
+  <img src="./frontend/assets/tela-404.png" width="90%" alt="Tela Página não encontrada., com o número 404 grande, a coroa de doze estrelas com o M no lugar do zero, a frase sobre Maria e José procurando Jesus e os botões Voltar para o início e Ver as lições">
+</p>
+
 ### 📬 Rodapé
 
 <p align="center">
@@ -201,12 +209,13 @@ Consagra-te/
 │   ├── vercel.json              comando do build, endereços sem .html e cabeçalhos de segurança
 │   └── src/
 │       ├── componentes/
-│       │   ├── apresentacao/    textos, seções, arte da coroa e hooks da página inicial
+│       │   ├── apresentacao/    textos, seções e hooks da página inicial
 │       │   ├── evangelho/       a busca das leituras do dia na API, a leitura da resposta e o texto das leituras
 │       │   ├── licoes/          títulos, subtítulos e textos das lições, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição e o O que senti
 │       │   ├── oracoes/         textos das orações e a lista que abre e fecha
 │       │   ├── quemSomos/       textos de Quem somos, as seções e o cartão de quem faz
-│       │   └── compartilhado/   layout, menu, rodapé, contatos, letras que rolam, topo das telas e hooks de rolagem
+│       │   ├── naoEncontrada/   o aviso da página não encontrada
+│       │   └── compartilhado/   layout, menu, rodapé, contatos, arte da coroa, letras que rolam, topo das telas e hooks de rolagem
 │       ├── estilos/             tema e regras globais
 │       ├── telas/               uma pasta por tela: inicio, evangelho, oracoes, licoes, licao, quemSomos e naoEncontrada
 │       ├── App.tsx              rotas do site

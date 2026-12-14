@@ -1,6 +1,6 @@
 // Gera a arte do Consagra-te a partir do M da Playfair Display seminegrito (npm run arte):
 // - a arte da abertura da pagina inicial, um SVG animado (coroa.svg) e a versao parada, para quem
-//   pede menos movimento (coroa-parada.svg), em frontend/src/componentes/apresentacao/coroaEstrelas;
+//   pede menos movimento (coroa-parada.svg), em frontend/src/componentes/compartilhado/coroaEstrelas;
 // - o icone da aba (frontend/public/favicon.svg): o M branco no circulo vermelho;
 // - os icones do celular, em PNG, para o site salvo na tela inicial (frontend/public/icones);
 // - a imagem da previa de link (frontend/public/previa.png), que aparece ao compartilhar o site.
@@ -20,8 +20,8 @@ const { Resvg } = doFrontend('@resvg/resvg-js')
 
 // Onde cada arquivo gerado fica, a partir da raiz.
 export const ARQUIVOS_DA_ARTE = {
-  coroa: 'frontend/src/componentes/apresentacao/coroaEstrelas/coroa.svg',
-  coroaParada: 'frontend/src/componentes/apresentacao/coroaEstrelas/coroa-parada.svg',
+  coroa: 'frontend/src/componentes/compartilhado/coroaEstrelas/coroa.svg',
+  coroaParada: 'frontend/src/componentes/compartilhado/coroaEstrelas/coroa-parada.svg',
   favicon: 'frontend/public/favicon.svg',
   iconeApple: 'frontend/public/icones/apple-touch-icon.png',
   icone192: 'frontend/public/icones/icone-192.png',

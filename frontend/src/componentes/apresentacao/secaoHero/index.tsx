@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
 import TextoQueRola from '../../compartilhado/textoQueRola'
-import CoroaEstrelas from '../coroaEstrelas'
+import CoroaEstrelas from '../../compartilhado/coroaEstrelas'
 import './styles.css'
 
 // Abertura da pagina inicial, no formato do bible.com: o titulo grande em serifa a esquerda (com a
