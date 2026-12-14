@@ -17,7 +17,7 @@ function QuemSomos() {
             Quem <em>somos.</em>
           </>
         }
-        texto="O site da formação Consagra-te, feito por quem também está fazendo a consagração a Nossa Senhora, para que mais pessoas possam fazê-la."
+        texto="O site da formação Consagra-te, feito por quem já se consagrou a Nossa Senhora, para que mais pessoas possam seguir o mesmo caminho."
       />
       <SecoesQuemSomos />
       <CartaoAutor />

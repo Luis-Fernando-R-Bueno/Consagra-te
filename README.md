@@ -289,7 +289,7 @@ O código é distribuído sob a licença MIT. Veja o arquivo [`LICENSE`](./LICEN
 
 ## 👨‍💻 Autor
 
-Site desenvolvido por **Luis Fernando Rodrigues Bueno**, que está fazendo a formação Consagra-te. A formação e a apostila não são de autoria dele: o site só leva o material para a internet.
+Site desenvolvido por **Luis Fernando Rodrigues Bueno**, que fez a formação Consagra-te e se consagrou a Nossa Senhora em 13 de dezembro de 2026. A formação e a apostila não são de autoria dele: o site só leva o material para a internet.
 
 <p>
   <a href="https://instagram.com/luisnanddo">

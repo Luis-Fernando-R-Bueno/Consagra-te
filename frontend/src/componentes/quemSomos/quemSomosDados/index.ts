@@ -47,5 +47,5 @@ export const AUTOR = {
   nome: 'Luis Fernando Rodrigues Bueno',
   iniciais: 'LF',
   papel: 'Fez o site do Consagra-te',
-  texto: 'Está fazendo a formação Consagra-te e transformou a apostila em site, para que ela chegue a mais pessoas.',
+  texto: 'Consagrou-se a Nossa Senhora em 13 de dezembro de 2026, pela formação Consagra-te, e transformou a apostila em site, para que ela chegue a mais pessoas.',
 }

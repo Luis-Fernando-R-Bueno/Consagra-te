@@ -24,7 +24,7 @@
 
 ## Visão geral
 
-Consagra-te é uma formação de consagração a Nossa Senhora, no caminho de São Luís Maria Grignion de Montfort. Este é o site dela: leva para a internet a apostila de papel da formação (as 34 lições e as orações), aberta a qualquer pessoa, sem cadastro. O autor do site está fazendo a formação, mas não a criou.
+Consagra-te é uma formação de consagração a Nossa Senhora, no caminho de São Luís Maria Grignion de Montfort. Este é o site dela: leva para a internet a apostila de papel da formação (as 34 lições e as orações), aberta a qualquer pessoa, sem cadastro. O autor do site fez a formação e se consagrou em 13 de dezembro de 2026, mas não a criou.
 
 O site é só frontend, sem backend nem conta, publicado na Vercel em `https://consagrate.vercel.app`. Tem a página inicial, a tela Orações (10 orações), a tela Lições (as 34 lições, com os títulos e os subtítulos da apostila), a tela de cada lição, a tela Evangelho do dia (as leituras da missa de hoje, buscadas sozinhas a cada dia) e a tela Quem somos.
 
