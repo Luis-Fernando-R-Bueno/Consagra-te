@@ -1,0 +1,37 @@
+import MisteriosTerco from '../misteriosTerco'
+import OracaoDoPasso from '../oracaoDoPasso'
+import { PASSOS_TERCO } from '../tercoDados'
+import './styles.css'
+
+// Os nove passos, um embaixo do outro: o numero, o que fazer e a oracao, que abre e fecha, para
+// rezar sem sair da tela. No passo das dezenas entram os misterios de cada dia.
+function PassosTerco() {
+  return (
+    <ol className="passos-terco">
+      {PASSOS_TERCO.map(({ id, titulo, instrucao, lista, oracoes, comMisterios }, indice) => (
+        <li key={id} id={id} className="passo-terco">
+          <span className="passo-terco__numero" aria-hidden="true">
+            {indice + 1}
+          </span>
+          <div className="passo-terco__conteudo">
+            <h2 className="passo-terco__titulo">{titulo}</h2>
+            <p className="passo-terco__instrucao">{instrucao}</p>
+            {lista && (
+              <ul className="passo-terco__lista">
+                {lista.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+            {oracoes.map((oracao) => (
+              <OracaoDoPasso key={oracao.titulo} oracao={oracao} />
+            ))}
+            {comMisterios && <MisteriosTerco />}
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+export default PassosTerco

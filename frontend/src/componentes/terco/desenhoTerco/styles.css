@@ -1,0 +1,53 @@
+.desenho-terco {
+  width: 100%;
+  height: auto;
+}
+
+.desenho-terco text {
+  dominant-baseline: central;
+  text-anchor: middle;
+}
+
+.desenho-terco__cordao {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+}
+
+/* As pequenas (Ave-Maria) em branco e as grandes (Pai-Nosso) em vermelho. */
+.desenho-terco__conta,
+.desenho-terco__cruz {
+  fill: var(--color-text);
+}
+
+.desenho-terco__conta-grande,
+.desenho-terco__medalha {
+  fill: var(--color-marca);
+}
+
+.desenho-terco__letra {
+  fill: #ffffff;
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.desenho-terco__sete {
+  fill: var(--color-marca);
+  font-family: var(--fonte-titulo);
+  font-size: 88px;
+  font-variant-numeric: lining-nums;
+  font-weight: 600;
+}
+
+.desenho-terco__numero circle {
+  fill: var(--color-surface-subtle);
+  stroke: var(--color-marca);
+  stroke-width: 1.5;
+}
+
+.desenho-terco__numero text {
+  fill: var(--color-text);
+  font-size: 15px;
+  font-weight: 700;
+}

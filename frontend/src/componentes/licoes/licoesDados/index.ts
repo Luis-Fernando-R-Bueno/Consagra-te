@@ -1,4 +1,4 @@
-import { ORACOES } from '../../oracoes/oracoesDados'
+import { oracaoPeloId } from '../../oracoes/oracoesDados'
 
 // Quantas licoes a apostila tem. As licoes entram no site aos poucos, conforme sao digitadas (ver
 // "Conteúdo da apostila" em docs/ideias.md).
@@ -252,9 +252,6 @@ export function textoDaOracao(oracao: OracaoEscrita | OracaoDoSite): OracaoEscri
   if ('titulo' in oracao) {
     return oracao
   }
-  const doSite = ORACOES.find(({ id }) => id === oracao.id)
-  if (!doSite) {
-    throw new Error(`Oracao "${oracao.id}" nao existe em ORACOES`)
-  }
-  return { titulo: doSite.titulo, paragrafos: doSite.paragrafos }
+  const { titulo, paragrafos } = oracaoPeloId(oracao.id)
+  return { titulo, paragrafos }
 }

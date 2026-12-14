@@ -30,7 +30,11 @@
   --raio-pilula: 999px;
   --raio-cartao: 24px;
   --raio-quadro: 32px;
-  --conteudo-largura: 1140px;
+  /* Larguras do conteudo: a geral (menu, inicio, licoes e rodape), a das telas de uma coluna (oracoes,
+     terco, A consagracao e Sobre) e a de leitura longa (cada licao e o Evangelho). */
+  --conteudo-largura: 1280px;
+  --coluna-largura: 960px;
+  --coluna-leitura: 840px;
   --conteudo-margem: clamp(16px, 4vw, 40px);
   --menu-altura: 68px;
 

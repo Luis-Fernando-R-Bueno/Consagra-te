@@ -72,7 +72,7 @@ export const PAGINAS: Pagina[] = [
     rota: ROTA_TERCO,
     nome: TITULOS_DAS_TELAS.terco,
     titulo: tituloDaAba(TITULOS_DAS_TELAS.terco),
-    descricao: 'Como rezar o Santo Terço, passo a passo.',
+    descricao: 'Como rezar o Santo Terço, passo a passo: o desenho do terço, as orações completas e os mistérios de cada dia da semana.',
   },
   {
     rota: ROTA_LICOES,

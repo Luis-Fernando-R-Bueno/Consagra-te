@@ -1,0 +1,60 @@
+.passos-terco {
+  padding-block: clamp(24px, 4vw, 40px) clamp(64px, 10vw, 120px);
+}
+
+.passo-terco {
+  display: grid;
+  grid-template-columns: clamp(48px, 9vw, 80px) minmax(0, 1fr);
+  padding-block: clamp(32px, 5vw, 52px);
+  /* A ancora (#passo-3) para abaixo do menu fixo. */
+  scroll-margin-top: var(--menu-altura);
+}
+
+.passo-terco + .passo-terco {
+  border-top: 1px solid var(--color-border);
+}
+
+.passo-terco__numero {
+  color: var(--color-marca);
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-variant-numeric: lining-nums;
+  font-weight: 600;
+  line-height: 0.9;
+}
+
+.passo-terco__titulo {
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.passo-terco__instrucao,
+.passo-terco__lista {
+  margin-top: 10px;
+  color: var(--color-text-muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.passo-terco__lista {
+  display: grid;
+  gap: 6px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.passo-terco__lista li::marker {
+  color: var(--color-marca);
+}
+
+/* Celular: o numero em cima do titulo, para o resto usar a largura toda. */
+@media (max-width: 560px) {
+  .passo-terco {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}

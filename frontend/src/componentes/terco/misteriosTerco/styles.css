@@ -1,0 +1,42 @@
+.misterios-terco {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.misterios-terco__grupo {
+  padding: 24px;
+  border-radius: var(--raio-cartao);
+  background: var(--color-surface-subtle);
+}
+
+.misterios-terco__dias {
+  color: var(--color-marca);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.misterios-terco__titulo {
+  margin-top: 4px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.misterios-terco__lista {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  padding-left: 22px;
+  line-height: 1.45;
+  list-style: decimal;
+}
+
+.misterios-terco__lista li::marker {
+  color: var(--color-marca);
+  font-weight: 700;
+}

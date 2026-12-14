@@ -102,3 +102,13 @@ export const ORACOES: Oracao[] = [
     ],
   },
 ]
+
+// A oracao de um id, para as licoes e o terco, que usam as oracoes do site sem copiar o texto. Um id
+// que nao existe para o build, em vez de deixar um buraco na tela.
+export function oracaoPeloId(id: string): Oracao {
+  const oracao = ORACOES.find((item) => item.id === id)
+  if (!oracao) {
+    throw new Error(`Oracao "${id}" nao existe em ORACOES`)
+  }
+  return oracao
+}

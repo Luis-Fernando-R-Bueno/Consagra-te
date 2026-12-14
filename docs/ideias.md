@@ -18,7 +18,8 @@ Só o que ainda não foi feito ou decidido. Quando um item é concluído, ele sa
 
 ## Santo Terço
 
-- **Conteúdo da tela:** ensinar a rezar o terço, passo a passo. A tela (`/oracoes/terco`) existe só com o título, à espera do direcionamento.
+- **Conferir os textos:** comparar com a apostila o oferecimento, o agradecimento e as três Ave-Marias do começo, que mudam um pouco de um lugar para outro.
+- **Mistérios do dia:** decidir se a tela destaca o grupo do dia.
 
 ## Evangelho do dia
 

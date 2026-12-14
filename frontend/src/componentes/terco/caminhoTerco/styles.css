@@ -1,0 +1,63 @@
+.caminho-terco {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 56px);
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: var(--raio-quadro);
+  background: var(--color-surface-subtle);
+}
+
+.caminho-terco__titulo {
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.caminho-terco__passos {
+  margin-top: 16px;
+}
+
+.caminho-terco__passo {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-block: 9px;
+  border-radius: 8px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.caminho-terco__passo:hover {
+  color: var(--color-marca);
+}
+
+.caminho-terco__numero {
+  flex: none;
+  width: 1ch;
+  color: var(--color-marca);
+  font-family: var(--fonte-titulo);
+  font-size: 1.375rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+@media (max-width: 680px) {
+  .caminho-terco {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .caminho-terco .desenho-terco {
+    max-width: 300px;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caminho-terco__passo {
+    transition: none;
+  }
+}

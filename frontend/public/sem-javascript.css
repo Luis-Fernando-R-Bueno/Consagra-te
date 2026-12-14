@@ -18,3 +18,8 @@
   opacity: 1 !important;
   transform: none !important;
 }
+
+/* As oracoes do terco, que abrem e fecham, ficam abertas. */
+.oracao-passo__corpo {
+  grid-template-rows: 1fr !important;
+}

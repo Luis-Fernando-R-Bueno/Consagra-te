@@ -1,0 +1,89 @@
+/* Como os cartoes da tela Oracoes, um pouco menores: fechada, na superficie mais clara; aberta, no
+   fundo da pagina, com a borda. */
+.oracao-passo {
+  margin-top: 20px;
+  border: 1px solid transparent;
+  border-radius: var(--raio-cartao);
+  background: var(--color-surface-subtle);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.oracao-passo + .oracao-passo {
+  margin-top: 12px;
+}
+
+.oracao-passo--aberta {
+  border-color: var(--color-border);
+  background: var(--color-background);
+}
+
+.oracao-passo__botao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 16px clamp(20px, 4vw, 28px);
+  border: 0;
+  border-radius: var(--raio-cartao);
+  background: transparent;
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* A seta num circulo, que gira ao abrir. */
+.oracao-passo__seta {
+  flex: none;
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--color-background);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+.oracao-passo--aberta .oracao-passo__seta {
+  background: var(--color-surface-subtle);
+  transform: rotate(180deg);
+}
+
+/* A linha da grade vai de 0fr (fechada) a 1fr (aberta), e a dobra corta o texto enquanto isso. */
+.oracao-passo__corpo {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.oracao-passo--aberta .oracao-passo__corpo {
+  grid-template-rows: 1fr;
+}
+
+.oracao-passo__dobra {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* A oracao na fonte de leitura, grande e folgada, para rezar lendo no celular. */
+.oracao-passo__texto {
+  display: grid;
+  gap: 14px;
+  padding: 4px clamp(20px, 4vw, 28px) 26px;
+  font-family: var(--fonte-leitura);
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oracao-passo,
+  .oracao-passo__seta,
+  .oracao-passo__corpo {
+    transition: none;
+  }
+}
