@@ -62,7 +62,8 @@
   top: 50%;
   right: 18px;
   color: var(--color-marca);
-  transform: translateY(-50%);
+  /* translate, e nao transform: assim o giro da lista aberta nao inverte a centralizacao. */
+  translate: 0 -50%;
   pointer-events: none;
   transition: rotate 0.2s ease;
 }

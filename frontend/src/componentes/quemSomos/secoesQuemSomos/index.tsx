@@ -1,9 +1,9 @@
 import { SECOES_QUEM_SOMOS } from '../quemSomosDados'
 import './styles.css'
 
-// As secoes de texto de Quem somos (Nossa historia e De onde vem o conteudo), numa coluna de
-// leitura, em Source Serif 4. O fecho de uma secao e a frase final, maior, em serifa italica, com
-// uma linha vermelha ao lado.
+// As secoes de texto de Quem somos (A consagracao, O Consagra-te e De onde vem o conteudo), numa
+// coluna de leitura, em Source Serif 4. O fecho de uma secao e a frase final, maior, em serifa
+// italica, com uma linha vermelha ao lado.
 function SecoesQuemSomos() {
   return (
     <>

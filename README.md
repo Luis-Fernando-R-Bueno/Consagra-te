@@ -10,7 +10,7 @@
 
 <p align="center">
   A apostila da formação Consagra-te, de consagração a Nossa Senhora no caminho de São Luís Maria Grignion de Montfort,
-  levada para a internet: as lições, as orações e as curiosidades, com as leituras e o Evangelho de cada dia,<br>
+  levada para a internet: as lições e as orações, com as leituras e o Evangelho de cada dia,<br>
   gratuitas, abertas a todos e no celular.
 </p>
 
@@ -43,7 +43,7 @@
 
 ## 💡 Por que o Consagra-te existe
 
-O **Consagra-te** é uma formação de consagração a Nossa Senhora que segue o **Tratado da Verdadeira Devoção à Santíssima Virgem**, de São Luís Maria Grignion de Montfort. A preparação é guiada por uma apostila com **34 lições**, além de orações e curiosidades, que acompanham cada dia do caminho.
+O **Consagra-te** é uma formação de consagração a Nossa Senhora que segue o **Tratado da Verdadeira Devoção à Santíssima Virgem**, de São Luís Maria Grignion de Montfort. A preparação é guiada por uma apostila com **34 lições**, além de orações, que acompanham cada dia do caminho.
 
 A apostila é **de papel**: para seguir as lições, é preciso tê-la em mãos. Este site leva a apostila para a internet, para que qualquer pessoa, em qualquer lugar, possa se preparar e se consagrar pelo celular.
 
@@ -121,7 +121,7 @@ A caixa do topo abre a lista das 34 lições fixa no centro da tela, por cima da
 A origem da consagração no Tratado de Montfort, a formação Consagra-te, de onde vem o conteúdo e quem faz o site, com os contatos. Fica no `Saiba mais` do rodapé.
 
 <p align="center">
-  <img src="./frontend/assets/tela-quem-somos.png" width="90%" alt="Tela Quem somos., com Nossa história, De onde vem o conteúdo e o cartão Quem faz">
+  <img src="./frontend/assets/tela-quem-somos.png" width="90%" alt="Tela Quem somos., com as seções A consagração, O Consagra-te e De onde vem o conteúdo e o cartão Quem faz">
 </p>
 
 ### 📬 Rodapé
@@ -196,7 +196,7 @@ Consagra-te/
 │
 ├── frontend/
 │   ├── assets/                  imagens deste README
-│   ├── public/                  ícone da aba e o CSS de quem abre o site sem JavaScript
+│   ├── public/                  ícones da aba e do celular, a imagem da prévia do link, o manifesto e o CSS de quem abre o site sem JavaScript
 │   ├── gerarPaginas.mjs         fim do build: o HTML de cada página, o sitemap.xml, o robots.txt e o llms.txt
 │   ├── vercel.json              comando do build, endereços sem .html e cabeçalhos de segurança
 │   └── src/
@@ -218,7 +218,7 @@ Consagra-te/
 ├── scripts/
 │   ├── dev.mjs                  acerta o computador e sobe o site (npm run dev)
 │   ├── preparar.mjs             o acerto: git, versão do Node e dependências (npm run preparar)
-│   └── gerar-arte.mjs           a coroa da página inicial e o ícone da aba, a partir do M da fonte (npm run arte)
+│   └── gerar-arte.mjs           a coroa da página inicial, os ícones e a imagem da prévia do link, a partir das fontes do site (npm run arte)
 └── package.json                 scripts da raiz (dev, preparar, arte, build, lint, typecheck, test)
 ```
 

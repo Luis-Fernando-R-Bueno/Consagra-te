@@ -1,37 +1,45 @@
 // Gera a arte do Consagra-te a partir do M da Playfair Display seminegrito (npm run arte):
 // - a arte da abertura da pagina inicial, um SVG animado (coroa.svg) e a versao parada, para quem
 //   pede menos movimento (coroa-parada.svg), em frontend/src/componentes/apresentacao/coroaEstrelas;
-// - o icone da aba (frontend/public/favicon.svg): o M branco no circulo vermelho.
+// - o icone da aba (frontend/public/favicon.svg): o M branco no circulo vermelho;
+// - os icones do celular, em PNG, para o site salvo na tela inicial (frontend/public/icones);
+// - a imagem da previa de link (frontend/public/previa.png), que aparece ao compartilhar o site.
 // O M vira caminho (o contorno da letra), porque a fonte da web nao carrega dentro de uma imagem nem
 // no icone da aba. As animacoes sao do proprio SVG (SMIL), sem <style> nem script, para valerem
-// dentro de <img> e com a politica de conteudo do site. A fonte e o leitor dela (opentype.js) ficam
-// nas dependencias de desenvolvimento do frontend.
+// dentro de <img> e com a politica de conteudo do site. A fonte, o leitor dela (opentype.js) e o que
+// passa o SVG para PNG (resvg) ficam nas dependencias de desenvolvimento do frontend.
 import { createRequire } from 'node:module'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const caminho = (relativo) => fileURLToPath(new URL(`../${relativo}`, import.meta.url))
 const doFrontend = createRequire(caminho('frontend/package.json'))
 const opentype = doFrontend('opentype.js')
+const { Resvg } = doFrontend('@resvg/resvg-js')
 
 // Onde cada arquivo gerado fica, a partir da raiz.
 export const ARQUIVOS_DA_ARTE = {
   coroa: 'frontend/src/componentes/apresentacao/coroaEstrelas/coroa.svg',
   coroaParada: 'frontend/src/componentes/apresentacao/coroaEstrelas/coroa-parada.svg',
   favicon: 'frontend/public/favicon.svg',
+  iconeApple: 'frontend/public/icones/apple-touch-icon.png',
+  icone192: 'frontend/public/icones/icone-192.png',
+  icone512: 'frontend/public/icones/icone-512.png',
+  iconeMascara: 'frontend/public/icones/icone-mascara-512.png',
+  previa: 'frontend/public/previa.png',
 }
 
 const T = 460
 const C = T / 2
 const f = (n) => Math.round(n * 100) / 100
 
-// O glifo do M na Playfair Display 600.
-function glifoDoM() {
+// A Playfair Display 600, normal ou italica.
+function lerFonte(estilo) {
   const buffer = readFileSync(
-    caminho('frontend/node_modules/@fontsource/playfair-display/files/playfair-display-latin-600-normal.woff'),
+    caminho(`frontend/node_modules/@fontsource/playfair-display/files/playfair-display-latin-600-${estilo}.woff`),
   )
-  const fonte = opentype.parse(buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength))
-  return fonte.charToGlyph('M')
+  return opentype.parse(buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength))
 }
 
 // O caminho do M centralizado em (centro, centro), um pouco abaixo do centro, onde o olho ve o meio.
@@ -187,20 +195,81 @@ function favicon(caminhoM) {
 `
 }
 
-// Os tres arquivos, pelo nome de ARQUIVOS_DA_ARTE.
+// O icone que o proprio celular recorta (no iPhone, em quadrado de cantos redondos; no Android, na
+// forma de cada aparelho): o vermelho vai ate a borda, e o M fica menor, na area que nunca e cortada.
+function iconeCheio(caminhoM) {
+  return favicon(caminhoM)
+    .replace('<circle cx="32" cy="32" r="32"', '<rect width="64" height="64"')
+    .replace('r="75%"', 'r="105%"')
+}
+
+// A imagem da previa de link (1200 x 630, o tamanho das previas grandes do WhatsApp e das redes): o
+// nome do site e o titulo da abertura a esquerda e a coroa parada a direita, como na pagina inicial.
+export const LARGURA_DA_PREVIA = 1200
+export const ALTURA_DA_PREVIA = 630
+
+// Um texto em caminho, letra por letra: o opentype.js nao le todas as regras da Playfair ao montar a
+// palavra inteira, e o toPathData dele grava NaN em alguns numeros muito pequenos (por isso, os
+// comandos sao escritos aqui). Devolve tambem onde o texto acaba, para o proximo continuar.
+function textoEmCaminho(fonte, conteudo, x, y, tamanho, cor) {
+  let fim = x
+  let d = ''
+  for (const letra of conteudo) {
+    const glifo = fonte.charToGlyph(letra)
+    for (const { type, x1, y1, x2, y2, x: px, y: py } of glifo.getPath(fim, y, tamanho).commands) {
+      d += type + [x1, y1, x2, y2, px, py].filter((n) => n !== undefined).map(f).join(' ')
+    }
+    fim += (glifo.advanceWidth * tamanho) / fonte.unitsPerEm
+  }
+  return { svg: `<path d="${d}" fill="${cor}"/>`, fim }
+}
+
+function previa(normal, italica, coroaParada) {
+  const nome = 46
+  const titulo = 108
+  const arte = 470
+  const x = 84
+  const consagra = textoEmCaminho(italica, 'Consagra', x, 190, nome, '#ffffff')
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGURA_DA_PREVIA}" height="${ALTURA_DA_PREVIA}" viewBox="0 0 ${LARGURA_DA_PREVIA} ${ALTURA_DA_PREVIA}">
+  <rect width="100%" height="100%" fill="#121212"/>
+  ${consagra.svg}
+  ${textoEmCaminho(italica, '-te', consagra.fim, 190, nome, '#f04c59').svg}
+  ${textoEmCaminho(normal, 'A Jesus,', x, 332, titulo, '#ffffff').svg}
+  ${textoEmCaminho(italica, 'por Maria.', x, 456, titulo, '#f04c59').svg}
+  ${coroaParada.replace(/<svg[^>]*>/, `<svg x="${LARGURA_DA_PREVIA - arte - 70}" y="${(ALTURA_DA_PREVIA - arte) / 2}" width="${arte}" height="${arte}" viewBox="0 0 ${T} ${T}">`)}
+</svg>
+`
+}
+
+function paraPng(svg, largura) {
+  return Buffer.from(new Resvg(svg, { fitTo: { mode: 'width', value: largura } }).render().asPng())
+}
+
+// Todos os arquivos, pelo nome de ARQUIVOS_DA_ARTE: os SVGs em texto e os PNGs em bytes.
 export function gerarArte() {
-  const glifo = glifoDoM()
+  const normal = lerFonte('normal')
+  const glifo = normal.charToGlyph('M')
   const mDaCoroa = caminhoDoM(glifo, 156, C, 4)
+  const coroaParada = coroa(false, mDaCoroa)
+  const doSite = favicon(caminhoDoM(glifo, 42, 32, 0.8))
+  const cheio = iconeCheio(caminhoDoM(glifo, 38, 32, 0.8))
   return {
     coroa: coroa(true, mDaCoroa),
-    coroaParada: coroa(false, mDaCoroa),
-    favicon: favicon(caminhoDoM(glifo, 42, 32, 0.8)),
+    coroaParada,
+    favicon: doSite,
+    iconeApple: paraPng(cheio, 180),
+    icone192: paraPng(doSite, 192),
+    icone512: paraPng(doSite, 512),
+    iconeMascara: paraPng(cheio, 512),
+    previa: paraPng(previa(normal, lerFonte('italic'), coroaParada), LARGURA_DA_PREVIA),
   }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arte = gerarArte()
   for (const [nome, relativo] of Object.entries(ARQUIVOS_DA_ARTE)) {
+    mkdirSync(dirname(caminho(relativo)), { recursive: true })
     writeFileSync(caminho(relativo), arte[nome])
     console.log(`${relativo} (${(arte[nome].length / 1024).toFixed(1)} kB)`)
   }

@@ -24,7 +24,7 @@
 
 ## Visão geral
 
-Consagra-te é uma formação de consagração a Nossa Senhora, no caminho de São Luís Maria Grignion de Montfort. Este é o site dela: leva para a internet a apostila de papel da formação (as 34 lições, as orações e as curiosidades), aberta a qualquer pessoa, sem cadastro. O autor do site está fazendo a formação, mas não a criou.
+Consagra-te é uma formação de consagração a Nossa Senhora, no caminho de São Luís Maria Grignion de Montfort. Este é o site dela: leva para a internet a apostila de papel da formação (as 34 lições e as orações), aberta a qualquer pessoa, sem cadastro. O autor do site está fazendo a formação, mas não a criou.
 
 O site é só frontend, sem backend nem conta, publicado na Vercel em `https://consagrate.vercel.app`. Tem a página inicial, a tela Orações (10 orações), a tela Lições (as 34 lições, com os títulos e os subtítulos da apostila), a tela de cada lição, a tela Evangelho do dia (as leituras da missa de hoje, buscadas sozinhas a cada dia) e a tela Quem somos.
 
@@ -32,11 +32,11 @@ As lições entram no site conforme a apostila é digitada. Hoje só a lição 1
 
 ## Problema e objetivo
 
-A consagração é feita com uma apostila impressa: para começar, a pessoa precisa conseguir a apostila e, para seguir, tê-la à mão todos os dias. Isso limita quantas pessoas chegam a fazer a consagração e dificulta acompanhar em que lição se está.
+A consagração é feita com uma apostila impressa: para começar, a pessoa precisa conseguir a apostila e, para seguir, tê-la à mão todos os dias. Isso limita quantas pessoas chegam a fazer a consagração.
 
 O site existe para:
 
-- publicar as 34 lições, as orações e as curiosidades da apostila, de forma pública;
+- publicar as 34 lições e as orações da apostila, de forma pública;
 - facilitar o acesso pelo celular, onde a pessoa estiver;
 - ajudar a pessoa a seguir o processo lição por lição;
 - levar a consagração a mais pessoas, com links fáceis de compartilhar.
@@ -63,7 +63,7 @@ Consagra-te/
 ├── docs/                       sobre o projeto e ideias
 ├── frontend/
 │   ├── assets/                 imagens do README da raiz (capturas das telas)
-│   ├── public/                 favicon.svg e sem-javascript.css (só sem JavaScript)
+│   ├── public/                 favicon.svg, os ícones do celular, o manifesto, a imagem da prévia de link e sem-javascript.css (só sem JavaScript)
 │   ├── src/
 │   │   ├── componentes/
 │   │   │   ├── apresentacao/   dados, seções e o aparecer em sequência da página inicial
@@ -173,8 +173,9 @@ Os campos usados são `data`, `liturgia` e `leituras` (`primeiraLeitura`, `salmo
 
 Aberta pelo `Quem somos` do rodapé (`/quem-somos`):
 
-- `Nossa história`: a origem da consagração no Tratado da Verdadeira Devoção, de Montfort, e o Consagra-te como uma formação que segue esse caminho, com o site levando a apostila de papel para a internet;
-- `De onde vem o conteúdo`: as lições e as curiosidades vêm da apostila da formação, as orações são as tradicionais da Igreja, e o convite para mandar correções pelos contatos;
+- `A consagração`: a origem dela no Tratado da Verdadeira Devoção, de Montfort, e a preparação de 33 dias;
+- `O Consagra-te`: a formação que segue esse caminho e o site, que leva a apostila de papel para a internet;
+- `De onde vem o conteúdo`: as lições vêm da apostila da formação, as orações são as tradicionais da Igreja, as leituras do dia vêm da Liturgia Diária da CNBB, e o convite para mandar correções pelos contatos;
 - `Quem faz`: o cartão do autor do site, com os contatos.
 
 Os textos ficam em `quemSomos/quemSomosDados`.
@@ -209,6 +210,8 @@ O `npm run build` gera, em `frontend/dist`, um HTML por endereço, já com o con
 
 No navegador, o `main.tsx` assume o HTML pronto quando ele é do endereço aberto (`data-rota` no `#root`); na 404 e com âncora (`/oracoes#ave-maria`), desenha a tela de novo. Sem JavaScript, o texto aparece inteiro.
 
+Ao compartilhar um link, a prévia mostra o título e a descrição da página e a imagem `previa.png`, igual em todas. No celular, o site pode ser salvo na tela inicial, com o ícone do `M`, e abre em tela própria, sem a barra do navegador (`manifest.webmanifest` e `apple-touch-icon`). As imagens saem do `npm run arte`.
+
 O `frontend/vercel.json` fixa o comando do build, serve cada página sem o `.html` e sem a barra no fim, deixa a Vercel servir a `404.html` para o que não existe e põe os cabeçalhos de segurança (política de conteúdo, sem abrir em moldura e sem câmera, microfone ou localização). As fontes e os ícones vêm do próprio site; o único endereço de fora liberado é o da API das leituras do dia (`https://liturgia.up.railway.app`, em `connect-src`).
 
 ## Execução local
@@ -223,7 +226,8 @@ npm run dev
 # Só o acerto, sem subir nada
 npm run preparar
 
-# Gera de novo a arte (a coroa da página inicial e o ícone da aba), depois de mudar o gerador
+# Gera de novo a arte (a coroa da página inicial, os ícones e a prévia de link), depois de mudar o
+# gerador
 npm run arte
 
 # O site como vai para a Vercel, com as páginas geradas, em frontend/dist; e ele aberto em
@@ -251,5 +255,5 @@ npm run build
 
 - **Frontend:** o menu e o título da aba; os dados das orações e das lições (ids, ordem, títulos e as orações apontadas pelo id); a lista das orações e a âncora; a grade e a tela de cada lição (o texto, o quadro `Medite`, a troca de lição e o `O que senti` guardado por lição); as leituras do dia (a data em Brasília, a leitura da resposta da API, os versículos e as estrofes, o aviso enquanto busca, o erro com o `Tentar de novo` e as leituras já buscadas); Quem somos, o rodapé e a página não encontrada.
 - **Páginas geradas no build:** a lista das 39 páginas, o HTML montado de cada uma, o sitemap, o `robots.txt` e o `llms.txt`, e o React assumindo o HTML gerado sem nenhuma diferença.
-- **Scripts:** a versão do Node, a quebra de linha do `package-lock`, o aviso do git e a arte.
+- **Scripts:** a versão do Node, a quebra de linha do `package-lock`, o aviso do git e a arte (os arquivos iguais aos do gerador e o tamanho dos ícones e da prévia).
 - A página inicial (rolagem suave, animações e a arte) é conferida no navegador.
