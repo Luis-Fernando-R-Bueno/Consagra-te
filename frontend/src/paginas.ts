@@ -12,6 +12,7 @@ import {
 import { LICOES, TOTAL_LICOES } from './componentes/licoes/licoesDados'
 import { ORACOES } from './componentes/oracoes/oracoesDados'
 import {
+  ROTA_CONSAGRACAO,
   ROTA_EVANGELHO,
   ROTA_INICIO,
   ROTA_LICOES,
@@ -42,10 +43,17 @@ function descricaoDaLicao(numero: number, titulo: string, subtitulo?: string): s
 
 const NOMES_DAS_ORACOES = ORACOES.map(({ titulo }) => titulo)
 
-// Todas as paginas do site, na ordem do menu: o inicio, o Evangelho do dia, as oracoes, as licoes (a
+// Todas as paginas do site, na ordem dos menus: o inicio, A consagracao, o Evangelho do dia, as oracoes, as licoes (a
 // grade e cada uma) e Quem somos.
 export const PAGINAS: Pagina[] = [
   { rota: ROTA_INICIO, nome: 'Início', titulo: tituloDaAba(), descricao: DESCRICAO_DO_SITE },
+  {
+    rota: ROTA_CONSAGRACAO,
+    nome: TITULOS_DAS_TELAS.consagracao,
+    titulo: tituloDaAba(TITULOS_DAS_TELAS.consagracao),
+    descricao:
+      'A história da consagração a Nossa Senhora, no Tratado de São Luís Maria Grignion de Montfort, por que ir a Jesus por Maria e como é a preparação.',
+  },
   {
     rota: ROTA_EVANGELHO,
     nome: TITULOS_DAS_TELAS.evangelho,
@@ -75,7 +83,7 @@ export const PAGINAS: Pagina[] = [
     rota: ROTA_QUEM_SOMOS,
     nome: TITULOS_DAS_TELAS.quemSomos,
     titulo: tituloDaAba(TITULOS_DAS_TELAS.quemSomos),
-    descricao: 'A origem da consagração a Nossa Senhora, a formação Consagra-te, de onde vem o conteúdo e quem faz o site.',
+    descricao: 'O site da formação Consagra-te, de consagração a Nossa Senhora: de onde vem o conteúdo e quem faz.',
   },
 ]
 

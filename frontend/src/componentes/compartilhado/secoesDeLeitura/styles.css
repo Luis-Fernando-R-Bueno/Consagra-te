@@ -1,8 +1,17 @@
-.secao-quem-somos {
+/* Coluna de leitura da tela inteira, como a das oracoes. A primeira secao fica mais perto do topo. */
+.pagina-leitura {
+  max-width: calc(820px + 2 * var(--conteudo-margem));
+}
+
+.pagina-leitura .cabecalho-tela + .secao-leitura {
+  margin-top: clamp(16px, 3vw, 32px);
+}
+
+.secao-leitura {
   margin-top: clamp(48px, 7vw, 80px);
 }
 
-.secao-quem-somos__texto {
+.secao-leitura__texto {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -15,7 +24,7 @@
 }
 
 /* A frase final da secao, em destaque. */
-.secao-quem-somos__fecho {
+.secao-leitura__fecho {
   margin-top: 8px;
   padding-left: 20px;
   border-left: 3px solid var(--color-marca);

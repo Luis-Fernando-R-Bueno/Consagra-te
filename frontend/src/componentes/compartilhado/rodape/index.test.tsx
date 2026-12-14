@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { ROTA_EVANGELHO, ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES, ROTA_QUEM_SOMOS } from '../../../rotas'
+import { ROTA_CONSAGRACAO, ROTA_EVANGELHO, ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES, ROTA_QUEM_SOMOS } from '../../../rotas'
 import { EMAIL_CONTATO } from '../contatos'
 import Rodape from '.'
 
 describe('Rodape', () => {
-  it('tem o Explorar com as telas do menu e o Saiba mais com o Quem somos', () => {
+  it('tem o Explorar com a parte de dentro e o Saiba mais com a apresentacao e o Quem somos', () => {
     render(
       <MemoryRouter>
         <Rodape />
@@ -19,6 +19,7 @@ describe('Rodape', () => {
     expect(screen.getByRole('link', { name: 'Orações' })).toHaveAttribute('href', ROTA_ORACOES)
     expect(screen.getByRole('link', { name: 'Evangelho' })).toHaveAttribute('href', ROTA_EVANGELHO)
     expect(screen.getByRole('heading', { name: 'Saiba mais' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'A consagração' })).toHaveAttribute('href', ROTA_CONSAGRACAO)
     expect(screen.getByRole('link', { name: 'Quem somos' })).toHaveAttribute('href', ROTA_QUEM_SOMOS)
   })
 

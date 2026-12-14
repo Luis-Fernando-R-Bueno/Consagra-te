@@ -1,6 +1,8 @@
 // Caminhos das rotas do site. Ficam aqui (e nao no App.tsx) porque o App, o menu, o rodape e as
 // telas importam os mesmos caminhos, como no Divulga.
 export const ROTA_INICIO = '/'
+// A historia e o sentido da consagracao, na parte de apresentacao, como o inicio.
+export const ROTA_CONSAGRACAO = '/a-consagracao'
 // As 34 licoes da apostila: a lista em /licoes e cada licao em /licoes/1, /licoes/2...
 export const ROTA_LICOES = '/licoes'
 export const ROTA_LICAO = '/licoes/:numero'

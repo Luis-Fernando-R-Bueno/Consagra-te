@@ -1,6 +1,6 @@
 .secao-conteudos__cartoes {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-top: clamp(32px, 5vw, 56px);
 }
@@ -26,9 +26,9 @@
   transform: translateY(-6px);
 }
 
-/* O numero grande em serifa, no vermelho do destaque. Com os algarismos alinhados (a Playfair usa,
+/* O numero (ou o Hoje) grande em serifa, no vermelho do destaque. Com os algarismos alinhados (a Playfair usa,
    por padrao, os "de texto", que descem abaixo da linha, e o 34 ficava mais baixo que o 8). */
-.secao-conteudos__numero {
+.secao-conteudos__destaque {
   align-self: flex-start;
   color: var(--cor-destaque);
   font-variant-numeric: lining-nums;

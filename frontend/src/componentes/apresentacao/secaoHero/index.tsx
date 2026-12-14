@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
+import { ROTA_CONSAGRACAO } from '../../../rotas'
+import { BOTAO_COMECAR } from '../../compartilhado/marcacaoMenu'
 import TextoQueRola from '../../compartilhado/textoQueRola'
 import CoroaEstrelas from '../../compartilhado/coroaEstrelas'
 import './styles.css'
@@ -15,17 +16,17 @@ function SecaoHero() {
           A Jesus, <em>por Maria.</em>
         </h1>
         <p className="secao-hero__descricao">
-          As lições e as orações da consagração a Nossa Senhora, num só lugar. Gratuito, aberto a todos e no seu
-          celular.
+          O Evangelho do dia, as orações e as lições da consagração a Nossa Senhora, num só lugar. Gratuito, aberto a
+          todos e no seu celular.
         </p>
         {/* As letras dos dois botoes rolam no hover, como nos do topo do Divulga
             (compartilhado/textoQueRola). */}
         <div className="secao-hero__acoes">
-          <Link to={ROTA_LICOES} className="botao botao--primario">
-            <TextoQueRola texto="Ver as lições" />
+          <Link to={BOTAO_COMECAR.destino} className="botao botao--primario">
+            <TextoQueRola texto={BOTAO_COMECAR.rotulo} />
           </Link>
-          <Link to={ROTA_ORACOES} className="botao botao--secundario">
-            <TextoQueRola texto="Rezar as orações" />
+          <Link to={ROTA_CONSAGRACAO} className="botao botao--secundario">
+            <TextoQueRola texto="Conhecer a consagração" />
           </Link>
         </div>
       </div>

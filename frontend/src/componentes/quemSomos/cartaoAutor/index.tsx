@@ -6,7 +6,7 @@ import './styles.css'
 // e os contatos (Instagram e e-mail) em pilulas.
 function CartaoAutor() {
   return (
-    <section className="secao-quem-somos" aria-labelledby="cartao-autor-titulo">
+    <section className="secao-leitura" aria-labelledby="cartao-autor-titulo">
       <h2 className="titulo-secao" id="cartao-autor-titulo">
         Quem faz
       </h2>

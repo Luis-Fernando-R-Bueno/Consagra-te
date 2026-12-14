@@ -21,6 +21,10 @@ Só o que ainda não foi feito ou decidido. Quando um item é concluído, ele sa
 - **Direitos do texto:** confirmar com a CNBB se citar a fonte com o link basta para mostrar o texto inteiro da liturgia.
 - **Alternativa à API:** ter outra fonte das leituras para quando a API sair do ar. Fica para um futuro distante: o site segue com a API atual.
 
+## A consagração
+
+- A tela tem, por enquanto, só a história, o sentido e a preparação. Decidir o que mais entra nela.
+
 ## Quem somos
 
 - Pôr a fonte e os créditos da apostila, depois de resolver os direitos sobre o texto.

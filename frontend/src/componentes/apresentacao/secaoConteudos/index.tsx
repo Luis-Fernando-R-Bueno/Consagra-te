@@ -7,8 +7,8 @@ import './styles.css'
 
 const ATRASO_ENTRE_CARTOES_MS = 120
 
-// Secao "No site": o que o site reune (licoes e oracoes), em dois cartoes grandes (fundo cinza e
-// numero vermelho, .cor-cartao) que levam a tela de cada um e sobem um pouco no hover.
+// Secao "No site": o que o site reune (Evangelho, oracoes e licoes), em tres cartoes grandes (fundo
+// cinza e destaque vermelho, .cor-cartao) que levam a tela de cada um e sobem um pouco no hover.
 function SecaoConteudos() {
   return (
     <section className="conteudo secao-conteudos" id="no-site" aria-labelledby="secao-conteudos-titulo">
@@ -27,7 +27,7 @@ function SecaoConteudos() {
 }
 
 function CartaoConteudo({ conteudo, ordem }: { conteudo: ConteudoSite; ordem: number }) {
-  const { titulo, texto, numero, destino } = conteudo
+  const { titulo, texto, destaque, destino } = conteudo
   const { referencia, visivel } = useRevelarAoRolar<HTMLLIElement>()
 
   return (
@@ -37,7 +37,7 @@ function CartaoConteudo({ conteudo, ordem }: { conteudo: ConteudoSite; ordem: nu
       style={{ '--atraso': `${ordem * ATRASO_ENTRE_CARTOES_MS}ms` } as CSSProperties}
     >
       <Link to={destino} className="secao-conteudos__cartao">
-        <span className="secao-conteudos__numero">{numero}</span>
+        <span className="secao-conteudos__destaque">{destaque}</span>
         <span className="secao-conteudos__titulo">{titulo}</span>
         <span className="secao-conteudos__texto">{texto}</span>
       </Link>

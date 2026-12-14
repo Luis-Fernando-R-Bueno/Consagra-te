@@ -36,7 +36,7 @@
 ---
 
 <p align="center">
-  <img src="./frontend/assets/tela-inicio.png" width="100%" alt="Página inicial do Consagra-te no tema escuro, com o título A Jesus, por Maria., os botões Ver as lições e Rezar as orações e a arte do M num círculo vermelho, com a aura vermelha e a coroa de doze estrelas">
+  <img src="./frontend/assets/tela-inicio.png" width="100%" alt="Página inicial do Consagra-te no tema escuro, com o título A Jesus, por Maria., os botões Começar e Conhecer a consagração e a arte do M num círculo vermelho, com a aura vermelha e a coroa de doze estrelas">
 </p>
 
 ---
@@ -61,13 +61,22 @@ O site **não cria a formação nem muda o conteúdo dela**: só leva o mesmo ma
 
 Para ver o site funcionando, acesse [consagrate.vercel.app](https://consagrate.vercel.app/).
 
+O site tem duas partes, as duas abertas a todos e sem login, cada uma com o próprio menu:
+
+| | Parte | Telas |
+|:---:|---|---|
+| 🌹 | **Apresentação** | Início, A consagração e, no rodapé, Quem somos |
+| 🙏 | **Para ler e rezar** | Evangelho do dia, Orações e Lições |
+
+O botão `Começar` leva da apresentação para a parte de dentro, e o ícone da casa volta ao início.
+
 ### 🏠 Página inicial
 
 Longa e de apresentação: a abertura com a arte da coroa de doze estrelas (Ap 12,1), os três passos da consagração, o que o site reúne, a frase de Maria em Caná e o convite para começar pelas orações.
 
 <p align="center">
   <img src="./frontend/assets/tela-caminho.png" width="49%" alt="Seção Um caminho de preparação, passo a passo, com os cartões 1. Ler, 2. Meditar e 3. Rezar, no fundo cinza e com o ícone num círculo vermelho">
-  <img src="./frontend/assets/tela-no-site.png" width="49%" alt="Seção Tudo da consagração, num só lugar, com os cartões 34 Lições e 10 Orações">
+  <img src="./frontend/assets/tela-no-site.png" width="49%" alt="Seção Tudo da consagração, num só lugar, com os cartões Evangelho do dia, 10 Orações e 34 Lições">
 </p>
 
 <p align="center">
@@ -75,16 +84,24 @@ Longa e de apresentação: a abertura com a arte da coroa de doze estrelas (Ap 1
   <img src="./frontend/assets/tela-chamada.png" width="49%" alt="Quadro Comece hoje, pela oração., com o botão branco Ir para as orações">
 </p>
 
+### 👑 A consagração
+
+A história da consagração no Tratado de Montfort, por que ir a Jesus por Maria e como é a preparação.
+
+<p align="center">
+  <img src="./frontend/assets/tela-consagracao.png" width="90%" alt="Tela A consagração., com as seções A história, Por que por Maria e A preparação e, no menu, o botão branco Começar">
+</p>
+
 ### ✝️ Evangelho do dia
 
 As leituras da missa de hoje, na ordem da missa: a primeira leitura, o salmo responsorial (com o refrão em destaque), a segunda leitura, nos domingos e nas solenidades, e o Evangelho. Os textos vêm da Liturgia Diária da CNBB, pela [API Liturgia Diária](https://github.com/Dancrf/liturgia-diaria): o navegador busca as leituras do dia ao abrir a tela, então elas mudam sozinhas todo dia, sem atualizar o site. Os números dos versículos ficam pequenos e em vermelho, e, se a API não responder, a tela mostra um aviso, o link da CNBB e o botão `Tentar de novo`.
 
 <p align="center">
-  <img src="./frontend/assets/tela-evangelho.png" width="90%" alt="Tela Evangelho do dia., com o ícone de calendário e o dia 11 de dezembro de 2026, 6ª feira da 2ª Semana do Advento, a primeira leitura direto na página, com o título grande Leitura do livro do profeta Isaías e os números dos versículos em vermelho, e o começo do quadro do salmo">
+  <img src="./frontend/assets/tela-evangelho.png" width="90%" alt="Tela Evangelho do dia., com o ícone de calendário e o dia 14 de dezembro de 2026, São João da Cruz, e a primeira leitura direto na página, com o título grande Leitura do livro dos Números e os números dos versículos em vermelho">
 </p>
 
 <p align="center">
-  <img src="./frontend/assets/tela-evangelho-salmo.png" width="90%" alt="Quadro do salmo responsorial, Sl 1, com o refrão Senhor, quem vos seguir terá a luz da vida. em serifa itálica, depois do R. em vermelho, e as estrofes com uma linha cinza ao lado">
+  <img src="./frontend/assets/tela-evangelho-salmo.png" width="90%" alt="Quadro do salmo responsorial, Sl 24(25), com o refrão Fazei-me conhecer a vossa estrada, ó Senhor! em serifa itálica, depois do R. em vermelho, e as estrofes com uma linha cinza ao lado">
 </p>
 
 ### 🙏 Orações
@@ -116,12 +133,12 @@ A caixa do topo abre a lista das 34 lições fixa no centro da tela, por cima da
   <img src="./frontend/assets/tela-licao-lista.png" width="90%" alt="Lista da caixa de troca de lição aberta no centro da tela, por cima da página escurecida, com as lições em linhas e a lição 8, A devoção à Virgem Maria é mais necessária nesses tempos — Capítulo I, em branco, com uma bolinha vermelha no fim">
 </p>
 
-### 🌹 Quem somos
+### 👤 Quem somos
 
-A origem da consagração no Tratado de Montfort, a formação Consagra-te, de onde vem o conteúdo e quem faz o site, com os contatos. Fica no `Saiba mais` do rodapé.
+O que é o site, de onde vem o conteúdo e quem faz, com os contatos. Fica no `Saiba mais` do rodapé.
 
 <p align="center">
-  <img src="./frontend/assets/tela-quem-somos.png" width="90%" alt="Tela Quem somos., com as seções A consagração, O Consagra-te e De onde vem o conteúdo e o cartão Quem faz">
+  <img src="./frontend/assets/tela-quem-somos.png" width="90%" alt="Tela Quem somos., com as seções O site e De onde vem o conteúdo e o cartão Quem faz">
 </p>
 
 ### 🧭 Página não encontrada
@@ -141,7 +158,7 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
 ### 📱 No celular
 
 <p align="center">
-  <img src="./frontend/assets/celular-inicio.png" width="15%" alt="Página inicial no celular, com o menu em duas linhas: o nome Consagra-te em cima e Início, Evangelho, Orações e Lições embaixo">
+  <img src="./frontend/assets/celular-inicio.png" width="15%" alt="Página inicial no celular, com o menu em duas linhas: o nome Consagra-te em cima e Início, A consagração e o botão Começar embaixo">
   &nbsp;
   <img src="./frontend/assets/celular-caminho.png" width="15%" alt="Os passos da consagração no celular">
   &nbsp;
@@ -161,7 +178,7 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
 * ✝️ **Evangelho do dia sem atualizar o site:** a primeira leitura, o salmo, a segunda leitura (nos domingos e nas solenidades) e o Evangelho de hoje, buscados ao abrir a tela na Liturgia Diária da CNBB, pelo dia no horário de Brasília, com os versículos numerados, as aclamações da missa e a fonte citada.
 * 📖 **Lições no formato da apostila:** as 34 lições com os títulos e os subtítulos do sumário, o texto com orações no meio, o quadro `Medite`, a oração da lição e o espaço para escrever o que sentiu, com a troca de lição pela caixa no topo ou pelos cartões da anterior e da próxima.
 * 📝 **O que senti guardado no aparelho:** o que a pessoa escreve em cada lição volta quando ela abre a lição de novo, sem conta e sem sair do navegador.
-* 🌹 **Quem somos** com a origem da consagração em Montfort, a formação, de onde vem o conteúdo e quem faz o site.
+* 👑 **A consagração explicada:** a história no Tratado de Montfort, o sentido de ir a Jesus por Maria e a preparação, para quem ainda não conhece.
 * ♿ **Acessível:** link para pular direto ao conteúdo, navegação por teclado, contornos de foco visíveis, o acordeão no padrão da WAI-ARIA e todas as animações desligadas para quem pede menos movimento no sistema.
 * 🔎 **Encontrado nas buscas e lido por IAs:** cada página já chega com o texto inteiro, com título, descrição e endereço próprios, então buscadores e IAs que não rodam JavaScript também leem o conteúdo. O `sitemap.xml`, o `robots.txt` e o `llms.txt` (o guia do site para IAs) saem dos mesmos dados do site. No navegador, o React assume a página que chegou, sem desenhá-la de novo, e, sem JavaScript, o texto aparece inteiro.
 * 🔒 **Sem conta e sem rastreio:** nada de login, cadastro ou cookies; as fontes são servidas pelo próprio site, sem acessar o Google; o único endereço de fora é a API das leituras do dia, e o `vercel.json` define cabeçalhos de segurança que só liberam ela.
@@ -210,14 +227,15 @@ Consagra-te/
 │   └── src/
 │       ├── componentes/
 │       │   ├── apresentacao/    textos, seções e hooks da página inicial
+│       │   ├── consagracao/     textos da tela A consagração
 │       │   ├── evangelho/       a busca das leituras do dia na API, a leitura da resposta e o texto das leituras
 │       │   ├── licoes/          títulos, subtítulos e textos das lições, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição e o O que senti
 │       │   ├── oracoes/         textos das orações e a lista que abre e fecha
-│       │   ├── quemSomos/       textos de Quem somos, as seções e o cartão de quem faz
+│       │   ├── quemSomos/       textos de Quem somos e o cartão de quem faz
 │       │   ├── naoEncontrada/   o aviso da página não encontrada
-│       │   └── compartilhado/   layout, menu, rodapé, contatos, arte da coroa, letras que rolam, topo das telas e hooks de rolagem
+│       │   └── compartilhado/   layout, menu, rodapé, contatos, arte da coroa, letras que rolam, topo das telas, seções de leitura e hooks de rolagem
 │       ├── estilos/             tema e regras globais
-│       ├── telas/               uma pasta por tela: inicio, evangelho, oracoes, licoes, licao, quemSomos e naoEncontrada
+│       ├── telas/               uma pasta por tela: inicio, consagracao, evangelho, oracoes, licoes, licao, quemSomos e naoEncontrada
 │       ├── App.tsx              rotas do site
 │       ├── entradaServidor.tsx  a tela de cada endereço desenhada em HTML, no build
 │       ├── main.tsx             fontes, CSS global e o roteador, que assume a página já pronta
@@ -231,9 +249,9 @@ Consagra-te/
 └── package.json                 scripts da raiz (dev, preparar, arte, build, lint, typecheck, test)
 ```
 
-Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (lições, orações, seções da página inicial e Quem somos) ficam em arquivos de dados tipados, separados da interface. Os títulos e os subtítulos das 34 lições ficam separados dos textos, que entram aos poucos; cada texto é uma lista de blocos (parágrafo, citação e oração), e uma oração da lição pode vir da tela Orações, pelo id. O quadro `Medite` é o mesmo em todas as lições, com as saudações escritas num lugar só.
+Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (lições, orações, seções da página inicial, A consagração e Quem somos) ficam em arquivos de dados tipados, separados da interface. Os títulos e os subtítulos das 34 lições ficam separados dos textos, que entram aos poucos; cada texto é uma lista de blocos (parágrafo, citação e oração), e uma oração da lição pode vir da tela Orações, pelo id. O quadro `Medite` é o mesmo em todas as lições, com as saudações escritas num lugar só.
 
-O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --ssr` prepara as telas para serem desenhadas no Node; e o `gerarPaginas.mjs` grava um HTML por endereço (o início, o Evangelho do dia, as orações, a grade, as 34 lições, Quem somos e a 404), cada um com o título, a descrição e o endereço que vêm do `paginas.ts`. O primeiro desenho de cada tela sai igual no Node e no navegador, para o React assumir o HTML sem diferença. As leituras do dia são a exceção: chegam só no navegador, buscadas na API, e o HTML gerado traz o aviso de que estão sendo buscadas.
+O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --ssr` prepara as telas para serem desenhadas no Node; e o `gerarPaginas.mjs` grava um HTML por endereço (o início, A consagração, o Evangelho do dia, as orações, a grade, as 34 lições, Quem somos e a 404), cada um com o título, a descrição e o endereço que vêm do `paginas.ts`. O primeiro desenho de cada tela sai igual no Node e no navegador, para o React assumir o HTML sem diferença. As leituras do dia são a exceção: chegam só no navegador, buscadas na API, e o HTML gerado traz o aviso de que estão sendo buscadas.
 
 ---
 
@@ -246,7 +264,7 @@ O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --
 * **React 19** para a interface
 * **TypeScript 7** em modo estrito
 * **Vite 8** para desenvolvimento e build
-* **React Router** para as rotas (`/`, `/evangelho`, `/oracoes`, `/licoes`, `/licoes/:numero` e `/quem-somos`)
+* **React Router** para as rotas (`/`, `/a-consagracao`, `/evangelho`, `/oracoes`, `/licoes`, `/licoes/:numero` e `/quem-somos`)
 * **[API Liturgia Diária](https://github.com/Dancrf/liturgia-diaria)** para as leituras do dia, da Liturgia Diária da CNBB
 * **Pré-renderização no build** (`react-dom/server` e `vite build --ssr`), para cada página já chegar com o texto
 * **CSS puro**, separado por componente, com variáveis de tema
@@ -279,7 +297,7 @@ http://localhost:5190
 
 ## 🚦 Estado do projeto
 
-🟡 **Em construção.** Estão prontas a página inicial, a tela Evangelho do dia, com as leituras e o Evangelho de cada dia, a tela Orações, com 10 orações, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, na lição 1, um texto de exemplo) e a tela Quem somos. Os textos das lições entram conforme a apostila de papel é digitada, no lugar do exemplo. O site está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), aberto aos buscadores e às IAs, com o texto de cada página no HTML.
+🟡 **Em construção.** Estão prontas a página inicial, a tela A consagração, a tela Evangelho do dia, com as leituras e o Evangelho de cada dia, a tela Orações, com 10 orações, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, na lição 1, um texto de exemplo) e a tela Quem somos. Os textos das lições entram conforme a apostila de papel é digitada, no lugar do exemplo. O site está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), aberto aos buscadores e às IAs, com o texto de cada página no HTML.
 
 ---
 

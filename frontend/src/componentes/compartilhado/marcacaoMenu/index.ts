@@ -1,17 +1,26 @@
-import { ROTA_EVANGELHO, ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
+import { ROTA_CONSAGRACAO, ROTA_EVANGELHO, ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
 
 export type ItemMenu = {
   rotulo: string
   destino: string
 }
 
-// Os itens do menu, na ordem: o mesmo nome aparece no rodape.
-export const ITENS_MENU: ItemMenu[] = [
+// O site tem duas partes, cada uma com o proprio menu, e nenhuma pede login: a apresentacao (o que e
+// o site e a consagracao) e a parte de dentro, para ler e rezar. Os mesmos nomes aparecem no rodape.
+export const ITENS_APRESENTACAO: ItemMenu[] = [
   { rotulo: 'Início', destino: ROTA_INICIO },
+  { rotulo: 'A consagração', destino: ROTA_CONSAGRACAO },
+]
+
+export const ITENS_DE_DENTRO: ItemMenu[] = [
   { rotulo: 'Evangelho', destino: ROTA_EVANGELHO },
   { rotulo: 'Orações', destino: ROTA_ORACOES },
   { rotulo: 'Lições', destino: ROTA_LICOES },
 ]
+
+// O botao que leva da apresentacao para a parte de dentro (no menu e na abertura da pagina inicial):
+// abre a primeira tela dela.
+export const BOTAO_COMECAR: ItemMenu = { rotulo: 'Começar', destino: ITENS_DE_DENTRO[0].destino }
 
 export type MarcacaoItem = {
   atual: boolean
@@ -29,4 +38,9 @@ export function marcacaoDoItem(destino: string, pathname: string): MarcacaoItem 
     atual: naPropriaTela || naSubpagina,
     ariaCurrent: naPropriaTela ? 'page' : naSubpagina ? 'true' : undefined,
   }
+}
+
+// Se o endereco e da parte de dentro (o Evangelho, as oracoes, as licoes e cada licao).
+export function estaNaParteDeDentro(pathname: string): boolean {
+  return ITENS_DE_DENTRO.some(({ destino }) => marcacaoDoItem(destino, pathname).atual)
 }

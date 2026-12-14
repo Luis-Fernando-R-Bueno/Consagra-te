@@ -9,7 +9,7 @@
 }
 
 /* Tres colunas: o nome a esquerda, os itens no centro da barra (e nao no centro do espaco que
-   sobra) e uma coluna vazia do mesmo tamanho a direita. */
+   sobra) e, do mesmo tamanho a direita, a coluna do botao Comecar ou, na parte de dentro, da casa. */
 .menu__barra {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -51,10 +51,45 @@
   color: var(--color-on-inverse);
 }
 
+/* Na apresentacao, o item da tela aberta e cinza: o branco fica so no botao Comecar. */
+.menu__item--atual-cinza,
+.menu__item--atual-cinza:hover {
+  background: var(--color-border);
+}
+
+/* O botao que leva a parte de dentro: o botao branco com a seta no hover (.botao--seta), da altura
+   dos itens. */
+.menu__comecar {
+  --seta-deslocamento: 10px;
+  --seta-margem: 12px;
+
+  justify-self: end;
+  min-height: 42px;
+  padding-inline: 22px;
+  font-size: 0.9375rem;
+}
+
+/* A casa que volta ao inicio: so o icone, com a area de clique da altura dos itens. A margem negativa
+   alinha o desenho (e nao a area de clique) com a borda do conteudo. */
+.menu__casa {
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  width: 42px;
+  height: 42px;
+  margin-right: -11px;
+  border-radius: 8px;
+  transition: color 0.15s ease;
+}
+
+.menu__casa:hover {
+  color: var(--color-marca);
+}
+
 /* Celular: o nome a esquerda e os itens a direita, mais justos. */
 @media (max-width: 640px) {
   .menu__barra {
-    grid-template-columns: auto auto;
+    grid-template-columns: auto auto auto;
     justify-content: space-between;
     gap: 12px;
   }
@@ -71,13 +106,27 @@
     padding: 8px 12px;
     font-size: 0.875rem;
   }
+
+  .menu__comecar {
+    --seta-deslocamento: 8px;
+    --seta-margem: 6px;
+
+    min-height: 37px;
+    padding-inline: 14px;
+    font-size: 0.875rem;
+  }
+
+  .menu__casa {
+    width: 37px;
+    height: 37px;
+    margin-right: -8px;
+  }
 }
 
-/* Celular: os quatro itens nao cabem ao lado do nome (precisam de ~470px). O nome vai para cima e os
-   itens para baixo, centralizados (o menu fica mais alto, e --menu-altura acompanha, no CSS global). */
+/* Celular: os itens nao cabem ao lado do nome. O nome vai para cima e os itens (com o botao) para baixo, centralizados (o menu fica mais alto, e --menu-altura acompanha, no CSS global). */
 @media (max-width: 480px) {
   .menu__barra {
-    grid-template-columns: auto;
+    grid-template-columns: auto auto;
     justify-content: center;
     justify-items: center;
     align-content: center;
@@ -85,7 +134,12 @@
   }
 
   .menu__marca {
+    grid-column: 1 / -1;
     justify-self: center;
+  }
+
+  .menu__casa {
+    margin-right: 0;
   }
 }
 
@@ -94,10 +148,17 @@
   .menu__item {
     padding-inline: 10px;
   }
+
+  .menu__comecar {
+    --seta-margem: 4px;
+
+    padding-inline: 12px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .menu__item {
+  .menu__item,
+  .menu__casa {
     transition: none;
   }
 }

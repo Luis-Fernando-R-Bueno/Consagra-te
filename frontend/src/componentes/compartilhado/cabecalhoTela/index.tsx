@@ -10,7 +10,7 @@ type CabecalhoTelaProps = {
   textoComLinha?: boolean
 }
 
-// Topo das telas de conteudo (Licoes, Oracoes, Evangelho e Quem somos): o titulo grande em serifa e uma frase.
+// Topo das telas de conteudo (A consagracao, Evangelho, Oracoes, Licoes e Quem somos): o titulo grande em serifa e uma frase.
 function CabecalhoTela({ titulo, texto, textoComLinha = false }: CabecalhoTelaProps) {
   return (
     <header className="cabecalho-tela">

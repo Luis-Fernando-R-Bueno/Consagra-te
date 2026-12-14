@@ -1,7 +1,16 @@
 import { Route, Routes } from 'react-router-dom'
 import LayoutPrincipal from './componentes/compartilhado/layoutPrincipal'
 import useRolagemNavegacao from './componentes/compartilhado/useRolagemNavegacao'
-import { ROTA_EVANGELHO, ROTA_INICIO, ROTA_LICAO, ROTA_LICOES, ROTA_ORACOES, ROTA_QUEM_SOMOS } from './rotas'
+import {
+  ROTA_CONSAGRACAO,
+  ROTA_EVANGELHO,
+  ROTA_INICIO,
+  ROTA_LICAO,
+  ROTA_LICOES,
+  ROTA_ORACOES,
+  ROTA_QUEM_SOMOS,
+} from './rotas'
+import Consagracao from './telas/consagracao'
 import Evangelho from './telas/evangelho'
 import Inicio from './telas/inicio'
 import Licao from './telas/licao'
@@ -10,7 +19,8 @@ import NaoEncontrada from './telas/naoEncontrada'
 import Oracoes from './telas/oracoes'
 import QuemSomos from './telas/quemSomos'
 
-// Rotas do site. Tudo e publico: nao ha login nem area interna. Com poucas telas, todas vao no mesmo
+// Rotas do site. Tudo e publico: nao ha login. A parte de dentro (Evangelho, oracoes e licoes)
+// so tem outro menu (compartilhado/marcacaoMenu). Com poucas telas, todas vao no mesmo
 // arquivo; quando crescerem (as 34 licoes), cada tela passa a ser baixada so quando aberta (lazy),
 // como no Divulga.
 function App() {
@@ -21,6 +31,7 @@ function App() {
     <Routes>
       <Route element={<LayoutPrincipal />}>
         <Route path={ROTA_INICIO} element={<Inicio />} />
+        <Route path={ROTA_CONSAGRACAO} element={<Consagracao />} />
         <Route path={ROTA_LICOES} element={<Licoes />} />
         <Route path={ROTA_LICAO} element={<Licao />} />
         <Route path={ROTA_ORACOES} element={<Oracoes />} />

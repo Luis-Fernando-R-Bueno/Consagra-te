@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ROTA_QUEM_SOMOS } from '../../../rotas'
 import { CONTATOS } from '../contatos'
 import Marca from '../marca'
-import { ITENS_MENU } from '../marcacaoMenu'
+import { ITENS_APRESENTACAO, ITENS_DE_DENTRO } from '../marcacaoMenu'
 import './styles.css'
 
 type LinkRodape = {
@@ -15,10 +15,11 @@ type GrupoRodape = {
   links: LinkRodape[]
 }
 
-// Os grupos, como no rodape do Divulga: Explorar (as telas do menu) e Saiba mais.
+// Os grupos, como no rodape do Divulga: Explorar (a parte de dentro) e Saiba mais (a apresentacao e
+// Quem somos).
 const GRUPOS_RODAPE: GrupoRodape[] = [
-  { titulo: 'Explorar', links: ITENS_MENU },
-  { titulo: 'Saiba mais', links: [{ rotulo: 'Quem somos', destino: ROTA_QUEM_SOMOS }] },
+  { titulo: 'Explorar', links: ITENS_DE_DENTRO },
+  { titulo: 'Saiba mais', links: [...ITENS_APRESENTACAO, { rotulo: 'Quem somos', destino: ROTA_QUEM_SOMOS }] },
 ]
 
 // Rodape organizado como o do Divulga: o nome do site, uma frase e os contatos (Instagram e

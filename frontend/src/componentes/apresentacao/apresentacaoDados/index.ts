@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import { BookOpen, Flame, Sprout } from 'lucide-react'
-import { ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
+import { ROTA_EVANGELHO, ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
 import { TOTAL_LICOES } from '../../licoes/licoesDados'
 import { ORACOES } from '../../oracoes/oracoesDados'
 
@@ -33,25 +33,31 @@ export const PASSOS_CAMINHO: PassoCaminho[] = [
 export type ConteudoSite = {
   titulo: string
   texto: string
-  // O numero grande do cartao (ex.: 34 licoes).
-  numero: number
+  // O que aparece grande no cartao: o numero (ex.: 34 licoes) ou, no Evangelho, Hoje.
+  destaque: string
   // A tela a que o cartao leva.
   destino: string
 }
 
-// O que o site reune, na secao "No site": as licoes e as oracoes. Os numeros vem dos proprios dados.
+// O que o site reune, na secao "No site", na ordem do menu de dentro. Os numeros vem dos proprios dados.
 export const CONTEUDOS_SITE: ConteudoSite[] = [
   {
-    titulo: 'Lições',
-    texto: 'O caminho inteiro da consagração, uma lição de cada vez.',
-    numero: TOTAL_LICOES,
-    destino: ROTA_LICOES,
+    titulo: 'Evangelho do dia',
+    texto: 'As leituras da missa de cada dia, para ouvir a Palavra antes de rezar.',
+    destaque: 'Hoje',
+    destino: ROTA_EVANGELHO,
   },
   {
     titulo: 'Orações',
     texto: 'Do Sinal da Cruz à consagração de cada dia, prontas para rezar.',
-    numero: ORACOES.length,
+    destaque: String(ORACOES.length),
     destino: ROTA_ORACOES,
+  },
+  {
+    titulo: 'Lições',
+    texto: 'O caminho inteiro da consagração, uma lição de cada vez.',
+    destaque: String(TOTAL_LICOES),
+    destino: ROTA_LICOES,
   },
 ]
 

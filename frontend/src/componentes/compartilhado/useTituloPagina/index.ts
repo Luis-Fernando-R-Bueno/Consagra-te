@@ -9,6 +9,7 @@ export const DESCRICAO_DO_SITE = 'A consagração a Nossa Senhora, lição por l
 // O titulo de cada tela (a pagina inicial fica so com o nome do site). Fica aqui, e nao em cada
 // tela, porque as paginas geradas no build (src/paginas.ts) usam os mesmos titulos.
 export const TITULOS_DAS_TELAS = {
+  consagracao: 'A consagração',
   licoes: 'Lições',
   oracoes: 'Orações',
   evangelho: 'Evangelho do dia',

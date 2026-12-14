@@ -1,9 +1,20 @@
 import { ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
-import { ITENS_MENU, marcacaoDoItem } from '.'
+import { ITENS_APRESENTACAO, ITENS_DE_DENTRO, estaNaParteDeDentro, marcacaoDoItem } from '.'
 
-describe('ITENS_MENU', () => {
-  it('tem as telas na ordem do menu', () => {
-    expect(ITENS_MENU.map(({ rotulo }) => rotulo)).toEqual(['Início', 'Evangelho', 'Orações', 'Lições'])
+describe('itens dos menus', () => {
+  it('tem as telas de cada parte, na ordem', () => {
+    expect(ITENS_APRESENTACAO.map(({ rotulo }) => rotulo)).toEqual(['Início', 'A consagração'])
+    expect(ITENS_DE_DENTRO.map(({ rotulo }) => rotulo)).toEqual(['Evangelho', 'Orações', 'Lições'])
+  })
+})
+
+describe('estaNaParteDeDentro', () => {
+  it.each(['/evangelho', '/oracoes', '/licoes', '/licoes/8'])('%s fica na parte de dentro', (rota) => {
+    expect(estaNaParteDeDentro(rota)).toBe(true)
+  })
+
+  it.each(['/', '/a-consagracao', '/quem-somos', '/nao-existe'])('%s fica na apresentacao', (rota) => {
+    expect(estaNaParteDeDentro(rota)).toBe(false)
   })
 })
 
