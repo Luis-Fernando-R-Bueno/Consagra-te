@@ -40,19 +40,62 @@
   stroke-width: 2;
 }
 
-.desenho-terco__dica {
+.desenho-terco__legenda {
   margin-top: 20px;
+}
+
+.desenho-terco__dica {
   color: var(--color-text-muted);
   font-size: 0.9375rem;
   text-align: center;
   text-wrap: balance;
 }
 
-.desenho-terco__dica-toque {
+.desenho-terco__dica-toque,
+.desenho-terco__nomes {
   display: none;
 }
 
+/* No toque, os nomes dos passos entram no lugar da dica. O espaco das tres linhas da cruz ja fica
+   guardado, para o resto da pagina nao pular, e comeca abaixo da lupa, que ali passa do desenho. */
 @media (hover: none) and (pointer: coarse) {
+  .desenho-terco__legenda {
+    display: grid;
+    min-height: 4.75rem;
+    margin-top: calc(13% + 10px);
+  }
+
+  .desenho-terco__legenda > * {
+    grid-area: 1 / 1;
+  }
+
+  .desenho-terco__legenda--com-nomes .desenho-terco__dica {
+    visibility: hidden;
+  }
+
+  .desenho-terco__nomes {
+    display: block;
+    justify-self: center;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .desenho-terco__nomes li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .desenho-terco__numero {
+    flex: none;
+    width: 1ch;
+    color: var(--color-marca);
+    font-family: var(--fonte-titulo);
+    font-size: 1.25rem;
+    font-variant-numeric: lining-nums;
+    line-height: 1;
+  }
+
   .desenho-terco__dica-mouse {
     display: none;
   }

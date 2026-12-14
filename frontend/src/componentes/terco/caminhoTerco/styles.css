@@ -31,7 +31,8 @@
   transition: color 0.15s ease;
 }
 
-.caminho-terco__passo:hover {
+.caminho-terco__passo:hover,
+.caminho-terco__passo--na-lupa {
   color: var(--color-marca);
 }
 

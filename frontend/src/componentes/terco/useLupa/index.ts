@@ -1,10 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
+
+type Ponto = { x: number; y: number }
 
 type OpcoesDaLupa = {
   // A largura do desenho nas unidades dele (a do viewBox), para saber em que ponto o mouse esta.
   largura: number
   // Quantas vezes a lupa aumenta o desenho.
   aumento: number
+  // No toque, a lupa nao desce alem desta altura, para nao cobrir o que vem embaixo do desenho.
+  maisBaixoNoToque: number
+  // Avisa para onde a lupa foi, nas unidades do desenho, e null quando ela fecha.
+  aoApontar: (ponto: Ponto | null) => void
 }
 
 // Quanto tempo (em ms) a lupa leva para alcancar o mouse e os numeros para chegar ao lugar. Quanto
@@ -22,13 +28,14 @@ const arredondar = (valor: number) => Math.round(valor * 1000) / 1000
 //
 // O movimento escreve direto no SVG, e nao no estado do React, para nao desenhar o terco de novo a cada
 // quadro.
-function useLupa({ largura, aumento }: OpcoesDaLupa) {
+function useLupa({ largura, aumento, maisBaixoNoToque, aoApontar }: OpcoesDaLupa) {
   const desenho = useRef<SVGSVGElement>(null)
   // O grupo da lupa, que anda com o mouse, e a copia ampliada do desenho dentro dela.
   const vidro = useRef<SVGGElement>(null)
   const ampliado = useRef<SVGGElement>(null)
   // A copia ampliada so entra na pagina quando a lupa abre pela primeira vez.
   const [usada, setUsada] = useState(false)
+  const apontar = useEffectEvent(aoApontar)
 
   useEffect(() => {
     const svg = desenho.current
@@ -82,13 +89,13 @@ function useLupa({ largura, aumento }: OpcoesDaLupa) {
       }
     }
 
-    const abrirEm = ({ clientX, clientY }: PointerEvent) => {
+    const abrirEm = ({ clientX, clientY }: PointerEvent, maisBaixo = Infinity) => {
       const { left, top, width } = svg.getBoundingClientRect()
       if (!width) {
         return
       }
       alvo.x = ((clientX - left) / width) * largura
-      alvo.y = ((clientY - top) / width) * largura
+      alvo.y = Math.min(maisBaixo, ((clientY - top) / width) * largura)
       // Fechada, ela abre ja embaixo do mouse, em vez de vir de onde estava.
       if (atual.abertura < 0.01) {
         atual.x = alvo.x
@@ -97,12 +104,14 @@ function useLupa({ largura, aumento }: OpcoesDaLupa) {
       alvo.abertura = 1
       svg.classList.add('desenho-terco--com-lupa')
       setUsada(true)
+      apontar({ x: alvo.x, y: alvo.y })
       mover()
     }
 
     const fechar = () => {
       alvo.abertura = 0
       svg.classList.remove('desenho-terco--com-lupa')
+      apontar(null)
       mover()
     }
 
@@ -119,7 +128,7 @@ function useLupa({ largura, aumento }: OpcoesDaLupa) {
     // So chega aqui o toque que nao virou rolagem da pagina (nesse caso, vem um pointercancel).
     const aoSoltar = (evento: PointerEvent) => {
       if (evento.pointerType === 'touch') {
-        abrirEm(evento)
+        abrirEm(evento, maisBaixoNoToque)
       }
     }
     const aoTocarFora = (evento: PointerEvent) => {
@@ -140,7 +149,7 @@ function useLupa({ largura, aumento }: OpcoesDaLupa) {
       svg.removeEventListener('pointerup', aoSoltar)
       document.removeEventListener('pointerdown', aoTocarFora)
     }
-  }, [largura, aumento])
+  }, [largura, aumento, maisBaixoNoToque])
 
   return { desenho, vidro, ampliado, usada }
 }
