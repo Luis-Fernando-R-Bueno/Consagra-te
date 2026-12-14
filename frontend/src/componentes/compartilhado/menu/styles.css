@@ -118,8 +118,8 @@
   color: var(--color-marca);
 }
 
-/* Celular: o nome a esquerda e os itens a direita, mais justos. */
-@media (max-width: 640px) {
+/* Tablet: os itens, mais justos. */
+@media (max-width: 760px) {
   .menu__barra {
     grid-template-columns: auto auto auto;
     justify-content: space-between;
@@ -155,8 +155,10 @@
   }
 }
 
-/* Celular: os itens nao cabem ao lado do nome. O nome vai para cima e os itens (com o botao) para baixo, centralizados (o menu fica mais alto, e --menu-altura acompanha, no CSS global). */
-@media (max-width: 480px) {
+/* Celular: os itens nao cabem ao lado do nome. O nome vai para cima e os itens para baixo,
+   centralizados: na parte de dentro, com a casa ao lado deles; na apresentacao, com o botao em cima,
+   a direita do nome. O menu fica mais alto, e --menu-altura acompanha, no CSS global. */
+@media (max-width: 580px) {
   .menu__barra {
     grid-template-columns: auto auto;
     justify-content: center;
@@ -173,12 +175,29 @@
   .menu__casa {
     margin-right: 0;
   }
+
+  .menu__barra--apresentacao {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    justify-content: stretch;
+  }
+
+  .menu__barra--apresentacao .menu__marca {
+    grid-area: 1 / 2;
+  }
+
+  .menu__barra--apresentacao .menu__comecar {
+    grid-area: 1 / 3;
+  }
+
+  .menu__barra--apresentacao .menu__navegacao {
+    grid-area: 2 / 1 / 3 / -1;
+  }
 }
 
 /* Celular bem estreito (ate 360px): os itens um pouco mais justos, para caberem na linha. */
 @media (max-width: 360px) {
   .menu__item {
-    padding-inline: 10px;
+    padding-inline: 9px;
   }
 
   .menu__comecar {

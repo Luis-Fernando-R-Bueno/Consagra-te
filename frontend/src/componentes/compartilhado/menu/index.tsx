@@ -12,9 +12,9 @@ import {
 import './styles.css'
 
 // Menu fixo no topo: o nome do site a esquerda (leva ao inicio) e os itens no centro, em pilulas, com
-// o da tela aberta marcado. Na apresentacao, os itens sao Inicio e A consagracao, e a direita fica o
-// botao que leva a parte de dentro; la, os itens sao Evangelho, Oracoes e Licoes, e a direita fica a
-// casa, que volta ao inicio.
+// o da tela aberta marcado. Na apresentacao, os itens sao Inicio, A consagracao e Quem somos, e a
+// direita fica o botao que leva a parte de dentro; la, os itens sao Evangelho, Oracoes e Licoes, e a
+// direita fica a casa, que volta ao inicio.
 function Menu() {
   const { pathname } = useLocation()
   const naParteDeDentro = estaNaParteDeDentro(pathname)
@@ -22,7 +22,7 @@ function Menu() {
 
   return (
     <header className="menu">
-      <div className="conteudo menu__barra">
+      <div className={`conteudo menu__barra${naParteDeDentro ? '' : ' menu__barra--apresentacao'}`}>
         <Link className="menu__marca" to={ROTA_INICIO}>
           <Marca />
         </Link>

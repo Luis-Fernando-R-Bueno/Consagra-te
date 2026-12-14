@@ -45,7 +45,7 @@
 }
 
 /* Celular: o menu fica em duas linhas (o nome em cima e os itens embaixo). */
-@media (max-width: 480px) {
+@media (max-width: 580px) {
   :root {
     --menu-altura: 104px;
   }

@@ -1,15 +1,23 @@
-import { ROTA_CONSAGRACAO, ROTA_EVANGELHO, ROTA_INICIO, ROTA_LICOES, ROTA_ORACOES } from '../../../rotas'
+import {
+  ROTA_CONSAGRACAO,
+  ROTA_EVANGELHO,
+  ROTA_INICIO,
+  ROTA_LICOES,
+  ROTA_ORACOES,
+  ROTA_QUEM_SOMOS,
+} from '../../../rotas'
 
 export type ItemMenu = {
   rotulo: string
   destino: string
 }
 
-// O site tem duas partes, cada uma com o proprio menu, e nenhuma pede login: a apresentacao (o que e
-// o site e a consagracao) e a parte de dentro, para ler e rezar. Os mesmos nomes aparecem no rodape.
+// O site tem duas partes, cada uma com o proprio menu, e nenhuma pede login: a apresentacao (o
+// site, a consagracao e quem faz) e a parte de dentro, para ler e rezar. Os mesmos nomes aparecem no rodape.
 export const ITENS_APRESENTACAO: ItemMenu[] = [
   { rotulo: 'Início', destino: ROTA_INICIO },
   { rotulo: 'A consagração', destino: ROTA_CONSAGRACAO },
+  { rotulo: 'Quem somos', destino: ROTA_QUEM_SOMOS },
 ]
 
 export const ITENS_DE_DENTRO: ItemMenu[] = [

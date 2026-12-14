@@ -12,7 +12,7 @@ export const ROTA_ORACOES = '/oracoes'
 // O Evangelho do dia, que o navegador busca a cada dia na API Liturgia Diaria.
 export const ROTA_EVANGELHO = '/evangelho'
 
-// Quem faz o site e de onde vem o conteudo (no rodape, em Saiba mais).
+// Quem faz o site e de onde vem o conteudo (na parte de apresentacao).
 export const ROTA_QUEM_SOMOS = '/quem-somos'
 
 export function rotaDaOracao(id: string): string {

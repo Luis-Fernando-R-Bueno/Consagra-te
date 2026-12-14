@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { ROTA_CONSAGRACAO, ROTA_INICIO, ROTA_LICOES } from '../../../rotas'
+import { ROTA_CONSAGRACAO, ROTA_INICIO, ROTA_LICOES, ROTA_QUEM_SOMOS } from '../../../rotas'
 import Menu from '.'
 
 function abrir(rota: string) {
@@ -18,10 +18,11 @@ const itens = () =>
     .map((link) => link.textContent)
 
 describe('Menu', () => {
-  it.each([ROTA_INICIO, ROTA_CONSAGRACAO])('na apresentacao (%s), tem o botao Comecar', (rota) => {
+  it.each([ROTA_INICIO, ROTA_CONSAGRACAO, ROTA_QUEM_SOMOS])('na apresentacao (%s), tem o item da tela marcado e o botao Comecar', (rota) => {
     abrir(rota)
 
-    expect(itens()).toEqual(['Início', 'A consagração'])
+    expect(itens()).toEqual(['Início', 'A consagração', 'Quem somos'])
+    expect(screen.getByRole('link', { current: 'page' })).toHaveAttribute('href', rota)
     expect(screen.getByRole('link', { name: 'Começar' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Voltar ao início' })).not.toBeInTheDocument()
   })
@@ -35,7 +36,7 @@ describe('Menu', () => {
     expect(screen.queryByRole('link', { name: 'Começar' })).not.toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('link', { name: 'Voltar ao início' }))
-    expect(itens()).toEqual(['Início', 'A consagração'])
+    expect(itens()).toEqual(['Início', 'A consagração', 'Quem somos'])
   })
 
   it('numa licao, marca Licoes', () => {

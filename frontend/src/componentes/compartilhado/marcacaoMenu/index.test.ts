@@ -3,7 +3,7 @@ import { ITENS_APRESENTACAO, ITENS_DE_DENTRO, estaNaParteDeDentro, marcacaoDoIte
 
 describe('itens dos menus', () => {
   it('tem as telas de cada parte, na ordem', () => {
-    expect(ITENS_APRESENTACAO.map(({ rotulo }) => rotulo)).toEqual(['Início', 'A consagração'])
+    expect(ITENS_APRESENTACAO.map(({ rotulo }) => rotulo)).toEqual(['Início', 'A consagração', 'Quem somos'])
     expect(ITENS_DE_DENTRO.map(({ rotulo }) => rotulo)).toEqual(['Evangelho', 'Orações', 'Lições'])
   })
 })

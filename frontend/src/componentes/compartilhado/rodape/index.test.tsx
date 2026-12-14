@@ -6,7 +6,7 @@ import { EMAIL_CONTATO } from '../contatos'
 import Rodape from '.'
 
 describe('Rodape', () => {
-  it('tem o Explorar com a parte de dentro e o Saiba mais com a apresentacao e o Quem somos', () => {
+  it('tem o Explorar com a parte de dentro e o Saiba mais com a apresentacao', () => {
     render(
       <MemoryRouter>
         <Rodape />

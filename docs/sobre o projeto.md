@@ -121,7 +121,7 @@ Tema escuro, único, inspirado no bible.com, com a paleta só em preto, branco, 
 ## Menu e rodapé
 
 - **Menu:** fixo no topo, com o nome do site, que leva ao início. Cada parte do site tem os próprios itens:
-  - na apresentação, `Início`, `A consagração` e o botão `Começar`, que leva à parte de dentro, no Evangelho do dia;
+  - na apresentação, `Início`, `A consagração`, `Quem somos` e o botão `Começar`, que leva à parte de dentro, no Evangelho do dia;
   - na parte de dentro, `Evangelho`, `Orações` e `Lições` e o ícone de uma casa, que volta ao início.
 
   O item da tela aberta fica marcado, também nas subpáginas (como `/licoes/1`). No celular, o menu continua na barra, sem gaveta.
@@ -191,7 +191,7 @@ Os campos usados são `data`, `liturgia` e `leituras` (`primeiraLeitura`, `salmo
 
 ## Tela Quem somos
 
-Aberta pelo `Quem somos` do rodapé (`/quem-somos`), com o mesmo efeito de rolagem da página inicial:
+Na apresentação, aberta pelo menu (`/quem-somos`), com o mesmo efeito de rolagem da página inicial:
 
 - `O site`: o que ele faz, levar a apostila da formação para a internet, de graça e sem cadastro;
 - `De onde vem o conteúdo`: as lições vêm da apostila da formação, as orações são as tradicionais da Igreja, as leituras do dia vêm da Liturgia Diária da CNBB, e o convite para mandar correções pelos contatos;
@@ -213,7 +213,7 @@ Para qualquer endereço que não existe e para as lições fora de 1 a 34, com o
 | `/licoes/1` até `/licoes/34` | Cada lição |
 | `/oracoes` | Orações (com `#id` para abrir uma) |
 | `/evangelho` | Evangelho do dia |
-| `/quem-somos` | Quem somos (aberta pelo rodapé) |
+| `/quem-somos` | Quem somos |
 | qualquer outra | Página não encontrada |
 
 Todas as telas são públicas e usam o mesmo layout (`compartilhado/layoutPrincipal`); o menu muda conforme a parte do site (`compartilhado/marcacaoMenu`). A cada navegação, a página vai para o topo ou para a âncora; ao voltar pelo navegador, ele mesmo devolve a posição.

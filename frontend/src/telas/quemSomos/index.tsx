@@ -1,4 +1,4 @@
-// Tela Quem somos (/quem-somos), aberta pelo rodape. So composicao: o topo, as secoes de texto e o
+// Tela Quem somos (/quem-somos), na parte de apresentacao do site. So composicao: o topo, as secoes de texto e o
 // cartao de quem faz o site, com os contatos. Os textos ficam em quemSomos/quemSomosDados.
 import { useRef } from 'react'
 import CabecalhoTela from '../../componentes/compartilhado/cabecalhoTela'
