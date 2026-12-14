@@ -13,7 +13,7 @@
   --color-border: #353333;
   /* Borda de campos e botoes de contorno: contraste minimo de 3:1 com o fundo. */
   --color-border-strong: #828080;
-  /* O "inverso" e o branco: o botao principal e o item atual do menu, com o texto escuro. */
+  /* O "inverso" e o branco: o botao principal, com o texto escuro. */
   --color-inverse: #ffffff;
   --color-on-inverse: #121212;
   --color-focus: #ffffff;

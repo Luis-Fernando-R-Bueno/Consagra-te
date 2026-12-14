@@ -2,12 +2,16 @@ import { useLayoutEffect } from 'react'
 import type { RefObject } from 'react'
 import './styles.css'
 
-// Aparecimento em sequencia (como no Divulga): quando uma secao da pagina inicial entra na tela, os
-// textos dela (titulo, descricao e botoes) sobem um depois do outro, em vez de estarem ali
-// parados. A abertura faz isso ao abrir a pagina e, so nela, o texto tambem chega desfocado.
+// Aparecimento em sequencia (como no Divulga): quando uma secao entra na tela, os textos dela
+// (titulo, descricao, paragrafos e botoes) sobem um depois do outro, em vez de estarem ali parados.
+// A abertura (ou o topo da tela) faz isso ao abrir a pagina e, so nela, o texto tambem chega
+// desfocado. Nas telas da apresentacao: Inicio, A consagracao e Quem somos. A raiz passada para o
+// hook precisa da classe aparecer-em-sequencia (ver styles.css).
 //
 // Fora daqui: os cartoes (sobem sozinhos, com useRevelarAoRolar) e o quadro do fim (entra pela
 // esquerda). Com "menos movimento" ligado no sistema, nada muda: tudo aparece parado.
+
+const SELETOR_SECOES = 'section, .cabecalho-tela'
 
 const SELETOR_TEXTOS = [
   '.secao-hero__titulo',
@@ -17,6 +21,8 @@ const SELETOR_TEXTOS = [
   '.texto-secao',
   '.secao-citacao__frase',
   '.secao-citacao__fonte',
+  '.cabecalho-tela__titulo',
+  '.secao-leitura__texto > *',
 ].join(', ')
 
 // Quem ja tem animacao propria de entrada.
@@ -51,7 +57,7 @@ function useAparecerEmSequencia(raiz: RefObject<HTMLElement | null>) {
 
     const textosPorSecao = new Map<Element, HTMLElement[]>()
 
-    for (const secao of elemento.querySelectorAll('section')) {
+    for (const secao of elemento.querySelectorAll(SELETOR_SECOES)) {
       const textos = [...secao.querySelectorAll<HTMLElement>(SELETOR_TEXTOS)].filter(
         (texto) => !texto.closest(SELETOR_COM_ANIMACAO_PROPRIA),
       )

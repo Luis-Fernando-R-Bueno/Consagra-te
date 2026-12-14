@@ -52,7 +52,7 @@ O site existe para:
 - Vite 8 com `@vitejs/plugin-react`
 - `react-router-dom` 7 para as rotas
 - `lucide-react` para os ícones
-- `lenis` para a rolagem suave da página inicial
+- `lenis` para a rolagem suave das telas da apresentação
 - fontes servidas pelo próprio site (Fontsource): `Playfair Display` (títulos), `Inter` (texto) e `Source Serif 4` (leitura)
 - ESLint 10 com `eslint-plugin-react-hooks` e `eslint-plugin-react-refresh`, lendo o TypeScript pelo parser do Babel
 - Vitest 5, com Testing Library e jsdom para as telas
@@ -70,14 +70,14 @@ Consagra-te/
 │   ├── public/                 favicon.svg, os ícones do celular, o manifesto, a imagem da prévia de link e sem-javascript.css (só sem JavaScript)
 │   ├── src/
 │   │   ├── componentes/
-│   │   │   ├── apresentacao/   dados, seções e o aparecer em sequência da página inicial
+│   │   │   ├── apresentacao/   dados e seções da página inicial
 │   │   │   ├── consagracao/    textos da tela A consagração
 │   │   │   ├── licoes/         dados das lições, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição, o O que senti e a anterior e a próxima
 │   │   │   ├── oracoes/        textos das orações e a lista que abre e fecha
 │   │   │   ├── evangelho/      a busca das leituras do dia na API, a leitura da resposta e os textos
 │   │   │   ├── quemSomos/      textos de Quem somos e o cartão de quem faz
 │   │   │   ├── naoEncontrada/  o aviso da página não encontrada
-│   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, a coroa de estrelas, topo das telas, seções de leitura, pular para o conteúdo e hooks de rolagem
+│   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, a coroa de estrelas, topo das telas, seções de leitura, pular para o conteúdo e hooks de rolagem (a suave e o aparecer em sequência)
 │   │   ├── estilos/            tema e regras globais
 │   │   ├── telas/              inicio, consagracao, licoes, licao, oracoes, evangelho, quemSomos e naoEncontrada
 │   │   ├── App.tsx             rotas do site
@@ -140,7 +140,7 @@ Longa, de apresentação, com rolagem suave (desligada em telas de toque e com m
 
 ## Tela A consagração
 
-Na apresentação, aberta pelo menu (`/a-consagracao`):
+Na apresentação, aberta pelo menu (`/a-consagracao`), com a rolagem suave e os textos aparecendo em sequência, como na página inicial:
 
 - `A história`: a origem da consagração no Tratado da Verdadeira Devoção, de Montfort, e o lema de São João Paulo II;
 - `Por que por Maria`: o sentido de ir a Jesus pelas mãos de Maria;
@@ -191,7 +191,7 @@ Os campos usados são `data`, `liturgia` e `leituras` (`primeiraLeitura`, `salmo
 
 ## Tela Quem somos
 
-Aberta pelo `Quem somos` do rodapé (`/quem-somos`):
+Aberta pelo `Quem somos` do rodapé (`/quem-somos`), com o mesmo efeito de rolagem da página inicial:
 
 - `O site`: o que ele faz, levar a apostila da formação para a internet, de graça e sem cadastro;
 - `De onde vem o conteúdo`: as lições vêm da apostila da formação, as orações são as tradicionais da Igreja, as leituras do dia vêm da Liturgia Diária da CNBB, e o convite para mandar correções pelos contatos;
@@ -276,4 +276,4 @@ npm run build
 - **Frontend:** o menu de cada parte do site, o título da aba e a rolagem ao trocar de tela; os dados das orações e das lições (ids, ordem, títulos e as orações apontadas pelo id); a lista das orações e a âncora; a grade e a tela de cada lição (o texto, o quadro `Medite`, a troca de lição e o `O que senti` guardado por lição); as leituras do dia (a data em Brasília, a leitura da resposta da API, os versículos e as estrofes, o aviso enquanto busca, o erro com o `Tentar de novo` e as leituras já buscadas); Quem somos, o rodapé e a página não encontrada.
 - **Páginas geradas no build:** a lista das 40 páginas, o HTML montado de cada uma, o sitemap, o `robots.txt` e o `llms.txt`, e o React assumindo o HTML gerado sem nenhuma diferença.
 - **Scripts:** a versão do Node, a quebra de linha do `package-lock`, o aviso do git e a arte (os arquivos iguais aos do gerador e o tamanho dos ícones e da prévia).
-- A página inicial (rolagem suave, animações e a arte) é conferida no navegador.
+- A rolagem suave e as animações da apresentação e a arte são conferidas no navegador.

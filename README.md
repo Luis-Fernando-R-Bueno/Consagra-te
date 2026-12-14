@@ -89,7 +89,7 @@ Longa e de apresentação: a abertura com a arte da coroa de doze estrelas (Ap 1
 A história da consagração no Tratado de Montfort, por que ir a Jesus por Maria e como é a preparação.
 
 <p align="center">
-  <img src="./frontend/assets/tela-consagracao.png" width="90%" alt="Tela A consagração., com as seções A história, Por que por Maria e A preparação e, no menu, o botão branco Começar">
+  <img src="./frontend/assets/tela-consagracao.png" width="90%" alt="Tela A consagração., com as seções A história, Por que por Maria e A preparação e, no menu, o botão Começar com a onda vermelha">
 </p>
 
 ### ✝️ Evangelho do dia
@@ -226,7 +226,7 @@ Consagra-te/
 │   ├── vercel.json              comando do build, endereços sem .html e cabeçalhos de segurança
 │   └── src/
 │       ├── componentes/
-│       │   ├── apresentacao/    textos, seções e hooks da página inicial
+│       │   ├── apresentacao/    textos e seções da página inicial
 │       │   ├── consagracao/     textos da tela A consagração
 │       │   ├── evangelho/       a busca das leituras do dia na API, a leitura da resposta e o texto das leituras
 │       │   ├── licoes/          títulos, subtítulos e textos das lições, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição e o O que senti
@@ -269,7 +269,7 @@ O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --
 * **Pré-renderização no build** (`react-dom/server` e `vite build --ssr`), para cada página já chegar com o texto
 * **CSS puro**, separado por componente, com variáveis de tema
 * **lucide-react** para os ícones
-* **Lenis** para a rolagem suave da página inicial
+* **Lenis** para a rolagem suave das telas de apresentação
 * **Playfair Display**, **Inter** e **Source Serif 4**, hospedadas no próprio site (Fontsource)
 * **Vitest** e **Testing Library** para os testes automatizados
 * **ESLint 10** para padronização

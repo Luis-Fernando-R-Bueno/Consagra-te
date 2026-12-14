@@ -1,16 +1,23 @@
 // Tela Quem somos (/quem-somos), aberta pelo rodape. So composicao: o topo, as secoes de texto e o
 // cartao de quem faz o site, com os contatos. Os textos ficam em quemSomos/quemSomosDados.
+import { useRef } from 'react'
 import CabecalhoTela from '../../componentes/compartilhado/cabecalhoTela'
-import useTituloPagina, { TITULOS_DAS_TELAS } from '../../componentes/compartilhado/useTituloPagina'
+import useRolagemSuave from '../../componentes/compartilhado/rolagemSuave'
 import SecoesDeLeitura from '../../componentes/compartilhado/secoesDeLeitura'
+import useAparecerEmSequencia from '../../componentes/compartilhado/useAparecerEmSequencia'
+import useTituloPagina, { TITULOS_DAS_TELAS } from '../../componentes/compartilhado/useTituloPagina'
 import CartaoAutor from '../../componentes/quemSomos/cartaoAutor'
 import { SECOES_QUEM_SOMOS } from '../../componentes/quemSomos/quemSomosDados'
 
 function QuemSomos() {
   useTituloPagina(TITULOS_DAS_TELAS.quemSomos)
+  // A rolagem suave e os textos que aparecem em sequencia, como na pagina inicial.
+  useRolagemSuave()
+  const pagina = useRef<HTMLDivElement>(null)
+  useAparecerEmSequencia(pagina)
 
   return (
-    <div className="conteudo pagina-leitura">
+    <div ref={pagina} className="conteudo pagina-leitura aparecer-em-sequencia">
       <CabecalhoTela
         titulo={
           <>

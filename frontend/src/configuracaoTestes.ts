@@ -19,6 +19,13 @@ if (typeof window !== 'undefined') {
       dispatchEvent: () => false,
     }) as MediaQueryList
 
+  // A rolagem suave (Lenis) mede a pagina com ele.
+  window.ResizeObserver ??= class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+
   // O jsdom nao rola a pagina; a rolagem vira um "nao faz nada".
   window.scrollTo = () => {}
   Element.prototype.scrollIntoView = () => {}

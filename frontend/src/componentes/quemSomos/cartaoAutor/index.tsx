@@ -1,17 +1,21 @@
 import { CONTATOS } from '../../compartilhado/contatos'
+import useRevelarAoRolar from '../../compartilhado/useRevelarAoRolar'
 import { AUTOR } from '../quemSomosDados'
 import './styles.css'
 
 // Secao "Quem faz" de Quem somos (como no Divulga): o autor, com as iniciais num circulo vermelho,
-// e os contatos (Instagram e e-mail) em pilulas.
+// e os contatos (Instagram e e-mail) em pilulas. O cartao sobe ao rolar ate ele, como os da
+// pagina inicial.
 function CartaoAutor() {
+  const { referencia, visivel } = useRevelarAoRolar<HTMLDivElement>()
+
   return (
     <section className="secao-leitura" aria-labelledby="cartao-autor-titulo">
       <h2 className="titulo-secao" id="cartao-autor-titulo">
         Quem faz
       </h2>
 
-      <div className="cartao-autor">
+      <div ref={referencia} className={`cartao-autor cartao-sobe${visivel ? '' : ' cartao-sobe--escondido'}`}>
         <span className="cartao-autor__avatar" aria-hidden="true">
           {AUTOR.iniciais}
         </span>

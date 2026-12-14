@@ -1,6 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
-import { rolarAteElemento } from '../rolagemSuave'
+import { irParaOTopo, rolarAteElemento } from '../rolagemSuave'
 
 // Rolagem a cada navegacao (uma versao curta da do Divulga):
 // - ao voltar ou avancar pelo navegador, nada: o proprio navegador devolve a posicao;
@@ -21,7 +21,7 @@ function useRolagemNavegacao() {
     if (alvo) {
       rolarAteElemento(alvo)
     } else {
-      window.scrollTo({ top: 0, behavior: 'instant' })
+      irParaOTopo()
     }
   }, [pathname, hash, key, tipo])
 }

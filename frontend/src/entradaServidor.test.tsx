@@ -7,9 +7,8 @@ import App from './App'
 import { chaveDaAnotacao } from './componentes/licoes/anotacaoLicao/useAnotacaoLicao'
 import { desenharPagina } from './entradaServidor'
 
-// Todo navegador de verdade tem os dois; o jsdom nao. Sem o IntersectionObserver, os cartoes da
-// pagina inicial ja comecariam visiveis no navegador simulado e nao no HTML gerado; sem o
-// ResizeObserver, a rolagem suave (Lenis) da pagina inicial nao abre.
+// Todo navegador de verdade tem o IntersectionObserver; o jsdom nao. Sem ele, os cartoes que sobem
+// ao rolar ja comecariam visiveis no navegador simulado e nao no HTML gerado.
 class ObservadorParado {
   observe() {}
   unobserve() {}
@@ -23,7 +22,6 @@ const raizesAbertas: Root[] = []
 
 beforeEach(() => {
   vi.stubGlobal('IntersectionObserver', ObservadorParado)
-  vi.stubGlobal('ResizeObserver', ObservadorParado)
   // A tela do Evangelho busca as leituras na API ao abrir; aqui a busca nunca termina, e a tela fica
   // no "Buscando", como no HTML gerado.
   vi.stubGlobal('fetch', () => new Promise(() => {}))

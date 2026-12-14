@@ -18,8 +18,6 @@ import './styles.css'
 function Menu() {
   const { pathname } = useLocation()
   const naParteDeDentro = estaNaParteDeDentro(pathname)
-  // Na apresentacao, o item atual e cinza, para o branco ficar so no botao Comecar, ao lado dele.
-  const classeDoAtual = naParteDeDentro ? 'menu__item--atual' : 'menu__item--atual-cinza'
   const itens = naParteDeDentro ? ITENS_DE_DENTRO : ITENS_APRESENTACAO
 
   return (
@@ -36,7 +34,7 @@ function Menu() {
             return (
               <Link
                 key={destino}
-                className={`menu__item${atual ? ` ${classeDoAtual}` : ''}`}
+                className={`menu__item${atual ? ' menu__item--atual' : ''}`}
                 to={destino}
                 aria-current={ariaCurrent}
               >
@@ -51,7 +49,7 @@ function Menu() {
             <House size={20} strokeWidth={2} aria-hidden="true" />
           </Link>
         ) : (
-          <Link className="botao botao--primario botao--seta menu__comecar" to={BOTAO_COMECAR.destino}>
+          <Link className="botao botao--seta menu__comecar" to={BOTAO_COMECAR.destino}>
             <span className="botao__texto">{BOTAO_COMECAR.rotulo}</span>
             <ArrowRight className="botao__seta" size={16} strokeWidth={2.25} aria-hidden="true" />
           </Link>

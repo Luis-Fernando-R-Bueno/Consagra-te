@@ -2,7 +2,7 @@
    aparecerem e sumirem quando ele assume a pagina e comeca a animacao, os textos ja chegam
    transparentes, ate o hook marcar a pagina como pronta. Os seletores sao os de SELETOR_TEXTOS, menos os da chamada (que tem animacao propria).
    Sem JavaScript, public/sem-javascript.css mostra os textos. */
-.apresentacao:not(.aparecer-pronto)
+.aparecer-em-sequencia:not(.aparecer-pronto)
   :is(
     .secao-hero__titulo,
     .secao-hero__descricao,
@@ -10,7 +10,9 @@
     .titulo-secao,
     .texto-secao,
     .secao-citacao__frase,
-    .secao-citacao__fonte
+    .secao-citacao__fonte,
+    .cabecalho-tela__titulo,
+    .secao-leitura__texto > *
   ):not(.secao-chamada *) {
   opacity: 0;
 }
@@ -28,8 +30,9 @@
   transition-delay: calc(var(--ordem, 0) * 110ms);
 }
 
-/* So na abertura, o texto tambem chega desfocado e ganha nitidez. */
-.secao-hero .aparece {
+/* So na abertura (e no topo das telas), o texto tambem chega desfocado e ganha nitidez. */
+.secao-hero .aparece,
+.cabecalho-tela .aparece {
   filter: blur(8px);
 }
 
@@ -41,7 +44,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .aparece,
-  .secao-hero .aparece {
+  .secao-hero .aparece,
+  .cabecalho-tela .aparece {
     opacity: 1;
     filter: none;
     transform: none;

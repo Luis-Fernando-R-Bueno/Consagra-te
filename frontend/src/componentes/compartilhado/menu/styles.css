@@ -44,29 +44,61 @@
   background: var(--color-surface-subtle);
 }
 
-/* Item da tela aberta: branco com o texto escuro, como o botao principal. */
+/* Item da tela aberta: cinza, mais claro que o hover, para nao disputar com o botao Comecar. */
 .menu__item--atual,
 .menu__item--atual:hover {
-  background: var(--color-inverse);
-  color: var(--color-on-inverse);
-}
-
-/* Na apresentacao, o item da tela aberta e cinza: o branco fica so no botao Comecar. */
-.menu__item--atual-cinza,
-.menu__item--atual-cinza:hover {
   background: var(--color-border);
 }
 
-/* O botao que leva a parte de dentro: o botao branco com a seta no hover (.botao--seta), da altura
-   dos itens. */
+/* O botao que leva a parte de dentro, da altura dos itens, com a seta no hover (.botao--seta). Do
+   lado direito, duas ondas vermelhas transparentes, em pe, que andam em sentidos contrarios (uma sobe
+   e a outra desce): onde uma passa por cima da outra, a cor fica mais forte. */
 .menu__comecar {
   --seta-deslocamento: 10px;
   --seta-margem: 12px;
 
   justify-self: end;
+  isolation: isolate;
+  overflow: hidden;
   min-height: 42px;
   padding-inline: 22px;
+  border: 0;
+  background: var(--color-surface-forte);
+  color: var(--color-text);
   font-size: 0.9375rem;
+}
+
+/* Cada onda e o degrade recortado pelo desenho da onda.svg, que se repete de cima para baixo: o
+   recorte anda exatamente uma repeticao, e o movimento recomeca sem emenda. */
+.menu__comecar::before,
+.menu__comecar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, var(--color-surface-forte), var(--color-marca) 80%);
+  opacity: 0.55;
+  mask: url('./onda.svg') 0 0 / 100% 48px repeat-y;
+  animation: onda-sobe 6s linear infinite;
+}
+
+.menu__comecar::after {
+  mask-position: 18px 0;
+  mask-size: 100% 60px;
+  mask-repeat: repeat-y;
+  animation: onda-desce 9s linear infinite;
+}
+
+@keyframes onda-sobe {
+  to {
+    mask-position: 0 -48px;
+  }
+}
+
+@keyframes onda-desce {
+  to {
+    mask-position: 18px 60px;
+  }
 }
 
 /* A casa que volta ao inicio: so o icone, com a area de clique da altura dos itens. A margem negativa
@@ -160,5 +192,10 @@
   .menu__item,
   .menu__casa {
     transition: none;
+  }
+
+  .menu__comecar::before,
+  .menu__comecar::after {
+    animation: none;
   }
 }
