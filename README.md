@@ -119,8 +119,10 @@ As orações básicas da vida cristã e as de Nossa Senhora, em ordem alfabétic
 
 Para aprender a rezar o terço, ou rezar junto: o pedido de Nossa Senhora em Fátima, o desenho de um terço com o número de cada passo no lugar dele e os **nove passos**, do oferecimento à Salve-Rainha. Cada passo diz onde a mão está no terço e o que fazer, e a oração abre e fecha ali mesmo. Tocar num passo da lista leva direto a ele.
 
+Para quem tem mais dificuldade, o desenho tem uma **lupa**: ao passar o mouse, ou tocar no celular, ela amplia aquele pedaço do terço, os números vão para a conta onde cada passo é rezado e o passo acende na lista.
+
 <p align="center">
-  <img src="./frontend/assets/tela-terco.png" width="90%" alt="Tela Santo Terço., com a faixa da frase Rezem o terço todos os dias., de Nossa Senhora em Fátima, e o quadro O caminho do terço, com o desenho do terço numerado de 1 a 9 ao lado da lista dos nove passos">
+  <img src="./frontend/assets/tela-terco.png" width="90%" alt="Tela Santo Terço., com a faixa da frase Rezem o terço todos os dias., de Nossa Senhora em Fátima, e o quadro O caminho do terço, com a lupa aberta sobre a cruz do terço, o 1, o 2 e o 3 em cima dela e os três primeiros passos acesos em vermelho na lista ao lado">
 </p>
 
 No passo das dezenas, os mistérios ficam em quatro pílulas (gozosos, dolorosos, gloriosos e luminosos), e a tela **já abre nos do dia**, no horário de Brasília.
@@ -183,7 +185,7 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
   &nbsp;
   <img src="./frontend/assets/celular-oracoes.png" width="12%" alt="Orações no celular, com o cartão do Santo Terço e a Ave-Maria aberta">
   &nbsp;
-  <img src="./frontend/assets/celular-terco.png" width="12%" alt="Santo Terço no celular, com a frase de Nossa Senhora em Fátima e o começo do desenho do terço">
+  <img src="./frontend/assets/celular-terco.png" width="12%" alt="Santo Terço no celular, com a lupa aberta sobre a cruz e o nome dos três primeiros passos embaixo do desenho">
   &nbsp;
   <img src="./frontend/assets/celular-licao.png" width="12%" alt="Lição 1 no celular, com a caixa para escolher a lição em largura total">
   &nbsp;
@@ -195,7 +197,7 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
 ## ✨ Destaques
 
 * ✝️ **Evangelho do dia sem atualizar o site:** a primeira leitura, o salmo, a segunda leitura (nos domingos e nas solenidades) e o Evangelho de hoje, buscados ao abrir a tela na Liturgia Diária da CNBB, pelo dia no horário de Brasília, com os versículos numerados, as aclamações da missa e a fonte citada.
-* 📿 **O terço, passo a passo:** o desenho numerado, os nove passos com as orações para rezar ali mesmo e os mistérios do dia já escolhidos.
+* 📿 **O terço, passo a passo:** o desenho numerado, com uma lupa que mostra onde se reza cada passo, os nove passos com as orações para rezar ali mesmo e os mistérios do dia já escolhidos.
 * 📖 **Lições no formato da apostila:** as 34 lições com os títulos e os subtítulos do sumário, o texto com orações no meio, o quadro `Medite`, a oração da lição e o espaço para escrever o que sentiu, com a troca de lição pela caixa no topo ou pelos cartões da anterior e da próxima.
 * 📝 **O que senti guardado no aparelho:** o que a pessoa escreve em cada lição volta quando ela abre a lição de novo, sem conta e sem sair do navegador.
 * 👑 **A consagração explicada:** a história no Tratado de Montfort, o sentido de ir a Jesus por Maria e a preparação, para quem ainda não conhece.
