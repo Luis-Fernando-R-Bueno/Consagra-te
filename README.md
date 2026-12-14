@@ -65,7 +65,7 @@ O site tem duas partes, as duas abertas a todos e sem login, cada uma com o pró
 
 | | Parte | Telas |
 |:---:|---|---|
-| 🌹 | **Apresentação** | Início, A consagração e, no rodapé, Quem somos |
+| 🌹 | **Apresentação** | Início, A consagração e Quem somos |
 | 🙏 | **Para ler e rezar** | Evangelho do dia, Orações e Lições |
 
 O botão `Começar` leva da apresentação para a parte de dentro, e o ícone da casa volta ao início.
@@ -135,7 +135,7 @@ A caixa do topo abre a lista das 34 lições fixa no centro da tela, por cima da
 
 ### 👤 Quem somos
 
-O que é o site, de onde vem o conteúdo e quem faz, com os contatos. Fica no `Saiba mais` do rodapé.
+O que é o site, de onde vem o conteúdo e quem faz, com os contatos.
 
 <p align="center">
   <img src="./frontend/assets/tela-quem-somos.png" width="90%" alt="Tela Quem somos., com as seções O site e De onde vem o conteúdo e o cartão Quem faz">
@@ -158,7 +158,7 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
 ### 📱 No celular
 
 <p align="center">
-  <img src="./frontend/assets/celular-inicio.png" width="15%" alt="Página inicial no celular, com o menu em duas linhas: o nome Consagra-te em cima e Início, A consagração e o botão Começar embaixo">
+  <img src="./frontend/assets/celular-inicio.png" width="15%" alt="Página inicial no celular, com o menu em duas linhas: o nome Consagra-te e o botão Começar em cima e Início, A consagração e Quem somos embaixo">
   &nbsp;
   <img src="./frontend/assets/celular-caminho.png" width="15%" alt="Os passos da consagração no celular">
   &nbsp;
