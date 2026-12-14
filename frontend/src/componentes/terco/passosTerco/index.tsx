@@ -4,7 +4,7 @@ import { PASSOS_TERCO } from '../tercoDados'
 import './styles.css'
 
 // Os nove passos, um embaixo do outro: o numero, o que fazer e a oracao, que abre e fecha, para
-// rezar sem sair da tela. No passo das dezenas entram os misterios de cada dia.
+// rezar sem sair da tela. No passo das dezenas entram as pilulas dos misterios.
 function PassosTerco() {
   return (
     <ol className="passos-terco">

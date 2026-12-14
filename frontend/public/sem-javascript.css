@@ -23,3 +23,10 @@
 .oracao-passo__corpo {
   grid-template-rows: 1fr !important;
 }
+
+/* Os misterios do terco, trocados pelas pilulas, aparecem todos, um embaixo do outro. */
+.misterios-terco__cartao {
+  grid-area: auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}

@@ -5,7 +5,7 @@ import App from '../../App'
 import { ROTA_ORACOES } from '../../rotas'
 
 describe('Oracoes', () => {
-  it('o cartao do terco vem antes da Ave-Maria e abre a tela dele, ainda em Oracoes no menu', () => {
+  it('o cartao do terco vem antes da Ave-Maria e abre a tela dele, ainda em Oracoes no menu e com a volta para ca', () => {
     render(
       <MemoryRouter initialEntries={[ROTA_ORACOES]}>
         <App />
@@ -20,5 +20,10 @@ describe('Oracoes', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Santo Terço.' })).toBeInTheDocument()
     expect(document.title).toBe('Santo Terço · Consagra-te')
     expect(screen.getByRole('link', { name: 'Orações', current: true })).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('link', { name: 'Todas as orações' }))
+
+    expect(screen.getByRole('button', { name: /Ave-Maria/ })).toBeInTheDocument()
+    expect(document.title).toBe('Orações · Consagra-te')
   })
 })

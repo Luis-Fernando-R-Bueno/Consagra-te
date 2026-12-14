@@ -79,7 +79,7 @@ Consagra-te/
 │   │   │   ├── evangelho/      a busca das leituras do dia na API, a leitura da resposta e os textos
 │   │   │   ├── sobre/          textos da tela Sobre e o cartão de quem faz
 │   │   │   ├── naoEncontrada/  o aviso da página não encontrada
-│   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, a coroa de estrelas, topo das telas, seções de leitura, pular para o conteúdo e hooks de rolagem (a suave e o aparecer em sequência)
+│   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, a coroa de estrelas, topo das telas, link de voltar, seções de leitura, pular para o conteúdo, a data de hoje em Brasília e hooks de rolagem (a suave e o aparecer em sequência)
 │   │   ├── estilos/            tema e regras globais
 │   │   ├── telas/              inicio, consagracao, licoes, licao, oracoes, terco, evangelho, sobre e naoEncontrada
 │   │   ├── App.tsx             rotas do site
@@ -180,9 +180,10 @@ A âncora do endereço abre a oração dela e rola até ela (ex.: `/oracoes#ave-
 
 Para ensinar a rezar o terço (`/oracoes/terco`), aberta pelo cartão em destaque da tela Orações, que continua marcada no menu. De cima para baixo:
 
+- **A volta:** o link `Todas as orações`, que leva à tela Orações, igual ao das lições.
 - **O caminho do terço:** o desenho de um terço com o número de cada passo no lugar dele e, ao lado, a lista dos passos, que leva a cada um (`/oracoes/terco#passo-3`).
 - **Os nove passos:** o oferecimento, o sinal da cruz, o Creio, o Pai-Nosso, as três Ave-Marias, o Glória ao Pai e o Ó meu Jesus, as cinco dezenas, o agradecimento e a Salve-Rainha. Cada um diz onde a mão está no terço e o que fazer, com a oração num cartão que abre e fecha, como na tela Orações (começam todas fechadas). As orações da tela Orações vêm de lá, pelo id.
-- **Os mistérios:** no passo das dezenas, os gozosos, os luminosos, os dolorosos e os gloriosos, cada grupo num cartão com os dias da semana.
+- **Os mistérios:** no passo das dezenas, os gozosos, os dolorosos, os gloriosos e os luminosos, em quatro pílulas com o nome e os dias da semana. A pílula escolhida mostra os cinco mistérios dela num cartão, e a tela abre já nos do dia (no horário de Brasília, como o Evangelho).
 
 A ordem e os textos do oferecimento e do agradecimento seguem o roteiro "Terço em família" da Arquidiocese de Fortaleza, e os mistérios e os dias, os do Santuário de Fátima. Os textos ficam em `terco/tercoDados`.
 
@@ -288,7 +289,7 @@ npm run build
 
 `npm run test`, na raiz, roda os testes do frontend (Vitest) e os dos scripts (`node --test scripts/*.test.mjs`).
 
-- **Frontend:** o menu de cada parte do site, o título da aba e a rolagem ao trocar de tela; os dados das orações e das lições (ids, ordem, títulos e as orações apontadas pelo id); a lista das orações e a âncora; o cartão do terço, que abre a tela dele, os nove passos, os mistérios de cada dia da semana e as contas do desenho; a grade e a tela de cada lição (o texto, o quadro `Medite`, a troca de lição e o `O que senti` guardado por lição); as leituras do dia (a data em Brasília, a leitura da resposta da API, os versículos e as estrofes, o aviso enquanto busca, o erro com o `Tentar de novo` e as leituras já buscadas); a tela Sobre, o rodapé e a página não encontrada.
+- **Frontend:** o menu de cada parte do site, o título da aba e a rolagem ao trocar de tela; os dados das orações e das lições (ids, ordem, títulos e as orações apontadas pelo id); a lista das orações e a âncora; o cartão do terço, que abre a tela dele, os nove passos, os mistérios de cada dia da semana (a tela abre nos do dia) e as contas do desenho; a grade e a tela de cada lição (o texto, o quadro `Medite`, a troca de lição e o `O que senti` guardado por lição); as leituras do dia (a data em Brasília, a leitura da resposta da API, os versículos e as estrofes, o aviso enquanto busca, o erro com o `Tentar de novo` e as leituras já buscadas); a tela Sobre, o rodapé e a página não encontrada.
 - **Páginas geradas no build:** a lista das 41 páginas, o HTML montado de cada uma, o sitemap, o `robots.txt` e o `llms.txt`, e o React assumindo o HTML gerado sem nenhuma diferença.
 - **Scripts:** a versão do Node, a quebra de linha do `package-lock`, o aviso do git e a arte (os arquivos iguais aos do gerador e o tamanho dos ícones e da prévia).
 - A rolagem suave e as animações da apresentação e a arte são conferidas no navegador.

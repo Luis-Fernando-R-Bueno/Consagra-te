@@ -1,6 +1,6 @@
 /* Coluna de leitura, um pouco mais estreita que a da tela Sobre: a licao e para ler devagar. */
 .pagina-licao {
-  max-width: calc(var(--coluna-leitura) + 2 * var(--conteudo-margem));
+  max-width: calc(720px + 2 * var(--conteudo-margem));
 }
 
 .pagina-licao__cabecalho {

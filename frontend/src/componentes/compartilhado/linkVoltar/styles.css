@@ -1,0 +1,13 @@
+.link-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.link-voltar:hover {
+  color: var(--color-text);
+}

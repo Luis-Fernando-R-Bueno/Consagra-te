@@ -1,6 +1,7 @@
-import { ArrowLeft, ChevronDown } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
+import { ChevronDown } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import { ROTA_LICOES, rotaDaLicao } from '../../../rotas'
+import LinkVoltar from '../../compartilhado/linkVoltar'
 import { LICOES } from '../licoesDados'
 import './styles.css'
 
@@ -15,10 +16,7 @@ function SeletorLicao({ numero }: SeletorLicaoProps) {
 
   return (
     <div className="seletor-licao">
-      <Link className="seletor-licao__voltar" to={ROTA_LICOES}>
-        <ArrowLeft size={18} strokeWidth={2.25} aria-hidden="true" />
-        Todas as lições
-      </Link>
+      <LinkVoltar para={ROTA_LICOES} texto="Todas as lições" />
       <label className="seletor-licao__campo">
         <span className="visualmente-oculto">Escolher a lição</span>
         <select

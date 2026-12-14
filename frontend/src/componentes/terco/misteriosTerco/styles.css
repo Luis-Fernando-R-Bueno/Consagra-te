@@ -1,42 +1,106 @@
 .misterios-terco {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 12px;
   margin-top: 24px;
 }
 
-.misterios-terco__grupo {
-  padding: 24px;
+.misterios-terco__pilulas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 156px));
+  justify-content: center;
+  gap: 8px;
+}
+
+.misterios-terco__pilula {
+  display: grid;
+  align-content: center;
+  min-height: 60px;
+  padding: 8px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--color-text);
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.misterios-terco__pilula:hover {
+  border-color: var(--color-text);
+}
+
+/* A escolhida, branca com o texto escuro, como o botao principal. */
+.misterios-terco__pilula[aria-selected='true'] {
+  border-color: var(--color-inverse);
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+}
+
+.misterios-terco__nome {
+  font-weight: 700;
+}
+
+.misterios-terco__dias {
+  font-size: 0.8125rem;
+}
+
+/* Os quatro cartoes no mesmo lugar, um sobre o outro: a altura e sempre a do maior, e a pagina nao
+   pula ao trocar. O `visibility` esconde os outros tambem do teclado e do leitor de tela. */
+.misterios-terco__cartoes {
+  display: grid;
+  margin-top: 12px;
   border-radius: var(--raio-cartao);
   background: var(--color-surface-subtle);
 }
 
-.misterios-terco__dias {
-  color: var(--color-marca);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.misterios-terco__cartao {
+  grid-area: 1 / 1;
+  padding: clamp(24px, 4vw, 32px);
+  border-radius: var(--raio-cartao);
+  transition: opacity 0.25s ease;
+}
+
+.misterios-terco__cartao[hidden] {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
 }
 
 .misterios-terco__titulo {
-  margin-top: 4px;
   font-family: var(--fonte-titulo);
   font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.2;
+  text-align: center;
 }
 
 .misterios-terco__lista {
   display: grid;
-  gap: 8px;
+  gap: 10px;
   margin-top: 16px;
-  padding-left: 22px;
+  font-size: 1.0625rem;
   line-height: 1.45;
-  list-style: decimal;
+  text-wrap: balance;
 }
 
-.misterios-terco__lista li::marker {
+/* Os algarismos da mesma largura, para os textos comecarem alinhados. */
+.misterios-terco__numero {
   color: var(--color-marca);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
+}
+
+/* "Misterio: contemplamos", que se repete em todos, mais apagado: o olho vai direto ao
+   misterio. */
+.misterios-terco__apagado {
+  color: var(--color-text-muted);
+}
+
+/* Sem espaco para as quatro lado a lado: duas em cima e duas embaixo. */
+@media (max-width: 760px) {
+  .misterios-terco__pilulas {
+    grid-template-columns: repeat(2, minmax(0, 156px));
+  }
 }

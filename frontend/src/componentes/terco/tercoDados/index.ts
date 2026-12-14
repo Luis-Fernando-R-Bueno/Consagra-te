@@ -19,8 +19,12 @@ export type PassoTerco = {
 }
 
 export type GrupoDeMisterios = {
-  titulo: string
+  // Sem o "Misterios" (ex.: Gozosos), como aparece na pilula.
+  nome: string
   dias: string
+  // Os mesmos dias em numero, de 0 (domingo) a 6 (sabado).
+  diasDaSemana: number[]
+  // A continuacao de "contemplamos", que a tela escreve antes de cada um.
   misterios: string[]
 }
 
@@ -111,51 +115,55 @@ export const PASSOS_TERCO: PassoTerco[] = [
   },
 ]
 
-// Os vinte misterios, na ordem da vida de Jesus, com os dias em que cada grupo e rezado (os do
-// Santuario de Fatima: https://www.fatima.pt/pt/pages/terco).
+// Os vinte misterios, com os luminosos por ultimo (os mais novos, de 2002), e os dias em que cada
+// grupo e rezado (os do Santuario de Fatima: https://www.fatima.pt/pt/pages/terco).
 export const GRUPOS_DE_MISTERIOS: GrupoDeMisterios[] = [
   {
-    titulo: 'Mistérios Gozosos',
+    nome: 'Gozosos',
     dias: 'Segunda e sábado',
+    diasDaSemana: [1, 6],
     misterios: [
-      'A anunciação do Anjo a Nossa Senhora',
-      'A visitação de Nossa Senhora a Santa Isabel',
-      'O nascimento de Jesus em Belém',
-      'A apresentação do Menino Jesus no Templo',
-      'A perda e o encontro do Menino Jesus no Templo',
+      'a anunciação do Anjo a Nossa Senhora',
+      'a visitação de Nossa Senhora a Santa Isabel',
+      'o nascimento de Jesus em Belém',
+      'a apresentação do Menino Jesus no Templo',
+      'a perda e o encontro do Menino Jesus no Templo',
     ],
   },
   {
-    titulo: 'Mistérios Luminosos',
-    dias: 'Quinta',
-    misterios: [
-      'O batismo de Jesus no rio Jordão',
-      'A revelação de Jesus nas bodas de Caná',
-      'O anúncio do Reino de Deus e o convite à conversão',
-      'A transfiguração de Jesus',
-      'A instituição da Eucaristia',
-    ],
-  },
-  {
-    titulo: 'Mistérios Dolorosos',
+    nome: 'Dolorosos',
     dias: 'Terça e sexta',
+    diasDaSemana: [2, 5],
     misterios: [
-      'A agonia de Jesus no Horto das Oliveiras',
-      'A flagelação de Jesus',
-      'A coroação de espinhos',
-      'Jesus carrega a cruz até o Calvário',
-      'A crucificação e a morte de Jesus',
+      'a agonia de Jesus no Horto das Oliveiras',
+      'a flagelação de Jesus',
+      'a coroação de espinhos',
+      'Jesus carregando a cruz até o Calvário',
+      'a crucificação e a morte de Jesus',
     ],
   },
   {
-    titulo: 'Mistérios Gloriosos',
+    nome: 'Gloriosos',
     dias: 'Quarta e domingo',
+    diasDaSemana: [3, 0],
     misterios: [
-      'A ressurreição de Jesus',
-      'A ascensão de Jesus ao céu',
-      'A vinda do Espírito Santo sobre Nossa Senhora e os Apóstolos',
-      'A assunção de Nossa Senhora ao céu',
-      'A coroação de Nossa Senhora como Rainha do céu e da terra',
+      'a ressurreição de Jesus',
+      'a ascensão de Jesus ao céu',
+      'a vinda do Espírito Santo sobre Nossa Senhora e os Apóstolos',
+      'a assunção de Nossa Senhora ao céu',
+      'a coroação de Nossa Senhora como Rainha do céu e da terra',
+    ],
+  },
+  {
+    nome: 'Luminosos',
+    dias: 'Quinta',
+    diasDaSemana: [4],
+    misterios: [
+      'o batismo de Jesus no rio Jordão',
+      'a revelação de Jesus nas bodas de Caná',
+      'o anúncio do Reino de Deus e o convite à conversão',
+      'a transfiguração de Jesus',
+      'a instituição da Eucaristia',
     ],
   },
 ]

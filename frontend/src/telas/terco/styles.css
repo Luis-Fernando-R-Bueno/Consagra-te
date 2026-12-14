@@ -1,0 +1,14 @@
+/* Mais larga que as outras telas de uma coluna, para o desenho e a lista dos passos lado a lado. */
+.pagina-terco {
+  max-width: calc(960px + 2 * var(--conteudo-margem));
+}
+
+/* A volta para as oracoes na mesma altura que a barra do topo das licoes. */
+.pagina-terco .link-voltar {
+  margin-top: clamp(24px, 4vw, 40px);
+}
+
+/* Com o link em cima, o titulo precisa de menos respiro que o das outras telas. */
+.pagina-terco .cabecalho-tela {
+  padding-top: clamp(32px, 5vw, 56px);
+}

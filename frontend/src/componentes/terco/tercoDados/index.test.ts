@@ -21,8 +21,16 @@ describe('GRUPOS_DE_MISTERIOS', () => {
   })
 
   it('cada dia da semana tem um grupo, e so um', () => {
-    const dias = GRUPOS_DE_MISTERIOS.flatMap((grupo) => grupo.dias.toLowerCase().split(' e '))
+    const dias = GRUPOS_DE_MISTERIOS.flatMap(({ diasDaSemana }) => diasDaSemana)
 
-    expect(dias.sort()).toEqual(['domingo', 'quarta', 'quinta', 'segunda', 'sexta', 'sábado', 'terça'].sort())
+    expect(dias.sort()).toEqual([0, 1, 2, 3, 4, 5, 6])
+  })
+
+  it('os dias escritos na pilula sao os mesmos em numero', () => {
+    const semana = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado']
+
+    for (const { dias, diasDaSemana } of GRUPOS_DE_MISTERIOS) {
+      expect(dias.toLowerCase()).toBe(diasDaSemana.map((dia) => semana[dia]).join(' e '))
+    }
   })
 })

@@ -7,20 +7,6 @@
   padding-top: clamp(24px, 4vw, 40px);
 }
 
-.seletor-licao__voltar {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--color-text-muted);
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.seletor-licao__voltar:hover {
-  color: var(--color-text);
-}
-
 /* A caixa nativa (boa no celular e para leitor de tela), em pilula, com a seta desenhada por cima. */
 .seletor-licao__campo {
   position: relative;

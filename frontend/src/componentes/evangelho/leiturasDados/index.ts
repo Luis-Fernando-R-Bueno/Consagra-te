@@ -1,3 +1,5 @@
+import type { DataDoDia } from '../../compartilhado/dataDeHoje'
+
 // As leituras do dia (a primeira, o salmo, a segunda, quando ha, e o Evangelho) vem da API Liturgia Diaria
 // (https://github.com/Dancrf/liturgia-diaria), que traz a liturgia da CNBB de cada dia. O navegador
 // busca ao abrir a tela, e o site nunca precisa ser atualizado.
@@ -5,12 +7,6 @@ export const ENDERECO_DA_API = 'https://liturgia.up.railway.app/v2/'
 
 // Onde ler a liturgia do dia se a API nao responder.
 export const ENDERECO_DA_LITURGIA_CNBB = 'https://www.cnbb.org.br/liturgia-diaria/'
-
-export type DataDoDia = {
-  dia: number
-  mes: number
-  ano: number
-}
 
 export type Leitura = {
   // Ex.: "Is 41,13-20".
@@ -38,20 +34,6 @@ export type LeiturasDoDia = {
   // So nos domingos e nas solenidades; nos outros dias a API manda a lista vazia.
   segundaLeitura?: Leitura
   evangelho: Leitura
-}
-
-// O dia de hoje no Brasil (horario de Brasilia), e nao no fuso do aparelho, para as leituras serem
-// as do dia no calendario da CNBB.
-export function dataDeHoje(agora: Date = new Date()): DataDoDia {
-  const partes = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Sao_Paulo',
-    day: 'numeric',
-    month: 'numeric',
-    year: 'numeric',
-  }).formatToParts(agora)
-  const parte = (tipo: string) => Number(partes.find(({ type }) => type === tipo)?.value)
-
-  return { dia: parte('day'), mes: parte('month'), ano: parte('year') }
 }
 
 export function chaveDaData({ dia, mes, ano }: DataDoDia): string {

@@ -1,6 +1,5 @@
 import {
   ENDERECO_DA_API,
-  dataDeHoje,
   dataPorExtenso,
   dividirEstrofes,
   dividirParagrafos,
@@ -36,14 +35,6 @@ const RESPOSTA = {
   cor: 'Rosa',
   leituras: { primeiraLeitura: [PRIMEIRA], salmo: [SALMO], segundaLeitura: [SEGUNDA], evangelho: [EVANGELHO] },
 }
-
-describe('dataDeHoje', () => {
-  it('usa o dia no horario de Brasilia, e nao o do aparelho', () => {
-    // 02:30 em Greenwich e ainda 23:30 do dia anterior em Brasilia.
-    expect(dataDeHoje(new Date('2026-12-11T02:30:00Z'))).toEqual({ dia: 10, mes: 12, ano: 2026 })
-    expect(dataDeHoje(new Date('2026-12-11T03:30:00Z'))).toEqual({ dia: 11, mes: 12, ano: 2026 })
-  })
-})
 
 describe('enderecoDasLeituras', () => {
   it('pede a liturgia do dia', () => {

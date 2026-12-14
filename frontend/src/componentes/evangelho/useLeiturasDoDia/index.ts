@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { chaveDaData, dataDeHoje, enderecoDasLeituras, extrairLeituras, type LeiturasDoDia } from '../leiturasDados'
+import { dataDeHoje } from '../../compartilhado/dataDeHoje'
+import { chaveDaData, enderecoDasLeituras, extrairLeituras, type LeiturasDoDia } from '../leiturasDados'
 
 export type SituacaoLeituras =
   | { situacao: 'carregando' }
