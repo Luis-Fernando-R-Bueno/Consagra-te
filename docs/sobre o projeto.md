@@ -79,7 +79,7 @@ Consagra-te/
 │   │   │   ├── evangelho/      a busca das leituras do dia na API, a leitura da resposta e os textos
 │   │   │   ├── sobre/          textos da tela Sobre e o cartão de quem faz
 │   │   │   ├── naoEncontrada/  o aviso da página não encontrada
-│   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, a coroa de estrelas, topo das telas, link de voltar, seções de leitura, pular para o conteúdo, a data de hoje em Brasília e hooks de rolagem (a suave e o aparecer em sequência)
+│   │   │   └── compartilhado/  layout, menu, nome do site, letras que rolam, rodapé, contatos, a coroa de estrelas, topo das telas, faixa da citação, link de voltar, seções de leitura, pular para o conteúdo, a data de hoje em Brasília e hooks de rolagem (a suave e o aparecer em sequência)
 │   │   ├── estilos/            tema e regras globais
 │   │   ├── telas/              inicio, consagracao, licoes, licao, oracoes, terco, evangelho, sobre e naoEncontrada
 │   │   ├── App.tsx             rotas do site
@@ -181,6 +181,7 @@ A âncora do endereço abre a oração dela e rola até ela (ex.: `/oracoes#ave-
 Para ensinar a rezar o terço (`/oracoes/terco`), aberta pelo cartão em destaque da tela Orações, que continua marcada no menu. De cima para baixo:
 
 - **A volta:** o link `Todas as orações`, que leva à tela Orações, igual ao das lições.
+- **Citação:** `“Rezem o terço todos os dias.”` (Nossa Senhora, em Fátima, 1917), na mesma faixa da citação da página inicial.
 - **O caminho do terço:** o desenho de um terço com o número de cada passo no lugar dele e, ao lado, a lista dos passos, que leva a cada um (`/oracoes/terco#passo-3`).
 - **Os nove passos:** o oferecimento, o sinal da cruz, o Creio, o Pai-Nosso, as três Ave-Marias, o Glória ao Pai e o Ó meu Jesus, as cinco dezenas, o agradecimento e a Salve-Rainha. Cada um diz onde a mão está no terço e o que fazer, com a oração num cartão que abre e fecha, como na tela Orações (começam todas fechadas). As orações da tela Orações vêm de lá, pelo id.
 - **Os mistérios:** no passo das dezenas, os gozosos, os dolorosos, os gloriosos e os luminosos, em quatro pílulas com o nome e os dias da semana. A pílula escolhida mostra os cinco mistérios dela num cartão, e a tela abre já nos do dia (no horário de Brasília, como o Evangelho).

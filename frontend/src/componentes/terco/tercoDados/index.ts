@@ -28,6 +28,13 @@ export type GrupoDeMisterios = {
   misterios: string[]
 }
 
+// O pedido de Nossa Senhora aos pastorinhos, na faixa do comeco da tela: o inicio da frase de 13 de
+// maio de 1917, nas Memorias da Irma Lucia (https://www.fatima.pt/pt/pages/narrativa-das-aparicoes).
+export const CITACAO_DO_TERCO = {
+  frase: 'Rezem o terço todos os dias.',
+  fonte: 'Nossa Senhora, em Fátima · 1917',
+}
+
 // Os nove passos do terco, numerados tambem no desenho (desenhoTerco). As oracoes vem da tela
 // Oracoes, pelo id; o oferecimento e o agradecimento, que so se rezam no terco, ficam aqui. A ordem e
 // os dois textos seguem o roteiro "Terço em família" da Arquidiocese de Fortaleza.

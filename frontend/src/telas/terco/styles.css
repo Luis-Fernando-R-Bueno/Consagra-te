@@ -3,12 +3,13 @@
   max-width: calc(960px + 2 * var(--conteudo-margem));
 }
 
-/* A volta para as oracoes na mesma altura que a barra do topo das licoes. */
-.pagina-terco .link-voltar {
-  margin-top: clamp(24px, 4vw, 40px);
+/* A volta para as oracoes no alto da faixa, na mesma altura que a barra do topo das licoes e alinhada
+   com a coluna da tela. Fica por cima do respiro da faixa, que assim continua igual a da pagina inicial. */
+.tela-terco .secao-citacao {
+  position: relative;
 }
 
-/* Com o link em cima, o titulo precisa de menos respiro que o das outras telas. */
-.pagina-terco .cabecalho-tela {
-  padding-top: clamp(32px, 5vw, 56px);
+.terco-volta {
+  position: absolute;
+  inset: clamp(24px, 4vw, 40px) 0 auto;
 }
