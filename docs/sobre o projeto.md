@@ -171,7 +171,7 @@ Uma lição que ainda não tem o texto no site tem a mesma tela, sem o texto e a
 
 ## Tela Orações
 
-No topo, antes da lista, um cartão em destaque, em vermelho, leva à tela Santo Terço.
+No topo, antes da lista, um cartão em destaque, com as ondas vermelhas do botão `Começar`, leva à tela Santo Terço.
 
 A lista das 10 orações, em ordem alfabética: Ave-Maria, Creio, Glória ao Pai, Lembrai-vos, Ó meu Jesus, Ó Senhora minha, Pai-Nosso, Salve-Rainha, Santo Anjo e Sinal da Cruz. Cada oração é um cartão com o nome e uma frase, que abre o texto inteiro; várias podem ficar abertas ao mesmo tempo, e o texto fechado fica fora do Tab e do leitor de tela.
 

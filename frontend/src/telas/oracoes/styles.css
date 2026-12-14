@@ -1,4 +1,15 @@
 /* A lista fica numa coluna de leitura, mais estreita que o conteudo. */
 .pagina-oracoes {
+  --espaco-do-terco: clamp(32px, 4vw, 40px);
+
   max-width: calc(820px + 2 * var(--conteudo-margem));
+}
+
+/* O mesmo espaco acima (o fim do topo da tela) e abaixo do cartao do terco. */
+.pagina-oracoes .cabecalho-tela {
+  padding-bottom: var(--espaco-do-terco);
+}
+
+.pagina-oracoes .cartao-terco {
+  margin-bottom: var(--espaco-do-terco);
 }

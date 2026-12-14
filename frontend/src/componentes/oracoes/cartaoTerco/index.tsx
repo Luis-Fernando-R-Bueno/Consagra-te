@@ -4,10 +4,10 @@ import { ROTA_TERCO } from '../../../rotas'
 import './styles.css'
 
 // Cartao em destaque no topo da tela Oracoes, antes da lista: leva a tela que ensina a rezar o
-// terco. Em tom de vermelho, para nao se confundir com as oracoes, que abrem ali mesmo.
+// terco. Com as ondas vermelhas do botao Comecar do menu (.com-ondas), para nao se confundir com as oracoes, que abrem ali mesmo.
 function CartaoTerco() {
   return (
-    <Link className="cartao-terco" to={ROTA_TERCO}>
+    <Link className="cartao-terco com-ondas" to={ROTA_TERCO}>
       <span className="cartao-terco__textos">
         <span className="cartao-terco__titulo">Santo Terço</span>
         <span className="cartao-terco__texto">Aprenda a rezar o terço, passo a passo.</span>

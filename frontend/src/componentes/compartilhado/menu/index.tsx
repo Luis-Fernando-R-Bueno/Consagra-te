@@ -49,7 +49,7 @@ function Menu() {
             <House size={20} strokeWidth={2} aria-hidden="true" />
           </Link>
         ) : (
-          <Link className="botao botao--seta menu__comecar" to={BOTAO_COMECAR.destino}>
+          <Link className="botao botao--seta com-ondas menu__comecar" to={BOTAO_COMECAR.destino}>
             <span className="botao__texto">{BOTAO_COMECAR.rotulo}</span>
             <ArrowRight className="botao__seta" size={16} strokeWidth={2.25} aria-hidden="true" />
           </Link>

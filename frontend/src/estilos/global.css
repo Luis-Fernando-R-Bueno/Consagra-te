@@ -254,6 +254,61 @@ button {
   transform: translate(0, -50%);
 }
 
+/* Fundo com ondas, do botao Comecar e do cartao do terco: a superficie mais forte e, do lado direito,
+   duas ondas vermelhas transparentes, em pe, que andam em sentidos contrarios (uma sobe e a outra
+   desce). Onde uma passa por cima da outra, a cor fica mais forte. A altura e o tempo de cada onda
+   acompanham o tamanho de quem usa. */
+.com-ondas {
+  --onda-que-sobe: 48px;
+  --onda-que-desce: 60px;
+  --onda-desvio: 18px;
+  --onda-tempo: 6s;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-surface-forte);
+}
+
+/* Cada onda e o degrade recortado pelo desenho da onda.svg, que se repete de cima para baixo: o
+   recorte anda exatamente uma repeticao, e o movimento recomeca sem emenda. */
+.com-ondas::before,
+.com-ondas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, var(--color-surface-forte), var(--color-marca) 80%);
+  opacity: 0.55;
+  mask: url('./onda.svg') 0 0 / 100% var(--onda-que-sobe) repeat-y;
+  animation: onda-sobe var(--onda-tempo) linear infinite;
+}
+
+.com-ondas::after {
+  mask-position: var(--onda-desvio) 0;
+  mask-size: 100% var(--onda-que-desce);
+  animation: onda-desce calc(var(--onda-tempo) * 1.5) linear infinite;
+}
+
+@keyframes onda-sobe {
+  to {
+    mask-position: 0 calc(var(--onda-que-sobe) * -1);
+  }
+}
+
+@keyframes onda-desce {
+  to {
+    mask-position: var(--onda-desvio) var(--onda-que-desce);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .com-ondas::before,
+  .com-ondas::after {
+    animation: none;
+  }
+}
+
 /* Cor dos cartoes cinza da pagina inicial (os das licoes ficam na cor dos cartoes das oracoes): o
    fundo cinza (a superficie escura tingida com 14% do cinza
    #828080) e o destaque vermelho (numero e circulo do icone). */

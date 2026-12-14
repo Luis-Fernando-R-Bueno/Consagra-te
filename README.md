@@ -109,10 +109,10 @@ As leituras da missa de hoje, na ordem da missa: a primeira leitura, o salmo res
 
 ### 🙏 Orações
 
-As orações básicas da vida cristã e as de Nossa Senhora, em ordem alfabética, em cartões que abrem e fecham. O texto aparece em serifa de leitura, várias podem ficar abertas ao mesmo tempo, e um link como `/oracoes#ave-maria` já abre a oração dele. No topo, o cartão em vermelho leva à tela do Santo Terço.
+As orações básicas da vida cristã e as de Nossa Senhora, em ordem alfabética, em cartões que abrem e fecham. O texto aparece em serifa de leitura, várias podem ficar abertas ao mesmo tempo, e um link como `/oracoes#ave-maria` já abre a oração dele. No topo, o cartão com as ondas vermelhas leva à tela do Santo Terço.
 
 <p align="center">
-  <img src="./frontend/assets/tela-oracoes.png" width="90%" alt="Tela Orações para cada dia., com o cartão vermelho do Santo Terço no topo e a lista das orações em ordem alfabética, com a Ave-Maria aberta">
+  <img src="./frontend/assets/tela-oracoes.png" width="90%" alt="Tela Orações para cada dia., com o cartão do Santo Terço no topo, com ondas vermelhas e a seta num círculo preto, e a lista das orações em ordem alfabética, com a Ave-Maria aberta">
 </p>
 
 ### 📿 Santo Terço
