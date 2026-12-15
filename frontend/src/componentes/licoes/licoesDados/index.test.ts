@@ -77,7 +77,7 @@ describe('meditesDaLicao', () => {
     expect(meditesDaLicao(1)).toEqual([
       [
         'Salve, Virgem Maria, Santuário da Santíssima Trindade',
-        'Salve, Virgem Maria, Paraíso Terrestre do novo Adão, Nosso Senhor Jesus Cristo, cuja presença salvou a humanidade',
+        'Salve, Virgem Maria, Paraíso terrestre do novo Adão, Nosso Senhor Jesus Cristo, cuja presença salvou a humanidade',
         'Salve, Virgem Maria, Tesoureira de todas as graças',
       ],
     ])
@@ -94,6 +94,10 @@ describe('meditesDaLicao', () => {
     ])
   })
 
+  it('a licao sem o quadro na apostila nao tem nenhum', () => {
+    expect(meditesDaLicao(8)).toEqual([])
+  })
+
   it('a licao que ainda nao tem os dela mostra um quadro com as saudacoes padrao', () => {
     TITULOS_LICOES.filter(({ numero }) => !comOsDela.includes(numero)).forEach(({ numero }) =>
       expect(meditesDaLicao(numero)).toEqual([SAUDACOES_PADRAO_DO_MEDITE]),
@@ -103,7 +107,6 @@ describe('meditesDaLicao', () => {
   it('so tem quadros de licoes do sumario, cada um com tres saudacoes diferentes, sem o ":" do fim (o quadro poe)', () => {
     comOsDela.forEach((numero) => {
       expect(numeroDoEndereco(String(numero))).toBe(numero)
-      expect(meditesDaLicao(numero).length).toBeGreaterThan(0)
       meditesDaLicao(numero).forEach((saudacoes) => {
         expect(new Set(saudacoes).size).toBe(3)
         saudacoes.forEach((saudacao) => expect(saudacao).not.toMatch(/^\s|[\s:;,.]$/))

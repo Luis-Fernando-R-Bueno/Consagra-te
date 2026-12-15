@@ -164,8 +164,8 @@ const FILHA_MAE_E_ESPOSA: SaudacoesDoMedite = [
   'Salve, Virgem Maria, Esposa do Espírito Santo',
 ]
 
-// Os quadros Medite de cada licao, pelo numero, na ordem da apostila: um quadro na maioria, e mais
-// de um (iguais ou diferentes) nas licoes que os trazem. As saudacoes seguem a apostila, com a
+// Os quadros Medite de cada licao, pelo numero, na ordem da apostila: um quadro na maioria, mais
+// de um (iguais ou diferentes) nas licoes que os trazem e nenhum na que nao tem (a 8). As saudacoes seguem a apostila, com a
 // pontuacao da norma (as virgulas do vocativo e do aposto: "Salve, Virgem Maria, Santuário…"); quase
 // todas comecam assim, mas um quadro pode trazer outros versos (o primeiro da licao 5, do Angelus).
 // Entram aos poucos. Enquanto o texto da licao nao esta no site, os quadros ficam um depois do outro.
@@ -173,7 +173,7 @@ export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = 
   1: [
     [
       'Salve, Virgem Maria, Santuário da Santíssima Trindade',
-      'Salve, Virgem Maria, Paraíso Terrestre do novo Adão, Nosso Senhor Jesus Cristo, cuja presença salvou a humanidade',
+      'Salve, Virgem Maria, Paraíso terrestre do novo Adão, Nosso Senhor Jesus Cristo, cuja presença salvou a humanidade',
       'Salve, Virgem Maria, Tesoureira de todas as graças',
     ],
   ],
@@ -204,6 +204,46 @@ export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = 
       'Salve, Virgem Maria, Soberana do céu e da terra',
       'Salve, Virgem Maria, Condutora dos exércitos celestes',
       'Salve, Virgem Maria, Reparadora do gênero humano',
+    ],
+  ],
+  6: [
+    [
+      'Salve, Virgem Maria, Vencedora dos inimigos de Deus',
+      'Salve, Virgem Maria, de caridade ardente e de orações sublimes',
+      'Salve, Virgem Maria, de humildade e mortificação profundas',
+    ],
+  ],
+  7: [
+    [
+      'Salve, Virgem Maria, Sublime necessidade de Deus e dos homens',
+      'Salve, Virgem Maria, Sublime Rainha de todos os Santos',
+      'Salve, Virgem Maria, Corredentora nossa',
+    ],
+    [
+      'Salve, Virgem Maria, Tesoureira do Coração de Jesus',
+      'Salve, Virgem Maria, Paraíso terrestre da humanidade pecadora',
+      'Salve, Virgem Maria, Bendita árvore da vida, que nos deu por fruto o Salvador',
+    ],
+  ],
+  // Sem o quadro Medite na apostila.
+  8: [],
+  9: [
+    [
+      'Salve, Virgem Maria, Perfeito modelo da santidade',
+      'Salve, Virgem Maria, Poderoso auxílio contra o inimigo',
+      'Salve, Virgem Maria, Poderosa combatente sob o estandarte da fé',
+    ],
+    [
+      'Salve, Virgem Maria, Rainha dos últimos tempos',
+      'Salve, Virgem Maria, Vencedora das batalhas celestiais',
+      'Salve, Virgem Maria, cujos pés esmagam a cabeça da serpente infernal',
+    ],
+  ],
+  10: [
+    [
+      'Salve, Virgem Maria, Recrutadora dos exércitos celestes',
+      'Salve, Virgem Maria, cuja força e proteção são garantias de vitória aos seus consagrados',
+      'Salve, Virgem Maria, Arma secreta e poderosa de Deus Pai contra o mal',
     ],
   ],
 }

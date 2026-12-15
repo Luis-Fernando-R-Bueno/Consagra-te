@@ -14,7 +14,8 @@ Só o que ainda não foi feito ou decidido. Quando um item é concluído, ele sa
 
 ## Lições
 
-- **Tri Maria de cada lição:** "Tri Maria" é só o nome que usamos na conversa para o quadro `Medite`, e não vai para o site. As três frases antes de cada `Ave Maria…` mudam de lição para lição; hoje todas as lições mostram as mesmas três, e cada lição continua com elas até a Tri Maria dela chegar. As frases chegam aos poucos, uma lição de cada vez, e entram em `MEDITES_DAS_LICOES` (`licoes/licoesDados`). Recebidas: lições 1 a 5 (a 3 tem dois quadros iguais, e a 4 e a 5, dois diferentes). Faltam: 6 a 34. Quando o texto das lições 3, 4 e 5 for digitado, decidir onde fica o segundo quadro no meio do texto.
+- **Tri Maria de cada lição:** "Tri Maria" é só o nome que usamos na conversa para o quadro `Medite`, e não vai para o site. As três frases antes de cada `Ave Maria…` mudam de lição para lição; a lição cuja Tri Maria ainda não chegou mostra as três saudações padrão. As frases chegam aos poucos, uma lição de cada vez, e entram em `MEDITES_DAS_LICOES` (`licoes/licoesDados`). Recebidas: lições 1 a 10 (a 3 tem dois quadros iguais; a 4, a 5, a 7 e a 9, dois diferentes; e a 8 não tem quadro). Faltam: 11 a 34. Quando o texto das lições 3, 4, 5, 7 e 9 for digitado, decidir onde fica o segundo quadro no meio do texto.
+- **Corredentora e Mediadora:** conferir, com o que está em `docs/tri maria.md`, o título `Corredentora` (lição 7) e as frases sobre as graças (lições 1, 4 e 7), diante da nota *Mater Populi fidelis*. Por enquanto, ficam como na apostila.
 - **Marcador da última lição:** mostrar em que lição a pessoa parou, guardado no navegador, sem conta. Fica para depois. O site não controla atraso nem marca lições como feitas.
 
 ## Santo Terço

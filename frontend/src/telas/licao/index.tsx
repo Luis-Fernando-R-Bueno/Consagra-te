@@ -1,8 +1,9 @@
 // Tela de uma licao (/licoes/1 ate /licoes/34). So composicao: a barra para trocar de licao, o
-// titulo e o subtitulo, o texto com as oracoes no meio, o quadro Medite (com as saudacoes da licao,
-// e mais de um nas licoes em que a apostila os traz), a oracao do fim, o Diario espiritual (para
-// escrever sobre o momento de oracao) e a licao anterior e a seguinte. Enquanto o texto da licao nao
-// esta no site, ela tem so o titulo, o subtitulo, o quadro Medite e o Diario espiritual.
+// titulo e o subtitulo, o texto com as oracoes no meio, o quadro Medite (com as saudacoes da licao;
+// mais de um, ou nenhum, nas licoes em que a apostila e assim), a oracao do fim, o Diario espiritual
+// (para escrever sobre o momento de oracao) e a licao anterior e a seguinte. Enquanto o texto da
+// licao nao esta no site, ela tem so o titulo, o subtitulo, o quadro Medite (quando tem) e o Diario
+// espiritual.
 import { useParams } from 'react-router-dom'
 import useTituloPagina, { tituloDaLicao } from '../../componentes/compartilhado/useTituloPagina'
 import AnotacaoLicao from '../../componentes/licoes/anotacaoLicao'

@@ -71,6 +71,14 @@ describe('Licao', () => {
     expect(segundo).toHaveTextContent('Salve, Virgem Maria, Tesoureira do Coração de Jesus: Ave Maria…')
   })
 
+  it('a licao sem o quadro Medite na apostila fica sem ele', () => {
+    abrir(rotaDaLicao(8))
+
+    expect(screen.getByText('Lição 8 de 34')).toBeInTheDocument()
+    expect(screen.queryByRole('complementary')).not.toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Diário espiritual' })).toBeInTheDocument()
+  })
+
   it('troca de licao pela caixa e pelo link da proxima', () => {
     abrir(rotaDaLicao(1))
 
