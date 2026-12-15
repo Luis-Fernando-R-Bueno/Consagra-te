@@ -3,6 +3,8 @@ import {
   CONTEUDOS_LICOES,
   LICOES,
   MEDITES_DAS_LICOES,
+  ORACAO_PADRAO_DA_LICAO,
+  ORACOES_DAS_LICOES,
   SAUDACOES_PADRAO_DO_MEDITE,
   TITULOS_LICOES,
   TOTAL_LICOES,
@@ -10,6 +12,7 @@ import {
   licoesVizinhas,
   meditesDaLicao,
   numeroDoEndereco,
+  oracaoDaLicao,
   textoDaOracao,
 } from '.'
 
@@ -54,12 +57,14 @@ describe('CONTEUDOS_LICOES', () => {
     })
   })
 
-  it('as oracoes citadas pelo id existem na tela Oracoes', () => {
+  it('as oracoes citadas pelo id (no texto e no quadro Oracao) existem na tela Oracoes', () => {
     const ids = new Set(ORACOES.map(({ id }) => id))
-    const citadas = CONTEUDOS_LICOES.flatMap(({ blocos, oracaoFinal }) => [
-      ...blocos.flatMap((bloco) => (bloco.tipo === 'oracao' ? [bloco.oracao] : [])),
-      oracaoFinal,
-    ]).flatMap((oracao) => ('id' in oracao ? [oracao.id] : []))
+    const citadas = [
+      ...CONTEUDOS_LICOES.flatMap(({ blocos }) =>
+        blocos.flatMap((bloco) => (bloco.tipo === 'oracao' ? [bloco.oracao] : [])),
+      ),
+      ...TITULOS_LICOES.map(({ numero }) => oracaoDaLicao(numero)),
+    ].flatMap((oracao) => ('id' in oracao ? [oracao.id] : []))
 
     citadas.forEach((id) => expect(ids.has(id)).toBe(true))
   })
@@ -111,6 +116,24 @@ describe('meditesDaLicao', () => {
         expect(new Set(saudacoes).size).toBe(3)
         saudacoes.forEach((saudacao) => expect(saudacao).not.toMatch(/^\s|[\s:;,.]$/))
       })
+    })
+  })
+})
+
+describe('oracaoDaLicao', () => {
+  it('toda licao tem a oracao do quadro: a dela ou, enquanto nao chega, a padrao', () => {
+    TITULOS_LICOES.forEach(({ numero }) =>
+      expect(oracaoDaLicao(numero)).toBe(ORACOES_DAS_LICOES[numero] ?? ORACAO_PADRAO_DA_LICAO),
+    )
+    expect(textoDaOracao(ORACAO_PADRAO_DA_LICAO).titulo).toBe('Vinde, Espírito Santo')
+  })
+
+  it('so tem oracoes de licoes do sumario, cada uma com titulo e texto', () => {
+    Object.keys(ORACOES_DAS_LICOES).forEach((numero) => {
+      expect(numeroDoEndereco(numero)).toBe(Number(numero))
+      const { titulo, paragrafos } = textoDaOracao(oracaoDaLicao(Number(numero)))
+      expect(titulo.trim()).not.toBe('')
+      expect(paragrafos.length).toBeGreaterThan(0)
     })
   })
 })

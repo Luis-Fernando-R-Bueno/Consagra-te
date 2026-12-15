@@ -79,6 +79,7 @@ describe('Licao', () => {
 
     expect(screen.getByText('Lição 8 de 34')).toBeInTheDocument()
     expect(screen.queryByRole('complementary')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Oração' })).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Diário espiritual' })).toBeInTheDocument()
   })
 
@@ -116,7 +117,7 @@ describe('Licao', () => {
     expect(screen.getByRole('textbox')).toHaveValue('Senti paz.')
   })
 
-  it('licao sem o texto tem so o titulo, o subtitulo, o quadro Medite e o Diario espiritual', () => {
+  it('licao sem o texto tem so o titulo, o subtitulo, o quadro Medite, o quadro Oracao e o Diario espiritual', () => {
     abrir(rotaDaLicao(15))
 
     expect(
@@ -129,7 +130,9 @@ describe('Licao', () => {
     expect(screen.getAllByRole('complementary').map((quadro) => quadro.getAttribute('aria-label'))).toEqual([
       'Medite',
     ])
-    expect(screen.queryByRole('heading', { name: 'Oração' })).not.toBeInTheDocument()
+    // O quadro Oracao aparece em toda licao, mesmo sem o texto: com a oracao padrao ate chegar a dela.
+    expect(screen.getByRole('region', { name: 'Vinde, Espírito Santo' })).toHaveTextContent(/^Oração/)
+    expect(screen.getByRole('heading', { level: 2, name: 'Oração' })).toBeInTheDocument()
 
     fireEvent.change(screen.getByRole('textbox', { name: /Escreva um pequeno relato/ }), {
       target: { value: 'Li na apostila.' },

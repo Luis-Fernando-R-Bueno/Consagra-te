@@ -261,7 +261,29 @@ export function meditesDaLicao(numero: number): SaudacoesDoMedite[] {
   return MEDITES_DAS_LICOES[numero] ?? [SAUDACOES_PADRAO_DO_MEDITE]
 }
 
-// O texto de uma licao, que entra no site quando e digitado.
+// O quadro Oracao, no fim de toda licao (antes do Diario espiritual): a oracao da propria licao,
+// pelo numero, escrita aqui ou da tela Oracoes pelo id. Entram aos poucos, como as saudacoes do Medite.
+export const ORACOES_DAS_LICOES: Partial<Record<number, OracaoEscrita | OracaoDoSite>> = {}
+
+// A oracao da licao que ainda nao tem a dela em ORACOES_DAS_LICOES. Sai daqui quando as 34
+// estiverem no site.
+export const ORACAO_PADRAO_DA_LICAO: OracaoEscrita = {
+  titulo: 'Vinde, Espírito Santo',
+  paragrafos: [
+    'Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor.',
+    'V. Enviai o vosso Espírito, e tudo será criado.',
+    'R. E renovareis a face da terra.',
+    'Oremos: Ó Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo, concedei-nos que no mesmo Espírito saibamos o que é reto e gozemos sempre de sua consolação. Por Cristo, Senhor nosso. Amém.',
+  ],
+}
+
+// A oracao do quadro Oracao da licao: a dela ou, enquanto nao chega, a padrao.
+export function oracaoDaLicao(numero: number): OracaoEscrita | OracaoDoSite {
+  return ORACOES_DAS_LICOES[numero] ?? ORACAO_PADRAO_DA_LICAO
+}
+
+// O texto de uma licao, que entra no site quando e digitado. A oracao do fim nao fica aqui, e sim em
+// ORACOES_DAS_LICOES: o quadro aparece em toda licao, mesmo antes do texto.
 export type ConteudoLicao = {
   // O numero da licao em TITULOS_LICOES.
   numero: number
@@ -269,8 +291,6 @@ export type ConteudoLicao = {
   // textos que saem quando os da apostila entrarem.
   exemplo: boolean
   blocos: BlocoLicao[]
-  // A oracao do fim da licao, antes do Diario espiritual.
-  oracaoFinal: OracaoEscrita | OracaoDoSite
 }
 
 // Os textos ja no site, em ordem. Por enquanto, so o da licao 1, e ele e um EXEMPLO, escrito so para
@@ -301,15 +321,6 @@ export const CONTEUDOS_LICOES: ConteudoLicao[] = [
         texto: 'Amanhã o caminho continua. Por hoje, basta isto: querer começar.',
       },
     ],
-    oracaoFinal: {
-      titulo: 'Vinde, Espírito Santo',
-      paragrafos: [
-        'Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor.',
-        'V. Enviai o vosso Espírito, e tudo será criado.',
-        'R. E renovareis a face da terra.',
-        'Oremos: Ó Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo, concedei-nos que no mesmo Espírito saibamos o que é reto e gozemos sempre de sua consolação. Por Cristo, Senhor nosso. Amém.',
-      ],
-    },
   },
 ]
 

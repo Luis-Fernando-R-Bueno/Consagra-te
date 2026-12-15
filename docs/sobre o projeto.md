@@ -166,11 +166,11 @@ Em `/licoes/1` até `/licoes/34`, numa coluna de leitura:
 - **Topo da lição:** `Lição N de 34`, o título e, quando há, o subtítulo.
 - **Texto:** parágrafos, citações (da Bíblia ou de um santo, com a fonte) e orações para rezar ali mesmo, no quadro `Reze`. A oração do meio pode ser escrita na própria lição ou ser uma das da tela Orações, pelo id.
 - **Medite:** um quadro depois do texto: o nome da oração (`Ave-Maria`) e as três saudações da lição, cada uma seguida de `Ave Maria…` (ex., na lição 1: `Salve, Virgem Maria, Santuário da Santíssima Trindade: Ave Maria…`). As saudações mudam de lição para lição e ficam em `MEDITES_DAS_LICOES` (`licoes/licoesDados`), escritas como na apostila, com a pontuação da norma. Quase todas começam com `Salve, Virgem Maria,`; o primeiro quadro da lição 5 traz os versos do Ângelus. Cada lição tem a lista dos quadros dela, na ordem da apostila: um na maioria, mais de um nas que os trazem, iguais (a 3) ou diferentes (a 4), e nenhum na que não tem o quadro (a 8). Enquanto o texto da lição não está no site, os quadros ficam um depois do outro; o leitor de tela ouve `Medite, 1 de 2` e `Medite, 2 de 2`. A lição que ainda não tem os dela mostra um quadro com as três saudações padrão (`Salve Virgem Maria em honra a Deus Pai que nos criou`, `… a Deus Filho que nos remiu` e `… ao Espírito Santo que nos santifica`).
-- **Oração:** a oração do fim da lição, com o rótulo `Oração`, escrita na lição ou vinda da tela Orações.
+- **Oração:** um quadro em toda lição, depois do Medite, com o rótulo `Oração`, o nome da oração e o texto dela. A oração de cada lição fica em `ORACOES_DAS_LICOES` (`licoes/licoesDados`), escrita ali ou vinda da tela Orações, pelo id, e entra aos poucos. A lição que ainda não tem a dela mostra o `Vinde, Espírito Santo`.
 - **Diário espiritual:** uma caixa de texto pautada, com a legenda `Escreva um pequeno relato sobre seu momento de oração.`, como na apostila. O texto fica guardado só no navegador da pessoa (`localStorage`, na chave `consagra-te:anotacao:<número>`), separado por lição, e volta quando ela abre a lição de novo. Uma aba avisa as outras abertas quando o texto muda. Nada sai do aparelho.
 - **Lição anterior e próxima:** dois cartões no fim, com o número e o título.
 
-Uma lição que ainda não tem o texto no site tem a mesma tela, sem o texto e a oração da lição. Um número fora de 1 a 34 cai na página não encontrada.
+Uma lição que ainda não tem o texto no site tem a mesma tela, sem o texto. Um número fora de 1 a 34 cai na página não encontrada.
 
 ## Tela Orações
 
