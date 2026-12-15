@@ -2,7 +2,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { chaveDaAnotacao } from '../../componentes/licoes/anotacaoLicao/useAnotacaoLicao'
-import { ROTA_LICAO, rotaDaLicao } from '../../rotas'
+import { ROTA_LICAO, ROTA_MATER_POPULI, rotaDaLicao } from '../../rotas'
 import Licao from '.'
 
 function abrir(endereco: string) {
@@ -20,6 +20,9 @@ describe('Licao', () => {
     abrir(rotaDaLicao(1))
 
     expect(screen.getByRole('heading', { level: 1, name: 'Maria no desígnio de Deus' })).toBeInTheDocument()
+    // A faixa do aviso sobre a nota Mater Populi fidelis, como na tela Licoes.
+    expect(screen.getByRole('note')).toHaveTextContent(/desatualizados em relação à nota doutrinal Mater Populi fidelis/)
+    expect(screen.getByRole('link', { name: 'Saiba mais…' })).toHaveAttribute('href', ROTA_MATER_POPULI)
     // No topo, so o titulo (e o subtitulo, quando ha): o aviso dos exemplos fica na tela Licoes.
     expect(screen.queryByText(/Texto de exemplo/)).not.toBeInTheDocument()
     expect(screen.getByText('Lição 1 de 34')).toBeInTheDocument()

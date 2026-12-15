@@ -74,7 +74,7 @@ Consagra-te/
 │   │   ├── componentes/
 │   │   │   ├── apresentacao/   dados e seções da página inicial
 │   │   │   ├── consagracao/    textos da tela A consagração
-│   │   │   ├── licoes/         dados das lições, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição, o Diário espiritual e a anterior e a próxima
+│   │   │   ├── licoes/         dados das lições, o aviso da Mater Populi fidelis, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição, o Diário espiritual e a anterior e a próxima
 │   │   │   ├── oracoes/        textos das orações, o cartão do terço e a lista que abre e fecha
 │   │   │   ├── terco/          textos dos passos e dos mistérios do terço, o desenho e os passos
 │   │   │   ├── evangelho/      a busca das leituras do dia na API, a leitura da resposta e os textos
@@ -153,12 +153,15 @@ Os textos ficam em `consagracao/consagracaoDados`.
 
 ## Tela Lições
 
-A grade das 34 lições, na ordem da apostila, cada uma com o número e o título. Todas levam à lição, com ou sem o texto. O subtítulo fica só dentro da lição.
+No topo, logo abaixo do menu, uma faixa fina vermelha de ponta a ponta, com o texto escuro: `Os conteúdos atuais estão desatualizados em relação à nota doutrinal Mater Populi fidelis, da Santa Sé.` O link `Saiba mais…` leva ao quadro que explica a nota na tela Sobre (`/sobre#mater-populi-fidelis`), já aberta nele (ver `docs/tri maria.md`). A faixa fica em `licoes/avisoMaterPopuli` e aparece também no topo de cada lição.
+
+Depois vem a grade das 34 lições, na ordem da apostila, cada uma com o número e o título. Todas levam à lição, com ou sem o texto. O subtítulo fica só dentro da lição.
 
 ## Tela de cada lição
 
 Em `/licoes/1` até `/licoes/34`, numa coluna de leitura:
 
+- **Faixa do aviso:** a mesma da tela Lições, logo abaixo do menu, sobre a nota *Mater Populi fidelis*, com o `Saiba mais…`.
 - **Barra do topo:** o link `Todas as lições` e a caixa para pular para qualquer uma das 34 lições. A lista da caixa abre no centro da tela nos navegadores que aceitam a lista personalizável (`appearance: base-select`: Chrome, Edge e Safari 27); nos outros, abre a lista nativa do sistema.
 - **Topo da lição:** `Lição N de 34`, o título e, quando há, o subtítulo.
 - **Texto:** parágrafos, citações (da Bíblia ou de um santo, com a fonte) e orações para rezar ali mesmo, no quadro `Reze`. A oração do meio pode ser escrita na própria lição ou ser uma das da tela Orações, pelo id.
@@ -211,7 +214,7 @@ Os campos usados são `data`, `liturgia` e `leituras` (`primeiraLeitura`, `salmo
 Na apresentação, aberta pelo menu (`/sobre`), com o mesmo efeito de rolagem da página inicial:
 
 - `O que é`: o que o site faz, levar a apostila da formação para a internet, de graça e sem cadastro;
-- `De onde vem o conteúdo`: as lições vêm da apostila da formação, as orações são as tradicionais da Igreja, as leituras do dia vêm da Liturgia Diária da CNBB, e o convite para mandar correções pelos contatos;
+- `De onde vem o conteúdo`: as lições vêm da apostila da formação, as orações são as tradicionais da Igreja, as leituras do dia vêm da Liturgia Diária da CNBB, e o convite para mandar correções pelos contatos. Logo depois da apostila, o quadro `Uma palavra sobre os títulos de Nossa Senhora` explica, com delicadeza, que a apostila usa títulos como “Corredentora”, que a nota doutrinal *Mater Populi fidelis* (Santa Sé, novembro de 2025) considera inoportunos ou pede prudência com eles, e que esses pontos estão sendo analisados; termina com o link para a nota no site do Vaticano. É para ele que leva o `Saiba mais…` da faixa das lições (âncora `#mater-populi-fidelis`);
 - `Quem faz`: o cartão do autor do site, com os contatos.
 
 Os textos ficam em `sobre/sobreDados`.
@@ -234,7 +237,7 @@ Para qualquer endereço que não existe e para as lições fora de 1 a 34, com o
 | `/sobre` | Sobre (o endereço antigo, `/quem-somos`, leva a ela) |
 | qualquer outra | Página não encontrada |
 
-Todas as telas são públicas e usam o mesmo layout (`compartilhado/layoutPrincipal`); o menu muda conforme a parte do site (`compartilhado/marcacaoMenu`). A cada navegação, a página vai para o topo ou para a âncora; ao voltar pelo navegador, ele mesmo devolve a posição.
+Todas as telas são públicas e usam o mesmo layout (`compartilhado/layoutPrincipal`); o menu muda conforme a parte do site (`compartilhado/marcacaoMenu`). A cada navegação, a página vai para o topo ou para a âncora (vinda de outra tela, a página já abre nela; na mesma tela, desliza até ela); ao voltar pelo navegador, ele mesmo devolve a posição.
 
 ## Publicação
 

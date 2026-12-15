@@ -16,6 +16,10 @@ export const ROTA_EVANGELHO = '/evangelho'
 
 // Quem faz o site e de onde vem o conteudo (na parte de apresentacao).
 export const ROTA_SOBRE = '/sobre'
+// O quadro da tela Sobre, em "De onde vem o conteudo", que explica a nota Mater Populi fidelis: o
+// "Saiba mais…" da faixa das licoes leva direto a ele.
+export const ANCORA_MATER_POPULI = 'mater-populi-fidelis'
+export const ROTA_MATER_POPULI = `${ROTA_SOBRE}#${ANCORA_MATER_POPULI}`
 
 export function rotaDaOracao(id: string): string {
   return `${ROTA_ORACOES}#${id}`

@@ -1,0 +1,30 @@
+/* Faixa fina, de ponta a ponta, logo abaixo do menu: fundo vermelho da marca e texto escuro (o mesmo
+   par do circulo de destaque dos cartoes, com contraste de 5:1). */
+.aviso-mater-populi {
+  margin: 0;
+  padding: 6px var(--conteudo-margem);
+  background: var(--color-marca);
+  color: var(--color-sobre-destaque);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.aviso-mater-populi cite {
+  font-style: italic;
+}
+
+.aviso-mater-populi a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* O contorno de foco do site e branco: sobre o vermelho, fica escuro, para aparecer mais. */
+.aviso-mater-populi a:focus-visible {
+  outline-color: var(--color-sobre-destaque);
+  outline-offset: 2px;
+}
