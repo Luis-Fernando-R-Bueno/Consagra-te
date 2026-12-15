@@ -11,12 +11,12 @@ function ListaLicoes() {
       <ol className="lista-licoes__grade">
         {LICOES.map(({ numero, titulo }) => (
           <li key={numero} className="lista-licoes__item">
-            <Link
-              className="lista-licoes__cartao"
-              to={rotaDaLicao(numero)}
-              aria-label={`Lição ${numero}: ${titulo}`}
-            >
-              <span className="lista-licoes__numero">{numero}</span>
+            <Link className="lista-licoes__cartao" to={rotaDaLicao(numero)}>
+              {/* O leitor de tela ouve "Licao 1: Maria no designio de Deus": o numero visivel fica escondido dele. */}
+              <span className="lista-licoes__numero">
+                <span className="visualmente-oculto">Lição {numero}:</span>
+                <span aria-hidden="true">{numero}</span>
+              </span>{' '}
               <span className="lista-licoes__titulo">{titulo}</span>
             </Link>
           </li>

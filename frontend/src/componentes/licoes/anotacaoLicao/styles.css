@@ -65,7 +65,7 @@
   border-color: var(--color-border-strong);
 }
 
+/* Alem da borda branca, o contorno de foco do site inteiro (estilos/global.css). */
 .anotacao-licao__campo:focus-visible {
   border-color: var(--color-text);
-  outline: none;
 }

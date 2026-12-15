@@ -295,8 +295,8 @@ export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = 
 // as 34 estiverem no site.
 export const SAUDACOES_PADRAO_DO_MEDITE: SaudacoesDoMedite = [
   'Salve Virgem Maria em honra a Deus Pai que nos criou',
-  'Salve Virgem Maria a Deus Filho que nos remiu',
-  'Salve Virgem Maria ao Espírito Santo que nos santifica',
+  'Salve Virgem Maria em honra a Deus Filho que nos remiu',
+  'Salve Virgem Maria em honra ao Espírito Santo que nos santifica',
 ]
 
 // Os quadros Medite da licao, em ordem: os dela ou, enquanto nao chegam, um com as saudacoes padrao.

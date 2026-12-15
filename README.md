@@ -213,7 +213,7 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
 * 📖 **Lições no formato da apostila:** as 34 lições com os títulos e os subtítulos do sumário, o texto com orações no meio, o quadro `Medite` com as saudações de cada lição, o quadro `Oração` e o `Diário espiritual`, com a troca de lição pela caixa no topo ou pelos cartões da anterior e da próxima.
 * 📝 **Diário espiritual guardado no aparelho:** o que a pessoa escreve em cada lição volta quando ela abre a lição de novo, sem conta e sem sair do navegador.
 * 👑 **A consagração explicada:** a história no Tratado de Montfort, o sentido de ir a Jesus por Maria e a preparação, para quem ainda não conhece.
-* ♿ **Acessível:** link para pular direto ao conteúdo, navegação por teclado, contornos de foco visíveis, o acordeão no padrão da WAI-ARIA e todas as animações desligadas para quem pede menos movimento no sistema.
+* ♿ **Acessível, seguindo o WCAG 2.1 AA:** link para pular direto ao conteúdo, navegação por teclado, contornos de foco visíveis, nomes claros para o leitor de tela, contraste de pelo menos 4,5:1, o acordeão e as abas no padrão da WAI-ARIA e todas as animações desligadas para quem pede menos movimento no sistema.
 * 🔎 **Encontrado nas buscas e lido por IAs:** cada página já chega com o texto inteiro, com título, descrição e endereço próprios, então buscadores e IAs que não rodam JavaScript também leem o conteúdo. O `sitemap.xml`, o `robots.txt` e o `llms.txt` (o guia do site para IAs) saem dos mesmos dados do site. No navegador, o React assume a página que chegou, sem desenhá-la de novo, e, sem JavaScript, o texto aparece inteiro.
 * 🔒 **Sem conta e sem rastreio:** nada de login, cadastro ou cookies; as fontes são servidas pelo próprio site, sem acessar o Google; o único endereço de fora é a API das leituras do dia, e o `vercel.json` define cabeçalhos de segurança que só liberam ela.
 * 🧪 **Testes automatizados** nas telas, nos dados das lições, das orações e do terço, nas leituras do dia, nas páginas geradas no build e nos scripts da raiz. A cada envio, o GitHub Actions roda o lint, os tipos, os testes e o build.
@@ -253,7 +253,7 @@ Consagra-te/
 │
 ├── .github/workflows/           a checagem automática a cada envio (lint, tipos, testes e build)
 │
-├── docs/                        documentação: o panorama do projeto, o que falta fazer e os títulos de Nossa Senhora diante da nota Mater Populi fidelis
+├── docs/                        documentação: o panorama do projeto, o que falta fazer e os títulos de Nossa Senhora e as frases das lições que pedem cuidado com a doutrina
 │
 ├── frontend/
 │   ├── assets/                  imagens deste README
@@ -335,7 +335,7 @@ http://localhost:5190
 
 ## 🚦 Estado do projeto
 
-🟡 **Em construção.** Estão prontas a página inicial, a tela A consagração, a tela Evangelho do dia, com as leituras e o Evangelho de cada dia, a tela Orações, com 10 orações, a tela Santo Terço, com os nove passos e os mistérios do dia, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, na lição 1, um texto de exemplo) e a tela Sobre. Os textos das lições entram conforme a apostila de papel é digitada, no lugar do exemplo. As saudações do quadro `Medite` já estão no site da lição 1 à 10, e as orações de cada lição ainda vão entrar. Parte do conteúdo está desatualizada em relação à nota doutrinal *Mater Populi fidelis* (2025): o site avisa isso, e esses pontos estão sendo analisados. O site está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), aberto aos buscadores e às IAs, com o texto de cada página no HTML.
+🟡 **Em construção.** Estão prontas a página inicial, a tela A consagração, a tela Evangelho do dia, com as leituras e o Evangelho de cada dia, a tela Orações, com 10 orações, a tela Santo Terço, com os nove passos e os mistérios do dia, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, na lição 1, um texto de exemplo) e a tela Sobre. Os textos das lições entram conforme a apostila de papel é digitada, no lugar do exemplo. As saudações do quadro `Medite` já estão no site da lição 1 à 15, e as orações de cada lição ainda vão entrar. Parte do conteúdo está desatualizada em relação à nota doutrinal *Mater Populi fidelis* (2025): o site avisa isso, e esses pontos estão sendo analisados, junto com outras frases da apostila que pedem cuidado com a doutrina. O site está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), aberto aos buscadores e às IAs, com o texto de cada página no HTML.
 
 ---
 
@@ -343,7 +343,7 @@ http://localhost:5190
 
 * [`docs/sobre o projeto.md`](./docs/sobre%20o%20projeto.md): o panorama completo do site: o que cada tela faz, a estrutura, as convenções, a publicação e como rodar e validar.
 * [`docs/ideias.md`](./docs/ideias.md): o que falta fazer ou decidir.
-* [`docs/tri maria.md`](./docs/tri%20maria.md): os títulos de Nossa Senhora e o que está em vigor hoje, pela nota *Mater Populi fidelis*, para conferir os casos de “Corredentora” e “Mediadora”.
+* [`docs/tri maria.md`](./docs/tri%20maria.md): os títulos de Nossa Senhora e o que está em vigor hoje, pela nota *Mater Populi fidelis*, para conferir os casos de “Corredentora” e “Mediadora”, e outras frases das lições que pedem cuidado com a doutrina.
 
 ---
 

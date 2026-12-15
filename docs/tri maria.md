@@ -1,6 +1,6 @@
 # Títulos de Nossa Senhora: Corredentora e Mediadora
 
-O que a Igreja diz hoje sobre os títulos "Corredentora" e "Mediadora", incluindo "Mediadora de todas as graças", para conferir os casos que aparecem nas Tri Marias.
+O que a Igreja diz hoje sobre os títulos "Corredentora" e "Mediadora", incluindo "Mediadora de todas as graças", para conferir os casos que aparecem nas Tri Marias. No fim, outras frases das Tri Marias e dos títulos das lições que também pedem cuidado.
 
 ## O que está em vigor
 
@@ -42,6 +42,19 @@ Esse é o mesmo sentido da *Lumen Gentium*, n. 62.
 - lição 4: `Salve, Virgem Maria, Dispensadora de todas as graças do Sagrado Coração de Jesus`, a mais próxima do que diz o n. 53;
 - lição 7: `Salve, Virgem Maria, Tesoureira do Coração de Jesus`.
 
+## Outras frases a conferir
+
+Não contradizem nenhum dogma, mas, lidas ao pé da letra, dizem mais do que a Igreja ensina.
+
+- **Reparadora** (lição 5: `Salve, Virgem Maria, Reparadora do gênero humano`): é um título antigo da devoção, mas fala de Maria como quem repara a humanidade, no mesmo campo de "Corredentora". A nota não o cita pelo nome, mas a razão que ela dá para evitar "Corredentora" (n. 22) vale também para ele: o risco de obscurecer a obra de Cristo, o único Redentor.
+- **Necessidade de Deus** (lição 7: `Salve, Virgem Maria, Sublime necessidade de Deus e dos homens`): Deus não depende de nenhuma criatura e cria por liberdade (Catecismo, n. 295). O próprio Montfort explica que Deus não tinha necessidade absoluta de Maria: Ele quis agir por meio dela (Tratado da Verdadeira Devoção, n. 14 e 15). A frase só está certa nesse sentido.
+- **Garantia de vitória** (lição 10: `Salve, Virgem Maria, cuja força e proteção são garantias de vitória aos seus consagrados`): a Igreja ensina que ninguém tem certeza absoluta da própria salvação sem uma revelação especial (Concílio de Trento, sessão VI; Catecismo, n. 2005). A proteção de Maria é ajuda e motivo de esperança, e não garantia. A consagração não dispensa a conversão de cada dia.
+
+## Títulos das lições que pedem explicação no texto
+
+- **Lição 7, `A devoção é necessária a todos para salvar-se`:** é o ensinamento de Montfort, sobre a devoção a Maria em geral. A consagração, a "perfeita devoção", é livre. O texto da lição tem de deixar isso claro.
+- **Lição 15, `Temos necessidade de um mediador junto ao Mediador mesmo que é Jesus Cristo`:** está de acordo com a Igreja no sentido subordinado da *Lumen Gentium*, n. 60 a 62, e da nota (n. 25): Maria e os santos intercedem, e Cristo continua o único Mediador.
+
 ## Títulos que a nota valoriza
 
 Mãe dos fiéis, Mãe dos que creem, Mãe espiritual e Mãe do Povo fiel, o título que dá nome à nota.
@@ -56,6 +69,7 @@ Mãe dos fiéis, Mãe dos que creem, Mãe espiritual e Mãe do Povo fiel, o tít
 
 - **Frases da nota:** vêm do artigo do Vatican News, o órgão oficial de notícias da Santa Sé, que cita a nota com os números dos parágrafos. São traduções livres do inglês, menos a conclusão sobre "Corredentora", que vem da imprensa em português.
 - ***Lumen Gentium*, n. 62:** está resumido, e não citado palavra por palavra.
+- **Tratado, Catecismo e Concílio de Trento:** também estão resumidos. O Tratado foi lido na edição da Paulus.
 
 ## Fontes
 
@@ -65,4 +79,6 @@ Mãe dos fiéis, Mãe dos que creem, Mãe espiritual e Mãe do Povo fiel, o tít
 - [Vatican News: a nota doutrinal, com as citações e os números dos parágrafos](https://www.vaticannews.va/en/vatican-city/news/2025-11/doctrinal-note-mother-of-the-faithful-not-co-redemptrix.print.html)
 - [Lumen Gentium, em português (vatican.va), n. 62](https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_po.html)
 - [Renascença: Vaticano esclarece papel de Maria na obra da Salvação](https://rr.pt/noticia/religiao/2025/11/04/vaticano-esclarece-papel-de-maria-na-obra-da-salvacao/446420/)
+- [Tratado da Verdadeira Devoção, trecho da edição Paulus, n. 14 e 15](https://loja-legado.paulus.com.br/loja/images/ebook/amostra_gratis/9788534948586.pdf)
+- [Catecismo da Igreja Católica (vatican.va)](https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html)
 - [ACI Prensa: a crítica dos mariólogos](https://www.aciprensa.com/noticias/120017/mariologos-publican-dura-critica-de-la-nota-del-vaticano-sobre-los-titulos-de-la-virgen-maria)
