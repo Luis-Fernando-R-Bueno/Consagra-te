@@ -33,7 +33,7 @@ O site é só frontend, sem backend nem conta, publicado na Vercel em `https://c
 - **Apresentação:** a página inicial, a tela A consagração (a história, o sentido e a preparação) e a tela Sobre.
 - **Parte de dentro**, para ler e rezar: a tela Evangelho do dia (as leituras da missa de hoje, buscadas sozinhas a cada dia), a tela Orações (10 orações e o cartão do Santo Terço), a tela Santo Terço, a tela Lições (as 34 lições, com os títulos e os subtítulos da apostila) e a tela de cada lição.
 
-As lições entram no site conforme a apostila é digitada. Hoje só a lição 1 tem texto, e ele é um exemplo, escrito só para mostrar o formato; as outras têm o título, o subtítulo, o quadro `Medite` (menos a 8, que não o tem na apostila) e o `Diário espiritual`.
+As lições entram no site conforme a apostila é digitada. Hoje só a lição 1 tem texto, e ele é um exemplo, escrito só para mostrar o formato; as outras têm o título, o subtítulo, o quadro `Medite` (menos a 8, que não o tem na apostila), o quadro `Oração` e o `Diário espiritual`.
 
 ## Problema e objetivo
 

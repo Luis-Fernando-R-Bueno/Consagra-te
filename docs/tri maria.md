@@ -51,16 +51,11 @@ Mãe dos fiéis, Mãe dos que creem, Mãe espiritual e Mãe do Povo fiel, o tít
 - A nota orienta como falar da cooperação de Maria: o que convém dizer e o que é melhor evitar. Mesmo quando um título pode ser entendido de modo correto, ela prefere evitá-lo se ele precisa de muita explicação.
 - Na apresentação, o Card. Fernández valorizou a piedade popular. Ele advertiu contra grupos e publicações que propõem um desenvolvimento dogmático desses títulos e semeiam dúvidas entre os fiéis.
 - A nota recebeu críticas de mariólogos, mas continua em vigor.
-- Falta conferir no texto oficial se ela fala da devoção particular e de materiais de formação, como a apostila.
 
-## Como conferir
-
-A página oficial da nota, em vatican.va, não abriu em 14/12/2026.
+## De onde vêm as citações
 
 - **Frases da nota:** vêm do artigo do Vatican News, o órgão oficial de notícias da Santa Sé, que cita a nota com os números dos parágrafos. São traduções livres do inglês, menos a conclusão sobre "Corredentora", que vem da imprensa em português.
 - ***Lumen Gentium*, n. 62:** está resumido, e não citado palavra por palavra.
-
-Antes de decidir, vale ler os números citados no texto oficial em português.
 
 ## Fontes
 
