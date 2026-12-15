@@ -1,11 +1,12 @@
 // Tela de uma licao (/licoes/1 ate /licoes/34). So composicao: a barra para trocar de licao, o
-// titulo e o subtitulo, o texto com as oracoes no meio, o quadro Medite (igual em todas), a oracao
-// do fim, o espaco para escrever o que sentiu e a licao anterior e a seguinte. Enquanto o texto da
-// licao nao esta no site, ela tem so o titulo, o subtitulo, o quadro Medite e o espaco para escrever.
+// titulo e o subtitulo, o texto com as oracoes no meio, o quadro Medite (com as saudacoes da licao,
+// e mais de um nas licoes em que a apostila os traz), a oracao do fim, o Diario espiritual (para
+// escrever sobre o momento de oracao) e a licao anterior e a seguinte. Enquanto o texto da licao nao
+// esta no site, ela tem so o titulo, o subtitulo, o quadro Medite e o Diario espiritual.
 import { useParams } from 'react-router-dom'
 import useTituloPagina, { tituloDaLicao } from '../../componentes/compartilhado/useTituloPagina'
 import AnotacaoLicao from '../../componentes/licoes/anotacaoLicao'
-import { TOTAL_LICOES, licaoDoNumero, numeroDoEndereco } from '../../componentes/licoes/licoesDados'
+import { TOTAL_LICOES, licaoDoNumero, meditesDaLicao, numeroDoEndereco } from '../../componentes/licoes/licoesDados'
 import NavegacaoLicoes from '../../componentes/licoes/navegacaoLicoes'
 import OracaoDaLicao from '../../componentes/licoes/oracaoDaLicao'
 import QuadroMedite from '../../componentes/licoes/quadroMedite'
@@ -21,6 +22,7 @@ function Licao() {
 
 function TelaLicao({ numero }: { numero: number }) {
   const { titulo, subtitulo, conteudo } = licaoDoNumero(numero)
+  const medites = meditesDaLicao(numero)
   useTituloPagina(tituloDaLicao(numero, titulo))
 
   return (
@@ -35,7 +37,9 @@ function TelaLicao({ numero }: { numero: number }) {
           {subtitulo && <p className="pagina-licao__subtitulo texto-com-linha">{subtitulo}</p>}
         </header>
         {conteudo && <TextoLicao blocos={conteudo.blocos} />}
-        <QuadroMedite />
+        {medites.map((saudacoes, indice) => (
+          <QuadroMedite key={indice} saudacoes={saudacoes} vez={indice + 1} vezes={medites.length} />
+        ))}
         {conteudo && <OracaoDaLicao oracao={conteudo.oracaoFinal} />}
         <AnotacaoLicao key={numero} numero={numero} />
       </article>

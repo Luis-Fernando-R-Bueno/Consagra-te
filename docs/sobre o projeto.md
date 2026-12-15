@@ -33,7 +33,7 @@ O site é só frontend, sem backend nem conta, publicado na Vercel em `https://c
 - **Apresentação:** a página inicial, a tela A consagração (a história, o sentido e a preparação) e a tela Sobre.
 - **Parte de dentro**, para ler e rezar: a tela Evangelho do dia (as leituras da missa de hoje, buscadas sozinhas a cada dia), a tela Orações (10 orações e o cartão do Santo Terço), a tela Santo Terço, a tela Lições (as 34 lições, com os títulos e os subtítulos da apostila) e a tela de cada lição.
 
-As lições entram no site conforme a apostila é digitada. Hoje só a lição 1 tem texto, e ele é um exemplo, escrito só para mostrar o formato; as outras têm o título, o subtítulo, o quadro `Medite` e o espaço `O que senti`.
+As lições entram no site conforme a apostila é digitada. Hoje só a lição 1 tem texto, e ele é um exemplo, escrito só para mostrar o formato; as outras têm o título, o subtítulo, o quadro `Medite` e o `Diário espiritual`.
 
 ## Problema e objetivo
 
@@ -74,7 +74,7 @@ Consagra-te/
 │   │   ├── componentes/
 │   │   │   ├── apresentacao/   dados e seções da página inicial
 │   │   │   ├── consagracao/    textos da tela A consagração
-│   │   │   ├── licoes/         dados das lições, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição, o O que senti e a anterior e a próxima
+│   │   │   ├── licoes/         dados das lições, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição, o Diário espiritual e a anterior e a próxima
 │   │   │   ├── oracoes/        textos das orações, o cartão do terço e a lista que abre e fecha
 │   │   │   ├── terco/          textos dos passos e dos mistérios do terço, o desenho e os passos
 │   │   │   ├── evangelho/      a busca das leituras do dia na API, a leitura da resposta e os textos
@@ -162,9 +162,9 @@ Em `/licoes/1` até `/licoes/34`, numa coluna de leitura:
 - **Barra do topo:** o link `Todas as lições` e a caixa para pular para qualquer uma das 34 lições. A lista da caixa abre no centro da tela nos navegadores que aceitam a lista personalizável (`appearance: base-select`: Chrome, Edge e Safari 27); nos outros, abre a lista nativa do sistema.
 - **Topo da lição:** `Lição N de 34`, o título e, quando há, o subtítulo.
 - **Texto:** parágrafos, citações (da Bíblia ou de um santo, com a fonte) e orações para rezar ali mesmo, no quadro `Reze`. A oração do meio pode ser escrita na própria lição ou ser uma das da tela Orações, pelo id.
-- **Medite:** um quadro igual em todas as lições, depois do texto: o nome da oração (`Ave-Maria`) e as três saudações, cada uma seguida de `Ave Maria…` (ex.: `Salve Virgem Maria em honra a Deus Pai que nos criou: Ave Maria…`).
-- **Oração da lição:** a oração do fim, escrita na lição ou vinda da tela Orações.
-- **O que senti:** uma caixa de texto pautada para escrever o que a lição tocou. O texto fica guardado só no navegador da pessoa (`localStorage`, na chave `consagra-te:anotacao:<número>`), separado por lição, e volta quando ela abre a lição de novo. Uma aba avisa as outras abertas quando o texto muda. Nada sai do aparelho.
+- **Medite:** um quadro depois do texto: o nome da oração (`Ave-Maria`) e as três saudações da lição, cada uma seguida de `Ave Maria…` (ex., na lição 1: `Salve, Virgem Maria, Santuário da Santíssima Trindade: Ave Maria…`). As saudações mudam de lição para lição e ficam em `MEDITES_DAS_LICOES` (`licoes/licoesDados`), escritas como na apostila, com a pontuação da norma. Quase todas começam com `Salve, Virgem Maria,`; o primeiro quadro da lição 5 traz os versos do Ângelus. Cada lição tem a lista dos quadros dela, na ordem da apostila: um na maioria, e mais de um nas que os trazem, iguais (a 3) ou diferentes (a 4). Enquanto o texto da lição não está no site, os quadros ficam um depois do outro; o leitor de tela ouve `Medite, 1 de 2` e `Medite, 2 de 2`. A lição que ainda não tem os dela mostra um quadro com as três saudações padrão (`Salve Virgem Maria em honra a Deus Pai que nos criou`, `… a Deus Filho que nos remiu` e `… ao Espírito Santo que nos santifica`).
+- **Oração:** a oração do fim da lição, com o rótulo `Oração`, escrita na lição ou vinda da tela Orações.
+- **Diário espiritual:** uma caixa de texto pautada, com a legenda `Escreva um pequeno relato sobre seu momento de oração.`, como na apostila. O texto fica guardado só no navegador da pessoa (`localStorage`, na chave `consagra-te:anotacao:<número>`), separado por lição, e volta quando ela abre a lição de novo. Uma aba avisa as outras abertas quando o texto muda. Nada sai do aparelho.
 - **Lição anterior e próxima:** dois cartões no fim, com o número e o título.
 
 Uma lição que ainda não tem o texto no site tem a mesma tela, sem o texto e a oração da lição. Um número fora de 1 a 34 cai na página não encontrada.
@@ -293,7 +293,7 @@ npm run build
 
 A cada envio para a `main` e em cada pull request, o GitHub Actions (`.github/workflows/validar.yml`) roda o lint, a checagem de tipos, os testes e o build. O resultado aparece na aba `Actions` e ao lado do commit.
 
-- **Frontend:** o menu de cada parte do site, o título da aba e a rolagem ao trocar de tela; os dados das orações e das lições (ids, ordem, títulos e as orações apontadas pelo id); a lista das orações e a âncora; o cartão do terço, que abre a tela dele, os nove passos, os mistérios de cada dia da semana (a tela abre nos do dia), as contas do desenho e a lupa; a grade e a tela de cada lição (o texto, o quadro `Medite`, a troca de lição e o `O que senti` guardado por lição); as leituras do dia (a data em Brasília, a leitura da resposta da API, os versículos e as estrofes, o aviso enquanto busca, o erro com o `Tentar de novo` e as leituras já buscadas); a tela Sobre, o rodapé e a página não encontrada.
+- **Frontend:** o menu de cada parte do site, o título da aba e a rolagem ao trocar de tela; os dados das orações e das lições (ids, ordem, títulos e as orações apontadas pelo id); a lista das orações e a âncora; o cartão do terço, que abre a tela dele, os nove passos, os mistérios de cada dia da semana (a tela abre nos do dia), as contas do desenho e a lupa; a grade e a tela de cada lição (o texto, o quadro `Medite`, a troca de lição e o `Diário espiritual` guardado por lição); as leituras do dia (a data em Brasília, a leitura da resposta da API, os versículos e as estrofes, o aviso enquanto busca, o erro com o `Tentar de novo` e as leituras já buscadas); a tela Sobre, o rodapé e a página não encontrada.
 - **Páginas geradas no build:** a lista das 41 páginas, o HTML montado de cada uma, o sitemap, o `robots.txt` e o `llms.txt`, e o React assumindo o HTML gerado sem nenhuma diferença.
 - **Scripts:** a versão do Node, a quebra de linha do `package-lock`, o aviso do git e a arte (os arquivos iguais aos do gerador e o tamanho dos ícones e da prévia).
 - A rolagem suave e as animações da apresentação e a arte são conferidas no navegador.

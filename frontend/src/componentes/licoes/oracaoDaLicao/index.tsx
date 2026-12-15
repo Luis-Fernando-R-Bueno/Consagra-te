@@ -5,14 +5,14 @@ type OracaoDaLicaoProps = {
   oracao: OracaoEscrita | OracaoDoSite
 }
 
-// A oracao do fim da licao, num quadro na cor dos cartoes das oracoes, antes do espaco para
-// escrever o que sentiu.
+// A oracao do fim da licao, num quadro na cor dos cartoes das oracoes, com o rotulo "Oração", antes
+// do Diario espiritual.
 function OracaoDaLicao({ oracao }: OracaoDaLicaoProps) {
   const { titulo, paragrafos } = textoDaOracao(oracao)
 
   return (
     <section className="oracao-da-licao" aria-labelledby="oracao-da-licao-titulo">
-      <h2 className="oracao-da-licao__rotulo">Oração da lição</h2>
+      <h2 className="oracao-da-licao__rotulo">Oração</h2>
       <p className="oracao-da-licao__titulo" id="oracao-da-licao-titulo">
         {titulo}
       </p>

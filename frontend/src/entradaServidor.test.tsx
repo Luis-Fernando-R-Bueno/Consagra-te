@@ -75,7 +75,7 @@ describe('desenharPagina', () => {
 
     expect(html).toContain('Maria no desígnio de Deus')
     expect(html).toContain('Toda consagração começa com um sim pequeno')
-    expect(html).toContain('O que senti')
+    expect(html).toContain('Diário espiritual')
   })
 
   it('escreve o texto de todas as oracoes, tambem das fechadas, para quem nao roda JavaScript', () => {
@@ -95,17 +95,25 @@ describe('desenharPagina', () => {
 })
 
 describe('React assumindo a pagina gerada no build', () => {
-  it.each(['/', '/a-consagracao', '/licoes', '/licoes/1', '/licoes/15', '/oracoes', '/oracoes/terco', '/evangelho', '/sobre'])(
-    '%s: o HTML e o React desenham igual',
-    async (rota) => {
-      expect(await assumirPagina(rota)).toEqual([])
-    },
-  )
+  it.each([
+    '/',
+    '/a-consagracao',
+    '/licoes',
+    '/licoes/1',
+    '/licoes/3',
+    '/licoes/15',
+    '/oracoes',
+    '/oracoes/terco',
+    '/evangelho',
+    '/sobre',
+  ])('%s: o HTML e o React desenham igual', async (rota) => {
+    expect(await assumirPagina(rota)).toEqual([])
+  })
 
-  it('o O que senti guardado no navegador aparece depois de o React assumir a pagina', async () => {
+  it('o Diario espiritual guardado no navegador aparece depois de o React assumir a pagina', async () => {
     localStorage.setItem(chaveDaAnotacao(1), 'Senti uma paz grande.')
 
     expect(await assumirPagina('/licoes/1')).toEqual([])
-    expect(screen.getByRole('textbox', { name: /Escreva em poucas linhas/ })).toHaveValue('Senti uma paz grande.')
+    expect(screen.getByRole('textbox', { name: /Escreva um pequeno relato/ })).toHaveValue('Senti uma paz grande.')
   })
 })

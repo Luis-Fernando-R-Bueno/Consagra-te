@@ -32,8 +32,8 @@ if (typeof window !== 'undefined') {
 }
 
 afterEach(() => {
-  // Cada teste comeca sem o que o anterior guardou no navegador (ex.: o que a pessoa escreveu em O
-  // que senti, numa licao).
+  // Cada teste comeca sem o que o anterior guardou no navegador (ex.: o que a pessoa escreveu no
+  // Diario espiritual de uma licao).
   if (typeof localStorage !== 'undefined') {
     localStorage.clear()
   }

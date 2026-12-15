@@ -2,10 +2,13 @@ import { ORACOES } from '../../oracoes/oracoesDados'
 import {
   CONTEUDOS_LICOES,
   LICOES,
+  MEDITES_DAS_LICOES,
+  SAUDACOES_PADRAO_DO_MEDITE,
   TITULOS_LICOES,
   TOTAL_LICOES,
   licaoDoNumero,
   licoesVizinhas,
+  meditesDaLicao,
   numeroDoEndereco,
   textoDaOracao,
 } from '.'
@@ -64,6 +67,48 @@ describe('CONTEUDOS_LICOES', () => {
   it('a oracao pelo id traz o titulo e o texto da tela Oracoes', () => {
     expect(textoDaOracao({ id: 'ave-maria' }).titulo).toBe('Ave-Maria')
     expect(textoDaOracao({ titulo: 'Jaculatória', paragrafos: ['Texto.'] }).paragrafos).toEqual(['Texto.'])
+  })
+})
+
+describe('meditesDaLicao', () => {
+  const comOsDela = Object.keys(MEDITES_DAS_LICOES).map(Number)
+
+  it('traz o quadro da propria licao', () => {
+    expect(meditesDaLicao(1)).toEqual([
+      [
+        'Salve, Virgem Maria, Santuário da Santíssima Trindade',
+        'Salve, Virgem Maria, Paraíso Terrestre do novo Adão, Nosso Senhor Jesus Cristo, cuja presença salvou a humanidade',
+        'Salve, Virgem Maria, Tesoureira de todas as graças',
+      ],
+    ])
+  })
+
+  it('traz mais de um quadro, iguais ou diferentes, na ordem da apostila', () => {
+    const [primeiro, segundo] = meditesDaLicao(3)
+    expect(meditesDaLicao(3)).toHaveLength(2)
+    expect(segundo).toEqual(primeiro)
+
+    expect(meditesDaLicao(4).map(([saudacao]) => saudacao)).toEqual([
+      'Salve, Virgem Maria, Filha de Deus Pai',
+      'Salve, Virgem Maria, Tesoureira do Coração de Jesus',
+    ])
+  })
+
+  it('a licao que ainda nao tem os dela mostra um quadro com as saudacoes padrao', () => {
+    TITULOS_LICOES.filter(({ numero }) => !comOsDela.includes(numero)).forEach(({ numero }) =>
+      expect(meditesDaLicao(numero)).toEqual([SAUDACOES_PADRAO_DO_MEDITE]),
+    )
+  })
+
+  it('so tem quadros de licoes do sumario, cada um com tres saudacoes diferentes, sem o ":" do fim (o quadro poe)', () => {
+    comOsDela.forEach((numero) => {
+      expect(numeroDoEndereco(String(numero))).toBe(numero)
+      expect(meditesDaLicao(numero).length).toBeGreaterThan(0)
+      meditesDaLicao(numero).forEach((saudacoes) => {
+        expect(new Set(saudacoes).size).toBe(3)
+        saudacoes.forEach((saudacao) => expect(saudacao).not.toMatch(/^\s|[\s:;,.]$/))
+      })
+    })
   })
 })
 

@@ -148,15 +148,78 @@ export type BlocoLicao =
   | { tipo: 'citacao'; texto: string; fonte: string }
   | { tipo: 'oracao'; oracao: OracaoEscrita | OracaoDoSite }
 
-// O quadro Medite, igual em todas as licoes: o nome da oracao (so o nome, sem o texto) e as
-// saudacoes, cada uma seguida do que se reza depois dela.
+// O quadro Medite: o nome da oracao (so o nome, sem o texto) e tres saudacoes, cada uma seguida do
+// que se reza depois dela. O nome e a resposta sao os mesmos em todas as licoes; as saudacoes mudam
+// de uma licao para outra.
 export const ORACAO_DO_MEDITE: OracaoDoSite = { id: 'ave-maria' }
-export const SAUDACOES_DO_MEDITE = [
+export const RESPOSTA_DAS_SAUDACOES = 'Ave Maria…'
+
+// As tres saudacoes de um quadro Medite.
+export type SaudacoesDoMedite = [string, string, string]
+
+// Saudacoes que a apostila repete em mais de um quadro (nas licoes 3 e 4).
+const FILHA_MAE_E_ESPOSA: SaudacoesDoMedite = [
+  'Salve, Virgem Maria, Filha de Deus Pai',
+  'Salve, Virgem Maria, Mãe de Deus Filho',
+  'Salve, Virgem Maria, Esposa do Espírito Santo',
+]
+
+// Os quadros Medite de cada licao, pelo numero, na ordem da apostila: um quadro na maioria, e mais
+// de um (iguais ou diferentes) nas licoes que os trazem. As saudacoes seguem a apostila, com a
+// pontuacao da norma (as virgulas do vocativo e do aposto: "Salve, Virgem Maria, Santuário…"); quase
+// todas comecam assim, mas um quadro pode trazer outros versos (o primeiro da licao 5, do Angelus).
+// Entram aos poucos. Enquanto o texto da licao nao esta no site, os quadros ficam um depois do outro.
+export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = {
+  1: [
+    [
+      'Salve, Virgem Maria, Santuário da Santíssima Trindade',
+      'Salve, Virgem Maria, Paraíso Terrestre do novo Adão, Nosso Senhor Jesus Cristo, cuja presença salvou a humanidade',
+      'Salve, Virgem Maria, Tesoureira de todas as graças',
+    ],
+  ],
+  2: [
+    [
+      'Salve, Virgem Maria, Causa da nossa alegria',
+      'Salve, Virgem Maria, Refúgio dos pecadores',
+      'Salve, Virgem Maria, Mãe das Dores, de amor e de misericórdia',
+    ],
+  ],
+  3: [FILHA_MAE_E_ESPOSA, FILHA_MAE_E_ESPOSA],
+  4: [
+    FILHA_MAE_E_ESPOSA,
+    [
+      'Salve, Virgem Maria, Tesoureira do Coração de Jesus',
+      'Salve, Virgem Maria, Canal precioso e perfeito por onde correm as misericórdias de Deus para a humanidade',
+      'Salve, Virgem Maria, Dispensadora de todas as graças do Sagrado Coração de Jesus',
+    ],
+  ],
+  5: [
+    // Os versos do Angelus, sem o "Salve, Virgem Maria", como na apostila.
+    [
+      'O Anjo do Senhor anunciou a Maria, e ela concebeu do Espírito Santo',
+      'Eis aqui a escrava do Senhor; faça-se em mim segundo vossa palavra',
+      'E o Verbo se fez carne e habitou entre nós',
+    ],
+    [
+      'Salve, Virgem Maria, Soberana do céu e da terra',
+      'Salve, Virgem Maria, Condutora dos exércitos celestes',
+      'Salve, Virgem Maria, Reparadora do gênero humano',
+    ],
+  ],
+}
+
+// As saudacoes da licao que ainda nao tem os quadros dela em MEDITES_DAS_LICOES. Saem daqui quando
+// as 34 estiverem no site.
+export const SAUDACOES_PADRAO_DO_MEDITE: SaudacoesDoMedite = [
   'Salve Virgem Maria em honra a Deus Pai que nos criou',
   'Salve Virgem Maria a Deus Filho que nos remiu',
   'Salve Virgem Maria ao Espírito Santo que nos santifica',
 ]
-export const RESPOSTA_DAS_SAUDACOES = 'Ave Maria…'
+
+// Os quadros Medite da licao, em ordem: os dela ou, enquanto nao chegam, um com as saudacoes padrao.
+export function meditesDaLicao(numero: number): SaudacoesDoMedite[] {
+  return MEDITES_DAS_LICOES[numero] ?? [SAUDACOES_PADRAO_DO_MEDITE]
+}
 
 // O texto de uma licao, que entra no site quando e digitado.
 export type ConteudoLicao = {
@@ -166,7 +229,7 @@ export type ConteudoLicao = {
   // textos que saem quando os da apostila entrarem.
   exemplo: boolean
   blocos: BlocoLicao[]
-  // A oracao do fim da licao, antes do espaco para escrever o que sentiu.
+  // A oracao do fim da licao, antes do Diario espiritual.
   oracaoFinal: OracaoEscrita | OracaoDoSite
 }
 

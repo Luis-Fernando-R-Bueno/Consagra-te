@@ -23,10 +23,15 @@ describe('Licao', () => {
     // No topo, so o titulo (e o subtitulo, quando ha): o aviso dos exemplos fica na tela Licoes.
     expect(screen.queryByText(/Texto de exemplo/)).not.toBeInTheDocument()
     expect(screen.getByText('Lição 1 de 34')).toBeInTheDocument()
-    // O quadro Medite, igual em todas as licoes (o conteudo dele e testado no QuadroMedite).
-    expect(screen.getByRole('complementary', { name: 'Medite' })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: 'Vinde, Espírito Santo' })).toBeInTheDocument()
-    expect(screen.getByRole('textbox', { name: /o que esta lição tocou em você/ })).toHaveAttribute('rows', '5')
+    // O quadro Medite, com as saudacoes da licao (o resto dele e testado no QuadroMedite).
+    expect(screen.getByRole('complementary', { name: 'Medite' })).toHaveTextContent(
+      'Salve, Virgem Maria, Santuário da Santíssima Trindade: Ave Maria…',
+    )
+    expect(screen.getByRole('region', { name: 'Vinde, Espírito Santo' })).toHaveTextContent(/^Oração/)
+    expect(screen.getByRole('region', { name: 'Diário espiritual' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('textbox', { name: 'Escreva um pequeno relato sobre seu momento de oração.' }),
+    ).toHaveAttribute('rows', '5')
     expect(screen.getByRole('link', { name: /Próxima lição/ })).toHaveAttribute('href', rotaDaLicao(2))
     expect(screen.queryByText('Lição anterior')).not.toBeInTheDocument()
     expect(document.title).toBe('Lição 1: Maria no desígnio de Deus · Consagra-te')
@@ -44,6 +49,26 @@ describe('Licao', () => {
     expect(screen.getByRole('link', { name: /Lição anterior/ })).toHaveTextContent(
       '13. Verdades fundamentais — Capítulo III',
     )
+  })
+
+  it('repete o quadro Medite, igual, na licao em que a apostila o traz duas vezes', () => {
+    abrir(rotaDaLicao(3))
+
+    const quadros = screen.getAllByRole('complementary')
+    expect(quadros.map((quadro) => quadro.getAttribute('aria-label'))).toEqual(['Medite, 1 de 2', 'Medite, 2 de 2'])
+    quadros.forEach((quadro) =>
+      expect(quadro).toHaveTextContent('Salve, Virgem Maria, Filha de Deus Pai: Ave Maria…'),
+    )
+  })
+
+  it('mostra os dois quadros Medite diferentes da licao 4, na ordem da apostila', () => {
+    abrir(rotaDaLicao(4))
+
+    const [primeiro, segundo] = screen.getAllByRole('complementary')
+    expect(primeiro).toHaveAccessibleName('Medite, 1 de 2')
+    expect(primeiro).toHaveTextContent('Salve, Virgem Maria, Filha de Deus Pai: Ave Maria…')
+    expect(segundo).toHaveAccessibleName('Medite, 2 de 2')
+    expect(segundo).toHaveTextContent('Salve, Virgem Maria, Tesoureira do Coração de Jesus: Ave Maria…')
   })
 
   it('troca de licao pela caixa e pelo link da proxima', () => {
@@ -80,7 +105,7 @@ describe('Licao', () => {
     expect(screen.getByRole('textbox')).toHaveValue('Senti paz.')
   })
 
-  it('licao sem o texto tem so o titulo, o subtitulo, o quadro Medite e o espaco para escrever', () => {
+  it('licao sem o texto tem so o titulo, o subtitulo, o quadro Medite e o Diario espiritual', () => {
     abrir(rotaDaLicao(15))
 
     expect(
@@ -93,9 +118,9 @@ describe('Licao', () => {
     expect(screen.getAllByRole('complementary').map((quadro) => quadro.getAttribute('aria-label'))).toEqual([
       'Medite',
     ])
-    expect(screen.queryByText('Oração da lição')).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Oração' })).not.toBeInTheDocument()
 
-    fireEvent.change(screen.getByRole('textbox', { name: /o que esta lição tocou em você/ }), {
+    fireEvent.change(screen.getByRole('textbox', { name: /Escreva um pequeno relato/ }), {
       target: { value: 'Li na apostila.' },
     })
     expect(localStorage.getItem(chaveDaAnotacao(15))).toBe('Li na apostila.')

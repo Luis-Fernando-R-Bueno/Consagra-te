@@ -6,8 +6,8 @@ type AnotacaoLicaoProps = {
   numero: number
 }
 
-// Espaco do fim da licao para escrever o que sentiu, em poucas linhas, como na apostila. A tela da
-// licao troca este componente a cada licao (key), para cada uma ter a propria anotacao.
+// O Diario espiritual, no fim da licao, como na apostila: um pequeno relato do momento de oracao. A
+// tela da licao troca este componente a cada licao (key), para cada uma ter a propria anotacao.
 function AnotacaoLicao({ numero }: AnotacaoLicaoProps) {
   const [texto, guardar] = useAnotacaoLicao(numero)
   const id = useId()
@@ -15,10 +15,10 @@ function AnotacaoLicao({ numero }: AnotacaoLicaoProps) {
   return (
     <section className="anotacao-licao" aria-labelledby={`${id}-titulo`}>
       <h2 className="anotacao-licao__titulo" id={`${id}-titulo`}>
-        O que senti
+        Diário espiritual
       </h2>
       <label className="anotacao-licao__pergunta" htmlFor={`${id}-campo`}>
-        Escreva em poucas linhas o que esta lição tocou em você.
+        Escreva um pequeno relato sobre seu momento de oração.
       </label>
       <textarea
         className="anotacao-licao__campo"
