@@ -1,6 +1,6 @@
-// Tela Evangelho do dia (/evangelho). So composicao: o topo e as leituras do dia (a primeira, a
-// segunda, quando ha, e o Evangelho), que o navegador busca na API Liturgia Diaria ao abrir a tela
-// (componentes/evangelho).
+// Tela Evangelho do dia (/evangelho). So composicao: o topo e as leituras do dia (a primeira, o
+// salmo, a segunda, quando ha, e o Evangelho), que o navegador busca na API Liturgia Diaria ao abrir
+// a tela (componentes/evangelho).
 import CabecalhoTela from '../../componentes/compartilhado/cabecalhoTela'
 import useTituloPagina, { TITULOS_DAS_TELAS } from '../../componentes/compartilhado/useTituloPagina'
 import LeiturasDoDia from '../../componentes/evangelho/leiturasDoDia'

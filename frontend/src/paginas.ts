@@ -26,7 +26,6 @@ import {
 // Endereco do site publicado (Vercel).
 export const ENDERECO_DO_SITE = 'https://consagrate.vercel.app'
 
-
 export type Pagina = {
   rota: string
   // Nome da pagina no llms.txt (ex.: "Lições").
@@ -60,7 +59,7 @@ export const PAGINAS: Pagina[] = [
     nome: TITULOS_DAS_TELAS.evangelho,
     titulo: tituloDaAba(TITULOS_DAS_TELAS.evangelho),
     descricao:
-      'As leituras da missa de hoje (a primeira leitura, a segunda, nos domingos e nas solenidades, e o Evangelho), da Liturgia Diária da CNBB. Muda sozinho a cada dia.',
+      'As leituras da missa de hoje (a primeira leitura, o salmo, a segunda leitura, nos domingos e nas solenidades, e o Evangelho), da Liturgia Diária da CNBB. Muda sozinho a cada dia.',
   },
   {
     rota: ROTA_ORACOES,
