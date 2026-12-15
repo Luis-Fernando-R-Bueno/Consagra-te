@@ -157,26 +157,27 @@ export const RESPOSTA_DAS_SAUDACOES = 'Ave Maria…'
 // As tres saudacoes de um quadro Medite.
 export type SaudacoesDoMedite = [string, string, string]
 
-// Saudacoes que a apostila repete em mais de um quadro (nas licoes 3 e 4).
+// Saudacoes que a apostila repete em mais de um quadro: estas nas licoes 3 e 4, e as do santuario,
+// nas licoes 1 e 11.
 const FILHA_MAE_E_ESPOSA: SaudacoesDoMedite = [
   'Salve, Virgem Maria, Filha de Deus Pai',
   'Salve, Virgem Maria, Mãe de Deus Filho',
   'Salve, Virgem Maria, Esposa do Espírito Santo',
 ]
 
+const SANTUARIO_DA_TRINDADE: SaudacoesDoMedite = [
+  'Salve, Virgem Maria, Santuário da Santíssima Trindade',
+  'Salve, Virgem Maria, Paraíso terrestre do novo Adão, Nosso Senhor Jesus Cristo, cuja presença salvou a humanidade',
+  'Salve, Virgem Maria, Tesoureira de todas as graças',
+]
+
 // Os quadros Medite de cada licao, pelo numero, na ordem da apostila: um quadro na maioria, mais
 // de um (iguais ou diferentes) nas licoes que os trazem e nenhum na que nao tem (a 8). As saudacoes seguem a apostila, com a
 // pontuacao da norma (as virgulas do vocativo e do aposto: "Salve, Virgem Maria, Santuário…"); quase
-// todas comecam assim, mas um quadro pode trazer outros versos (o primeiro da licao 5, do Angelus).
+// todas comecam assim, mas um quadro pode trazer outros versos (os do Angelus, nas licoes 5 e 12).
 // Entram aos poucos. Enquanto o texto da licao nao esta no site, os quadros ficam um depois do outro.
 export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = {
-  1: [
-    [
-      'Salve, Virgem Maria, Santuário da Santíssima Trindade',
-      'Salve, Virgem Maria, Paraíso terrestre do novo Adão, Nosso Senhor Jesus Cristo, cuja presença salvou a humanidade',
-      'Salve, Virgem Maria, Tesoureira de todas as graças',
-    ],
-  ],
+  1: [SANTUARIO_DA_TRINDADE],
   2: [
     [
       'Salve, Virgem Maria, Causa da nossa alegria',
@@ -244,6 +245,48 @@ export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = 
       'Salve, Virgem Maria, Recrutadora dos exércitos celestes',
       'Salve, Virgem Maria, cuja força e proteção são garantias de vitória aos seus consagrados',
       'Salve, Virgem Maria, Arma secreta e poderosa de Deus Pai contra o mal',
+    ],
+  ],
+  11: [
+    SANTUARIO_DA_TRINDADE,
+    [
+      'Salve, Virgem Maria, Doçura do coração que busca Jesus',
+      'Salve, Virgem Maria, Consoladora dos aflitos',
+      'Salve, Virgem Maria, Fonte preciosa de amor dos mais sedentos',
+    ],
+  ],
+  // Os versos do Angelus, como na licao 5, mas com as palavras desta licao na apostila.
+  12: [
+    [
+      'E o Anjo anunciou a Maria, e ela concebeu do Espírito Santo',
+      'Eis aqui a serva do Senhor; faça-se em mim segundo vossa palavra',
+      'E o Verbo de Deus se fez carne e habitou entre nós',
+    ],
+  ],
+  13: [
+    [
+      'Salve, Virgem Maria, Consolo do Coração de Jesus',
+      'Salve, Virgem Maria, Fortaleza nos momentos de cruz',
+      'Salve, Virgem Maria, Tesouro precioso entregue aos homens',
+    ],
+    [
+      'Salve, Virgem Maria, Arca da Aliança',
+      'Salve, Virgem Maria, Mãe da Divina Providência',
+      'Salve, Virgem Maria, Saúde dos enfermos',
+    ],
+  ],
+  14: [
+    [
+      'Salve, Virgem Maria, Escrava de amor da Santíssima Trindade',
+      'Salve, Virgem Maria, Terra fértil da Santíssima Trindade',
+      'Salve, Virgem Maria, Árvore perfeita cujos frutos alcançaram a salvação para toda a humanidade',
+    ],
+  ],
+  15: [
+    [
+      'Salve, Virgem Maria, Vaso insigne de devoção',
+      'Salve, Virgem Maria, Mãe da Divina Misericórdia',
+      'Salve, Virgem Maria, Redoma de amor e proteção para todos os que lhe são consagrados',
     ],
   ],
 }

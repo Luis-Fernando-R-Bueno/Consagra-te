@@ -97,6 +97,9 @@ describe('meditesDaLicao', () => {
       'Salve, Virgem Maria, Filha de Deus Pai',
       'Salve, Virgem Maria, Tesoureira do Coração de Jesus',
     ])
+
+    expect(meditesDaLicao(11)[0]).toEqual(meditesDaLicao(1)[0])
+    expect(meditesDaLicao(11)[1][0]).toBe('Salve, Virgem Maria, Doçura do coração que busca Jesus')
   })
 
   it('a licao sem o quadro na apostila nao tem nenhum', () => {

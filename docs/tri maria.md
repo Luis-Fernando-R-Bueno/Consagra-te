@@ -36,7 +36,7 @@ Esse é o mesmo sentido da *Lumen Gentium*, n. 62.
 - **Outro limite (n. 37):** devem ser evitados títulos que apresentem Maria como uma espécie de "para-raios" diante da justiça do Senhor.
 
 **No site, as frases que tocam no assunto:**
-- lição 1: `Salve, Virgem Maria, Tesoureira de todas as graças`;
+- lições 1 e 11: `Salve, Virgem Maria, Tesoureira de todas as graças`;
 - lição 4: `Salve, Virgem Maria, Tesoureira do Coração de Jesus`;
 - lição 4: `Salve, Virgem Maria, Canal precioso e perfeito por onde correm as misericórdias de Deus para a humanidade`;
 - lição 4: `Salve, Virgem Maria, Dispensadora de todas as graças do Sagrado Coração de Jesus`, a mais próxima do que diz o n. 53;
