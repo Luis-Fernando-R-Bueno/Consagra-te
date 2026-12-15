@@ -135,15 +135,27 @@ No passo das dezenas, os mistérios ficam em quatro pílulas (gozosos, dolorosos
 
 A grade das 34 lições, com o número em vermelho e o título de cada uma, do sumário da apostila. Todas abrem a própria tela. Só a lição 1 tem texto, e ele é um **exemplo**, escrito para mostrar o formato; as outras entram conforme a apostila é digitada.
 
+Logo abaixo do menu, aqui e em cada lição, uma faixa fina vermelha avisa que os conteúdos atuais estão desatualizados em relação à nota doutrinal *Mater Populi fidelis*, da Santa Sé. O `Saiba mais…` leva à tela Sobre, já aberta no quadro que explica o caso.
+
 <p align="center">
-  <img src="./frontend/assets/tela-licoes.png" width="90%" alt="Tela Uma lição de cada vez., com a frase do topo ao lado de uma linha vermelha e a grade das lições, cada uma com o número em vermelho e o título, como Maria no desígnio de Deus e Verdades fundamentais — Capítulo I">
+  <img src="./frontend/assets/tela-licoes.png" width="90%" alt="Tela Uma lição de cada vez., com a faixa vermelha do aviso sobre a nota Mater Populi fidelis logo abaixo do menu, a frase do topo ao lado de uma linha vermelha e a grade das lições, cada uma com o número em vermelho e o título, como Maria no desígnio de Deus e Verdades fundamentais — Capítulo I">
 </p>
 
-Cada lição tem a própria tela (`/licoes/1`): a caixa no topo para pular para outra lição, o título e, quando há, o subtítulo, o texto em serifa de leitura com citações e orações no meio, o quadro `Medite` com as três saudações da Ave-Maria (igual em todas as lições), a oração da lição no fim, o espaço `O que senti` (5 linhas pautadas, guardado só no navegador da pessoa) e a lição anterior e a próxima. A lição que ainda não tem o texto no site mostra o título, o subtítulo, o quadro `Medite` e o `O que senti`.
+Cada lição tem a própria tela (`/licoes/1`):
+
+- a caixa no topo para pular para outra lição;
+- o título e, quando há, o subtítulo;
+- o texto em serifa de leitura, com citações e orações no meio;
+- o quadro `Medite`, com três saudações a Nossa Senhora, cada uma seguida de `Ave Maria…`. As saudações mudam de lição para lição, como na apostila, e algumas lições têm mais de um quadro (ou nenhum). A lição cujas saudações ainda não entraram no site mostra três saudações padrão;
+- o quadro `Oração`, em todas as lições. Até a oração de cada lição entrar, todas mostram o `Vinde, Espírito Santo`;
+- o `Diário espiritual`, para escrever um pequeno relato sobre o momento de oração (5 linhas pautadas, guardadas só no navegador da pessoa);
+- a lição anterior e a próxima.
+
+A lição que ainda não tem o texto no site mostra todo o resto.
 
 <p align="center">
-  <img src="./frontend/assets/tela-licao.png" width="49%" alt="Lição 1, Maria no desígnio de Deus, com a caixa para escolher a lição, o texto, uma citação de Romanos e o quadro Medite com as três saudações, cada uma seguida de Ave Maria…">
-  <img src="./frontend/assets/tela-licao-fim.png" width="49%" alt="Fim da lição 1, com o quadro Oração da lição, o espaço O que senti com três linhas escritas e o cartão Próxima lição">
+  <img src="./frontend/assets/tela-licao.png" width="49%" alt="Lição 1, Maria no desígnio de Deus, com a faixa do aviso, a caixa para escolher a lição, o texto, uma citação de Romanos e o quadro Medite com as três saudações da lição, como Salve, Virgem Maria, Santuário da Santíssima Trindade, cada uma seguida de Ave Maria…">
+  <img src="./frontend/assets/tela-licao-fim.png" width="49%" alt="Fim da lição 1, com o quadro Oração, com o Vinde, Espírito Santo, o Diário espiritual com três linhas escritas e o cartão Próxima lição">
 </p>
 
 A caixa do topo abre a lista das 34 lições fixa no centro da tela, por cima da página escurecida, nas cores do site. Os títulos longos quebram em duas linhas, e a lição aberta fica marcada por uma bolinha vermelha. A lista é a da própria caixa do navegador, com CSS: é assim no Chrome, no Edge e no Safari 27; no Firefox, abre a lista nativa do sistema.
@@ -154,10 +166,10 @@ A caixa do topo abre a lista das 34 lições fixa no centro da tela, por cima da
 
 ### 👤 Sobre
 
-O que é o site, de onde vem o conteúdo e quem faz, com os contatos.
+O que é o site, de onde vem o conteúdo e quem faz, com os contatos. Em `De onde vem o conteúdo`, o quadro `Uma palavra sobre os títulos de Nossa Senhora` explica, com delicadeza, que a apostila usa títulos como “Corredentora”, que a nota *Mater Populi fidelis* (2025) considera inoportunos, e que esses pontos estão sendo analisados. O quadro termina com o link para a nota no site do Vaticano.
 
 <p align="center">
-  <img src="./frontend/assets/tela-sobre.png" width="90%" alt="Tela Sobre o site., com as seções O que é e De onde vem o conteúdo e o cartão Quem faz">
+  <img src="./frontend/assets/tela-sobre.png" width="90%" alt="Tela Sobre o site., com as seções O que é e De onde vem o conteúdo, o quadro Uma palavra sobre os títulos de Nossa Senhora, com o link Leia a nota no site do Vaticano, e o cartão Quem faz">
 </p>
 
 ### 🧭 Página não encontrada
@@ -187,7 +199,7 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
   &nbsp;
   <img src="./frontend/assets/celular-terco.png" width="12%" alt="Santo Terço no celular, com a lupa aberta sobre a cruz e o nome dos três primeiros passos embaixo do desenho">
   &nbsp;
-  <img src="./frontend/assets/celular-licao.png" width="12%" alt="Lição 1 no celular, com a caixa para escolher a lição em largura total">
+  <img src="./frontend/assets/celular-licao.png" width="12%" alt="Lição 1 no celular, com a faixa do aviso em três linhas e a caixa para escolher a lição em largura total">
   &nbsp;
   <img src="./frontend/assets/celular-sobre.png" width="12%" alt="Cartão Quem faz no celular">
 </p>
@@ -198,8 +210,8 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
 
 * ✝️ **Evangelho do dia sem atualizar o site:** a primeira leitura, o salmo, a segunda leitura (nos domingos e nas solenidades) e o Evangelho de hoje, buscados ao abrir a tela na Liturgia Diária da CNBB, pelo dia no horário de Brasília, com os versículos numerados, as aclamações da missa e a fonte citada.
 * 📿 **O terço, passo a passo:** o desenho numerado, com uma lupa que mostra onde se reza cada passo, os nove passos com as orações para rezar ali mesmo e os mistérios do dia já escolhidos.
-* 📖 **Lições no formato da apostila:** as 34 lições com os títulos e os subtítulos do sumário, o texto com orações no meio, o quadro `Medite`, a oração da lição e o espaço para escrever o que sentiu, com a troca de lição pela caixa no topo ou pelos cartões da anterior e da próxima.
-* 📝 **O que senti guardado no aparelho:** o que a pessoa escreve em cada lição volta quando ela abre a lição de novo, sem conta e sem sair do navegador.
+* 📖 **Lições no formato da apostila:** as 34 lições com os títulos e os subtítulos do sumário, o texto com orações no meio, o quadro `Medite` com as saudações de cada lição, o quadro `Oração` e o `Diário espiritual`, com a troca de lição pela caixa no topo ou pelos cartões da anterior e da próxima.
+* 📝 **Diário espiritual guardado no aparelho:** o que a pessoa escreve em cada lição volta quando ela abre a lição de novo, sem conta e sem sair do navegador.
 * 👑 **A consagração explicada:** a história no Tratado de Montfort, o sentido de ir a Jesus por Maria e a preparação, para quem ainda não conhece.
 * ♿ **Acessível:** link para pular direto ao conteúdo, navegação por teclado, contornos de foco visíveis, o acordeão no padrão da WAI-ARIA e todas as animações desligadas para quem pede menos movimento no sistema.
 * 🔎 **Encontrado nas buscas e lido por IAs:** cada página já chega com o texto inteiro, com título, descrição e endereço próprios, então buscadores e IAs que não rodam JavaScript também leem o conteúdo. O `sitemap.xml`, o `robots.txt` e o `llms.txt` (o guia do site para IAs) saem dos mesmos dados do site. No navegador, o React assume a página que chegou, sem desenhá-la de novo, e, sem JavaScript, o texto aparece inteiro.
@@ -241,7 +253,7 @@ Consagra-te/
 │
 ├── .github/workflows/           a checagem automática a cada envio (lint, tipos, testes e build)
 │
-├── docs/                        documentação: o panorama do projeto e o que falta fazer
+├── docs/                        documentação: o panorama do projeto, o que falta fazer e os títulos de Nossa Senhora diante da nota Mater Populi fidelis
 │
 ├── frontend/
 │   ├── assets/                  imagens deste README
@@ -253,7 +265,7 @@ Consagra-te/
 │       │   ├── apresentacao/    textos e seções da página inicial
 │       │   ├── consagracao/     textos da tela A consagração
 │       │   ├── evangelho/       a busca das leituras do dia na API, a leitura da resposta e o texto das leituras
-│       │   ├── licoes/          títulos, subtítulos e textos das lições, a grade, a caixa de troca, o texto, o quadro Medite, a oração da lição e o O que senti
+│       │   ├── licoes/          títulos, subtítulos e textos das lições, as saudações do Medite e as orações de cada lição, a faixa do aviso, a grade, a caixa de troca, o texto, o quadro Medite, o quadro Oração e o Diário espiritual
 │       │   ├── oracoes/         textos das orações, o cartão do terço e a lista que abre e fecha
 │       │   ├── terco/           textos dos passos e dos mistérios do terço, o desenho e os passos
 │       │   ├── sobre/           textos da tela Sobre e o cartão de quem faz
@@ -274,7 +286,7 @@ Consagra-te/
 └── package.json                 scripts da raiz (dev, preparar, arte, build, lint, typecheck, test)
 ```
 
-Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (lições, orações, terço, seções da página inicial, A consagração e a tela Sobre) ficam em arquivos de dados tipados, separados da interface. Os títulos e os subtítulos das 34 lições ficam separados dos textos, que entram aos poucos; cada texto é uma lista de blocos (parágrafo, citação e oração), e uma oração da lição pode vir da tela Orações, pelo id. O quadro `Medite` é o mesmo em todas as lições, com as saudações escritas num lugar só.
+Cada componente vive na própria pasta, com `index.tsx` e `styles.css` (e um `index.test.tsx` ao lado, quando tem regras testadas). As telas só montam os componentes, e os textos (lições, orações, terço, seções da página inicial, A consagração e a tela Sobre) ficam em arquivos de dados tipados, separados da interface. Os títulos e os subtítulos das 34 lições ficam separados dos textos, que entram aos poucos; cada texto é uma lista de blocos (parágrafo, citação e oração), e uma oração da lição pode vir da tela Orações, pelo id. As saudações do quadro `Medite` e a oração do quadro `Oração` também ficam por lição, separadas do texto. Elas entram aos poucos, e, enquanto as de uma lição não chegam, ela mostra as padrão.
 
 O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --ssr` prepara as telas para serem desenhadas no Node; e o `gerarPaginas.mjs` grava um HTML por endereço (o início, A consagração, o Evangelho do dia, as orações, o terço, a grade, as 34 lições, a tela Sobre e a 404), cada um com o título, a descrição e o endereço que vêm do `paginas.ts`. O primeiro desenho de cada tela sai igual no Node e no navegador, para o React assumir o HTML sem diferença. O que depende do dia muda só no navegador: as leituras são buscadas na API (o HTML gerado traz o aviso de que estão sendo buscadas), e o terço troca para os mistérios de hoje.
 
@@ -323,7 +335,7 @@ http://localhost:5190
 
 ## 🚦 Estado do projeto
 
-🟡 **Em construção.** Estão prontas a página inicial, a tela A consagração, a tela Evangelho do dia, com as leituras e o Evangelho de cada dia, a tela Orações, com 10 orações, a tela Santo Terço, com os nove passos e os mistérios do dia, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, na lição 1, um texto de exemplo) e a tela Sobre. Os textos das lições entram conforme a apostila de papel é digitada, no lugar do exemplo. O site está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), aberto aos buscadores e às IAs, com o texto de cada página no HTML.
+🟡 **Em construção.** Estão prontas a página inicial, a tela A consagração, a tela Evangelho do dia, com as leituras e o Evangelho de cada dia, a tela Orações, com 10 orações, a tela Santo Terço, com os nove passos e os mistérios do dia, as telas das lições (a grade e a tela de cada uma, com os títulos e os subtítulos das 34 lições da apostila e, na lição 1, um texto de exemplo) e a tela Sobre. Os textos das lições entram conforme a apostila de papel é digitada, no lugar do exemplo. As saudações do quadro `Medite` já estão no site da lição 1 à 10, e as orações de cada lição ainda vão entrar. Parte do conteúdo está desatualizada em relação à nota doutrinal *Mater Populi fidelis* (2025): o site avisa isso, e esses pontos estão sendo analisados. O site está no ar em [consagrate.vercel.app](https://consagrate.vercel.app/), aberto aos buscadores e às IAs, com o texto de cada página no HTML.
 
 ---
 
@@ -331,6 +343,7 @@ http://localhost:5190
 
 * [`docs/sobre o projeto.md`](./docs/sobre%20o%20projeto.md): o panorama completo do site: o que cada tela faz, a estrutura, as convenções, a publicação e como rodar e validar.
 * [`docs/ideias.md`](./docs/ideias.md): o que falta fazer ou decidir.
+* [`docs/tri maria.md`](./docs/tri%20maria.md): os títulos de Nossa Senhora e o que está em vigor hoje, pela nota *Mater Populi fidelis*, para conferir os casos de “Corredentora” e “Mediadora”.
 
 ---
 
