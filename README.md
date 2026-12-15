@@ -295,7 +295,7 @@ O `npm run build` tem três passos: o `vite build` gera o site; o `vite build --
 ## ⚙️ Tecnologias
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=react,ts,vite,css,html,nodejs,vercel,git,github,vscode" alt="React, TypeScript, Vite, CSS, HTML, Node.js, Vercel, Git, GitHub e VS Code">
+  <img src="https://skillicons.dev/icons?i=react,ts,css,html,nodejs,git" alt="React, TypeScript, CSS, HTML, Node.js e Git">
 </p>
 
 * **React 19** para a interface
