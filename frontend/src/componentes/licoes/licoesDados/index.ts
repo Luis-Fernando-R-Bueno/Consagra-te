@@ -157,12 +157,20 @@ export const RESPOSTA_DAS_SAUDACOES = 'Ave Maria…'
 // As tres saudacoes de um quadro Medite.
 export type SaudacoesDoMedite = [string, string, string]
 
-// Saudacoes que a apostila repete em mais de um quadro: estas nas licoes 3 e 4, e as do santuario,
-// nas licoes 1 e 11.
+// Saudacoes que a apostila repete em mais de um quadro: estas nas licoes 3 e 4, as do santuario nas
+// licoes 1 e 11 e os versos do Angelus nas licoes 12, 19 e 20.
 const FILHA_MAE_E_ESPOSA: SaudacoesDoMedite = [
   'Salve, Virgem Maria, Filha de Deus Pai',
   'Salve, Virgem Maria, Mãe de Deus Filho',
   'Salve, Virgem Maria, Esposa do Espírito Santo',
+]
+
+// Os versos do Angelus, sem o "Salve, Virgem Maria", com as palavras destas licoes na apostila (a
+// licao 5 tem os mesmos versos, com outras palavras).
+const ANGELUS: SaudacoesDoMedite = [
+  'E o Anjo anunciou a Maria, e ela concebeu do Espírito Santo',
+  'Eis aqui a serva do Senhor; faça-se em mim segundo vossa palavra',
+  'E o Verbo de Deus se fez carne e habitou entre nós',
 ]
 
 const SANTUARIO_DA_TRINDADE: SaudacoesDoMedite = [
@@ -174,7 +182,7 @@ const SANTUARIO_DA_TRINDADE: SaudacoesDoMedite = [
 // Os quadros Medite de cada licao, pelo numero, na ordem da apostila: um quadro na maioria, mais
 // de um (iguais ou diferentes) nas licoes que os trazem e nenhum na que nao tem (a 8). As saudacoes seguem a apostila, com a
 // pontuacao da norma (as virgulas do vocativo e do aposto: "Salve, Virgem Maria, Santuário…"); quase
-// todas comecam assim, mas um quadro pode trazer outros versos (os do Angelus, nas licoes 5 e 12).
+// todas comecam assim, mas um quadro pode trazer outros versos (os do Angelus, nas licoes 5, 12, 19 e 20).
 // Entram aos poucos. Enquanto o texto da licao nao esta no site, os quadros ficam um depois do outro.
 export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = {
   1: [SANTUARIO_DA_TRINDADE],
@@ -255,14 +263,7 @@ export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = 
       'Salve, Virgem Maria, Fonte preciosa de amor dos mais sedentos',
     ],
   ],
-  // Os versos do Angelus, como na licao 5, mas com as palavras desta licao na apostila.
-  12: [
-    [
-      'E o Anjo anunciou a Maria, e ela concebeu do Espírito Santo',
-      'Eis aqui a serva do Senhor; faça-se em mim segundo vossa palavra',
-      'E o Verbo de Deus se fez carne e habitou entre nós',
-    ],
-  ],
+  12: [ANGELUS],
   13: [
     [
       'Salve, Virgem Maria, Consolo do Coração de Jesus',
@@ -289,6 +290,35 @@ export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = 
       'Salve, Virgem Maria, Redoma de amor e proteção para todos os que lhe são consagrados',
     ],
   ],
+  16: [
+    [
+      'Salve, Virgem Maria, Sede da Sabedoria',
+      'Salve, Virgem Maria, Tesoureira do Coração de Jesus',
+      'Salve, Virgem Maria, Porta do Céu e Advogada dos pecadores',
+    ],
+  ],
+  17: [
+    [
+      'Salve, Virgem Maria, cujo silêncio desbaratou os planos de Satanás',
+      'Salve, Virgem Maria, Mulher vestida de sol, cujo brilho cega o inferno',
+      'Salve, Virgem Maria, cujos pés esmagam as estratégias do mal e cujo manto protege os consagrados',
+    ],
+    // So "Salve, Maria", sem o "Virgem", como na apostila.
+    [
+      'Salve, Maria, cujo Coração Imaculado infunde raios de amor',
+      'Salve, Maria, cujo Coração Eucarístico inflama as almas de amor esponsal',
+      'Salve, Maria, que acompanhais vossos devotos com especial amparo na hora da morte',
+    ],
+  ],
+  18: [
+    [
+      'Salve, Virgem Maria, Alegria dos anjos',
+      'Salve, Virgem Maria, Enlevo dos anjos',
+      'Salve, Virgem Maria, Vitória dos humildes',
+    ],
+  ],
+  19: [ANGELUS],
+  20: [ANGELUS],
 }
 
 // As saudacoes da licao que ainda nao tem os quadros dela em MEDITES_DAS_LICOES. Saem daqui quando
