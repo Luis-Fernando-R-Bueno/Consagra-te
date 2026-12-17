@@ -37,7 +37,7 @@ Esse é o mesmo sentido da *Lumen Gentium*, n. 62.
 
 **No site, as frases que tocam no assunto:**
 - lições 1 e 11: `Salve, Virgem Maria, Tesoureira de todas as graças`;
-- lições 4, 7 e 16: `Salve, Virgem Maria, Tesoureira do Coração de Jesus`;
+- lições 4, 7, 16 e 22: `Salve, Virgem Maria, Tesoureira do Coração de Jesus`;
 - lição 4: `Salve, Virgem Maria, Canal precioso e perfeito por onde correm as misericórdias de Deus para a humanidade`;
 - lição 4: `Salve, Virgem Maria, Dispensadora de todas as graças do Sagrado Coração de Jesus`, a mais próxima do que diz o n. 53.
 

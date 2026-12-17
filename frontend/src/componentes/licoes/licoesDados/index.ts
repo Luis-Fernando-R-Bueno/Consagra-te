@@ -158,7 +158,7 @@ export const RESPOSTA_DAS_SAUDACOES = 'Ave Maria…'
 export type SaudacoesDoMedite = [string, string, string]
 
 // Saudacoes que a apostila repete em mais de um quadro: estas nas licoes 3 e 4, as do santuario nas
-// licoes 1 e 11 e os versos do Angelus nas licoes 12, 19 e 20.
+// licoes 1 e 11 e os versos do Angelus nas licoes 12, 19, 20 e 23.
 const FILHA_MAE_E_ESPOSA: SaudacoesDoMedite = [
   'Salve, Virgem Maria, Filha de Deus Pai',
   'Salve, Virgem Maria, Mãe de Deus Filho',
@@ -180,9 +180,9 @@ const SANTUARIO_DA_TRINDADE: SaudacoesDoMedite = [
 ]
 
 // Os quadros Medite de cada licao, pelo numero, na ordem da apostila: um quadro na maioria, mais
-// de um (iguais ou diferentes) nas licoes que os trazem e nenhum na que nao tem (a 8). As saudacoes seguem a apostila, com a
+// de um (iguais ou diferentes) nas licoes que os trazem e nenhum nas que nao tem (a 8 e a 21). As saudacoes seguem a apostila, com a
 // pontuacao da norma (as virgulas do vocativo e do aposto: "Salve, Virgem Maria, Santuário…"); quase
-// todas comecam assim, mas um quadro pode trazer outros versos (os do Angelus, nas licoes 5, 12, 19 e 20).
+// todas comecam assim, mas um quadro pode trazer outros versos (os do Angelus, nas licoes 5, 12, 19, 20 e 23).
 // Entram aos poucos. Enquanto o texto da licao nao esta no site, os quadros ficam um depois do outro.
 export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = {
   1: [SANTUARIO_DA_TRINDADE],
@@ -319,6 +319,52 @@ export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = 
   ],
   19: [ANGELUS],
   20: [ANGELUS],
+  // Sem o quadro Medite na apostila.
+  21: [],
+  22: [
+    [
+      'Salve, Virgem Maria, Imaculada Conceição e Rainha das Vitórias',
+      'Salve, Virgem Maria, Ternura do Coração de Jesus para a humanidade',
+      'Salve, Virgem Maria, Fonte inesgotável de amor eucarístico',
+    ],
+    [
+      'Salve, Virgem Maria, Tesouro da Santíssima Trindade',
+      'Salve, Virgem Maria, Tesoureira do Coração de Jesus',
+      'Salve, Virgem Maria, Abismo de humildade, cheia das graças de Deus Pai',
+    ],
+  ],
+  23: [
+    [
+      'Salve, Virgem Maria, Lua brilhante para levar ao bom caminho os que caminham nas trevas do pecado',
+      'Salve, Virgem Maria, Porta-estandarte daqueles que combatem por Cristo',
+      'Salve, Virgem Maria, cujo nome causa terror aos infernos',
+    ],
+    ANGELUS,
+  ],
+  24: [
+    [
+      'Salve, Virgem Maria, Rainha de todas as flores que perfumam os jardins celestes',
+      'Salve, Virgem Maria, cujo sorriso traz conforto e alegria à alma de seus devotos',
+      'Salve, Virgem Maria, cujo manto protetor se estende para esconder seus filhos do maligno',
+    ],
+    [
+      'Salve, Virgem Maria, Sala dos sacramentos divinos',
+      'Salve, Virgem Maria, Filha diletíssima de Deus Pai',
+      'Salve, Virgem Maria, que não se deixa vencer em amor e bondade',
+    ],
+  ],
+  25: [
+    [
+      'Salve, Virgem Maria, que nos livra dos assaltos do inimigo',
+      'Salve, Virgem Maria, Divina estrela dos montes',
+      'Salve, Virgem Maria, Amparo dos órfãos e das viúvas',
+    ],
+    [
+      'Salve, Virgem Maria, Rainha do céu e da terra',
+      'Salve, Virgem Maria, Moradia digna do Verbo de Deus encarnado',
+      'Salve, Virgem Maria, Mãe do silêncio e da obediência',
+    ],
+  ],
 }
 
 // As saudacoes da licao que ainda nao tem os quadros dela em MEDITES_DAS_LICOES. Saem daqui quando

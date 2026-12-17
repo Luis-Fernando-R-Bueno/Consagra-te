@@ -101,11 +101,13 @@ describe('meditesDaLicao', () => {
     expect(meditesDaLicao(11)[0]).toEqual(meditesDaLicao(1)[0])
     expect(meditesDaLicao(19)).toEqual(meditesDaLicao(12))
     expect(meditesDaLicao(20)).toEqual(meditesDaLicao(12))
+    expect(meditesDaLicao(23)[1]).toEqual(meditesDaLicao(12)[0])
     expect(meditesDaLicao(11)[1][0]).toBe('Salve, Virgem Maria, Doçura do coração que busca Jesus')
   })
 
-  it('a licao sem o quadro na apostila nao tem nenhum', () => {
+  it('as licoes sem o quadro na apostila nao tem nenhum', () => {
     expect(meditesDaLicao(8)).toEqual([])
+    expect(meditesDaLicao(21)).toEqual([])
   })
 
   it('a licao que ainda nao tem os dela mostra um quadro com as saudacoes padrao', () => {
