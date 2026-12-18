@@ -102,6 +102,7 @@ describe('meditesDaLicao', () => {
     expect(meditesDaLicao(19)).toEqual(meditesDaLicao(12))
     expect(meditesDaLicao(20)).toEqual(meditesDaLicao(12))
     expect(meditesDaLicao(23)[1]).toEqual(meditesDaLicao(12)[0])
+    expect(meditesDaLicao(27)[1]).toEqual(meditesDaLicao(12)[0])
     expect(meditesDaLicao(11)[1][0]).toBe('Salve, Virgem Maria, Doçura do coração que busca Jesus')
   })
 

@@ -158,7 +158,7 @@ export const RESPOSTA_DAS_SAUDACOES = 'Ave Maria…'
 export type SaudacoesDoMedite = [string, string, string]
 
 // Saudacoes que a apostila repete em mais de um quadro: estas nas licoes 3 e 4, as do santuario nas
-// licoes 1 e 11 e os versos do Angelus nas licoes 12, 19, 20 e 23.
+// licoes 1 e 11 e os versos do Angelus nas licoes 12, 19, 20, 23 e 27.
 const FILHA_MAE_E_ESPOSA: SaudacoesDoMedite = [
   'Salve, Virgem Maria, Filha de Deus Pai',
   'Salve, Virgem Maria, Mãe de Deus Filho',
@@ -182,7 +182,7 @@ const SANTUARIO_DA_TRINDADE: SaudacoesDoMedite = [
 // Os quadros Medite de cada licao, pelo numero, na ordem da apostila: um quadro na maioria, mais
 // de um (iguais ou diferentes) nas licoes que os trazem e nenhum nas que nao tem (a 8 e a 21). As saudacoes seguem a apostila, com a
 // pontuacao da norma (as virgulas do vocativo e do aposto: "Salve, Virgem Maria, Santuário…"); quase
-// todas comecam assim, mas um quadro pode trazer outros versos (os do Angelus, nas licoes 5, 12, 19, 20 e 23).
+// todas comecam assim, mas um quadro pode trazer outros versos (os do Angelus, nas licoes 5, 12, 19, 20, 23 e 27).
 // Entram aos poucos. Enquanto o texto da licao nao esta no site, os quadros ficam um depois do outro.
 export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = {
   1: [SANTUARIO_DA_TRINDADE],
@@ -363,6 +363,62 @@ export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = 
       'Salve, Virgem Maria, Rainha do céu e da terra',
       'Salve, Virgem Maria, Moradia digna do Verbo de Deus encarnado',
       'Salve, Virgem Maria, Mãe do silêncio e da obediência',
+    ],
+  ],
+  26: [
+    [
+      'Salve, Virgem Maria, Esperança dos penitentes',
+      'Salve, Virgem Maria, Rainha concebida sem pecado original',
+      'Salve, Virgem Maria, Rainha dos confessores',
+    ],
+    [
+      'Salve, Virgem Maria, cujas mãos purificam tudo o que tocam',
+      'Salve, Virgem Maria, cujo coração ama e protege todos os que a ela se entregam',
+      'Salve, Virgem Maria, cujos pés esmagam todas as estratégias do mal na vida de seus filhos',
+    ],
+  ],
+  27: [
+    [
+      'Salve, Virgem Maria, Sacrário vivo e perfeito para conter o Salvador',
+      'Salve, Virgem Maria, cuja vida somente busca a maior glória de Deus',
+      'Salve, Virgem Maria, Escola de amor e sabedoria que formou o mais obediente e santo dos mestres',
+    ],
+    ANGELUS,
+  ],
+  28: [
+    [
+      'Salve, Virgem Maria, Paz e doçura dos corações',
+      'Salve, Virgem Maria, Destruidora dos ódios e rancores',
+      'Salve, Virgem Maria, coroada pela Santíssima Trindade',
+    ],
+    [
+      'Salve, Virgem Maria, Rainha dos confessores',
+      'Salve, Virgem Maria, Consoladora dos aflitos',
+      'Salve, Virgem Maria, Rainha das famílias',
+    ],
+  ],
+  29: [
+    [
+      'Salve, Virgem Maria, Arca da Aliança que leva a salvação',
+      'Salve, Virgem Maria, Arca de Noé, que acolhe em seu interior seus filhos para não se afogarem nas águas do pecado',
+      'Salve, Virgem Maria, Guardiã dos tesouros celestes nas almas a vós confiadas',
+    ],
+    [
+      'Salve, Virgem Maria, Mãe dos filhos obedientes',
+      'Salve, Virgem Maria, Morada ilustre de doçura',
+      'Salve, Virgem Maria, Morada das almas mais espirituais',
+    ],
+  ],
+  30: [
+    [
+      'Salve, Virgem Maria, Doçura do coração que perdoa',
+      'Salve, Virgem Maria, Modelo de perdão e reconciliação',
+      'Salve, Virgem Maria, Consolo dos corações feridos',
+    ],
+    [
+      'Salve, Virgem Maria, Mãe do Puro Amor',
+      'Salve, Virgem Maria, Mansidão divina nas tormentas da vida',
+      'Salve, Virgem Maria, Esperança dos penitentes',
     ],
   ],
 }
