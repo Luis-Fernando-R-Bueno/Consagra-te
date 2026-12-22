@@ -1,6 +1,6 @@
 # Títulos de Nossa Senhora: Corredentora e Mediadora
 
-O que a Igreja diz hoje sobre os títulos "Corredentora" e "Mediadora", incluindo "Mediadora de todas as graças", para conferir os casos que aparecem nas Tri Marias. No fim, outras frases das Tri Marias e dos títulos das lições que também pedem cuidado.
+O que a Igreja diz hoje sobre os títulos "Corredentora" e "Mediadora", incluindo "Mediadora de todas as graças", para conferir os casos que aparecem nas Tri Marias (as três saudações do quadro `Medite` de cada lição). No fim, outras frases das Tri Marias e dos títulos das lições que também pedem cuidado.
 
 ## O que está em vigor
 

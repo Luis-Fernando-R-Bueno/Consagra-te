@@ -5,7 +5,6 @@ import {
   MEDITES_DAS_LICOES,
   ORACAO_PADRAO_DA_LICAO,
   ORACOES_DAS_LICOES,
-  SAUDACOES_PADRAO_DO_MEDITE,
   TITULOS_LICOES,
   TOTAL_LICOES,
   licaoDoNumero,
@@ -92,6 +91,7 @@ describe('meditesDaLicao', () => {
     const [primeiro, segundo] = meditesDaLicao(3)
     expect(meditesDaLicao(3)).toHaveLength(2)
     expect(segundo).toEqual(primeiro)
+    expect(meditesDaLicao(32)[1]).toEqual(meditesDaLicao(32)[0])
 
     expect(meditesDaLicao(4).map(([saudacao]) => saudacao)).toEqual([
       'Salve, Virgem Maria, Filha de Deus Pai',
@@ -103,6 +103,8 @@ describe('meditesDaLicao', () => {
     expect(meditesDaLicao(20)).toEqual(meditesDaLicao(12))
     expect(meditesDaLicao(23)[1]).toEqual(meditesDaLicao(12)[0])
     expect(meditesDaLicao(27)[1]).toEqual(meditesDaLicao(12)[0])
+    expect(meditesDaLicao(31)[1]).toEqual(meditesDaLicao(12)[0])
+    expect(meditesDaLicao(33)[0]).toEqual(meditesDaLicao(12)[0])
     expect(meditesDaLicao(11)[1][0]).toBe('Salve, Virgem Maria, Doçura do coração que busca Jesus')
   })
 
@@ -111,10 +113,8 @@ describe('meditesDaLicao', () => {
     expect(meditesDaLicao(21)).toEqual([])
   })
 
-  it('a licao que ainda nao tem os dela mostra um quadro com as saudacoes padrao', () => {
-    TITULOS_LICOES.filter(({ numero }) => !comOsDela.includes(numero)).forEach(({ numero }) =>
-      expect(meditesDaLicao(numero)).toEqual([SAUDACOES_PADRAO_DO_MEDITE]),
-    )
+  it('todas as licoes do sumario tem os quadros delas', () => {
+    expect(comOsDela).toEqual(TITULOS_LICOES.map(({ numero }) => numero))
   })
 
   it('so tem quadros de licoes do sumario, cada um com tres saudacoes diferentes, sem o ":" do fim (o quadro poe)', () => {

@@ -158,7 +158,7 @@ export const RESPOSTA_DAS_SAUDACOES = 'Ave Maria…'
 export type SaudacoesDoMedite = [string, string, string]
 
 // Saudacoes que a apostila repete em mais de um quadro: estas nas licoes 3 e 4, as do santuario nas
-// licoes 1 e 11 e os versos do Angelus nas licoes 12, 19, 20, 23 e 27.
+// licoes 1 e 11, as da Purissima nos dois quadros da licao 32 e os versos do Angelus nas licoes 12, 19, 20, 23, 27, 31 e 33.
 const FILHA_MAE_E_ESPOSA: SaudacoesDoMedite = [
   'Salve, Virgem Maria, Filha de Deus Pai',
   'Salve, Virgem Maria, Mãe de Deus Filho',
@@ -173,6 +173,12 @@ const ANGELUS: SaudacoesDoMedite = [
   'E o Verbo de Deus se fez carne e habitou entre nós',
 ]
 
+const PURISSIMA_E_SANTA: SaudacoesDoMedite = [
+  'Salve, Virgem Maria, Puríssima e santa',
+  'Salve, Virgem Maria, Sacrário vivo',
+  'Salve, Virgem Maria, Luz brilhante que ilumina o caminho do pecador',
+]
+
 const SANTUARIO_DA_TRINDADE: SaudacoesDoMedite = [
   'Salve, Virgem Maria, Santuário da Santíssima Trindade',
   'Salve, Virgem Maria, Paraíso terrestre do novo Adão, Nosso Senhor Jesus Cristo, cuja presença salvou a humanidade',
@@ -182,8 +188,8 @@ const SANTUARIO_DA_TRINDADE: SaudacoesDoMedite = [
 // Os quadros Medite de cada licao, pelo numero, na ordem da apostila: um quadro na maioria, mais
 // de um (iguais ou diferentes) nas licoes que os trazem e nenhum nas que nao tem (a 8 e a 21). As saudacoes seguem a apostila, com a
 // pontuacao da norma (as virgulas do vocativo e do aposto: "Salve, Virgem Maria, Santuário…"); quase
-// todas comecam assim, mas um quadro pode trazer outros versos (os do Angelus, nas licoes 5, 12, 19, 20, 23 e 27).
-// Entram aos poucos. Enquanto o texto da licao nao esta no site, os quadros ficam um depois do outro.
+// todas comecam assim, mas um quadro pode trazer outros versos (os do Angelus, nas licoes 5, 12, 19, 20, 23, 27, 31 e 33).
+// Enquanto o texto da licao nao esta no site, os quadros ficam um depois do outro.
 export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = {
   1: [SANTUARIO_DA_TRINDADE],
   2: [
@@ -421,19 +427,36 @@ export const MEDITES_DAS_LICOES: Partial<Record<number, SaudacoesDoMedite[]>> = 
       'Salve, Virgem Maria, Esperança dos penitentes',
     ],
   ],
+  31: [
+    // A segunda e a terceira saudam Sao Jose, como na apostila.
+    [
+      'Salve, Virgem Maria, Esposa amorosa de São José',
+      'Salve, São José, Patrono da Sagrada Família',
+      'Salve, São José, Defensor do Menino Jesus',
+    ],
+    ANGELUS,
+  ],
+  32: [PURISSIMA_E_SANTA, PURISSIMA_E_SANTA],
+  33: [
+    ANGELUS,
+    [
+      'Salve, Virgem Maria, cujo coração foi transpassado por amor à humanidade',
+      'Salve, Virgem Maria, em pé diante da cruz por amor',
+      'Salve, Virgem Maria, Flor celeste',
+    ],
+  ],
+  34: [
+    [
+      'Salve, Virgem Maria, Sol do novo amanhecer',
+      'Salve, Virgem Maria, Farol da vida a renascer',
+      'Salve, Virgem Maria, Poema de amor composto por Deus Pai',
+    ],
+  ],
 }
 
-// As saudacoes da licao que ainda nao tem os quadros dela em MEDITES_DAS_LICOES. Saem daqui quando
-// as 34 estiverem no site.
-export const SAUDACOES_PADRAO_DO_MEDITE: SaudacoesDoMedite = [
-  'Salve Virgem Maria em honra a Deus Pai que nos criou',
-  'Salve Virgem Maria em honra a Deus Filho que nos remiu',
-  'Salve Virgem Maria em honra ao Espírito Santo que nos santifica',
-]
-
-// Os quadros Medite da licao, em ordem: os dela ou, enquanto nao chegam, um com as saudacoes padrao.
+// Os quadros Medite da licao, em ordem (nenhum se o numero nao e de uma licao do sumario).
 export function meditesDaLicao(numero: number): SaudacoesDoMedite[] {
-  return MEDITES_DAS_LICOES[numero] ?? [SAUDACOES_PADRAO_DO_MEDITE]
+  return MEDITES_DAS_LICOES[numero] ?? []
 }
 
 // O quadro Oracao, no fim de toda licao (antes do Diario espiritual): a oracao da propria licao,
