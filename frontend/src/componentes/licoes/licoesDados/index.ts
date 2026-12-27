@@ -1,7 +1,6 @@
 import { oracaoPeloId } from '../../oracoes/oracoesDados'
 
-// Quantas licoes a apostila tem. As licoes entram no site aos poucos, conforme sao digitadas (ver
-// "Conteúdo da apostila" em docs/ideias.md).
+// Quantas licoes a apostila tem. As licoes entram no site aos poucos, conforme sao digitadas.
 export const TOTAL_LICOES = 34
 
 // O nome de uma licao, como no sumario da apostila: o titulo e, em algumas, o subtitulo (o que vem

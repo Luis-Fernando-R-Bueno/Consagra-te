@@ -9,7 +9,7 @@ const ENDERECO_DA_NOTA =
 // formacao ficam na tela A consagracao. O autor nao criou a formacao: so levou a apostila dela para o
 // site. Em "De onde vem o conteudo", o quadro sobre a nota Mater Populi fidelis (com a ancora para o
 // "Saiba mais…" da faixa das licoes) explica com cuidado por que parte do conteudo esta desatualizada
-// (ver docs/tri maria.md).
+// (ver docs/ideias.md).
 export const SECOES_SOBRE: SecaoDeLeitura[] = [
   {
     id: 'o-que-e',

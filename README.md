@@ -253,7 +253,7 @@ Consagra-te/
 │
 ├── .github/workflows/           a checagem automática a cada envio (lint, tipos, testes e build)
 │
-├── docs/                        documentação: o panorama do projeto, o que falta fazer e os títulos de Nossa Senhora e as frases das lições que pedem cuidado com a doutrina
+├── docs/                        documentação: o estado atual do projeto e as situações não previstas
 │
 ├── frontend/
 │   ├── assets/                  imagens deste README
@@ -341,9 +341,8 @@ http://localhost:5190
 
 ## 📚 Documentação
 
-* [`docs/sobre o projeto.md`](./docs/sobre%20o%20projeto.md): o panorama completo do site: o que cada tela faz, a estrutura, as convenções, a publicação e como rodar e validar.
-* [`docs/ideias.md`](./docs/ideias.md): o que falta fazer ou decidir.
-* [`docs/tri maria.md`](./docs/tri%20maria.md): os títulos de Nossa Senhora e o que está em vigor hoje, pela nota *Mater Populi fidelis*, para conferir os casos de “Corredentora” e “Mediadora”, e outras frases das lições que pedem cuidado com a doutrina.
+* [`docs/sobre o projeto.md`](./docs/sobre%20o%20projeto.md): o estado atual do projeto: o que é o site, o que cada tela mostra, o estado das lições e as fontes do conteúdo.
+* [`docs/ideias.md`](./docs/ideias.md): situações não previstas que pedem uma decisão, como a nota *Mater Populi fidelis* sobre os títulos de Nossa Senhora.
 
 ---
 
