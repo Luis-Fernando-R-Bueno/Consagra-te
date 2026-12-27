@@ -147,10 +147,8 @@ export type BlocoLicao =
   | { tipo: 'citacao'; texto: string; fonte: string }
   | { tipo: 'oracao'; oracao: OracaoEscrita | OracaoDoSite }
 
-// O quadro Medite: o nome da oracao (so o nome, sem o texto) e tres saudacoes, cada uma seguida do
-// que se reza depois dela. O nome e a resposta sao os mesmos em todas as licoes; as saudacoes mudam
-// de uma licao para outra.
-export const ORACAO_DO_MEDITE: OracaoDoSite = { id: 'ave-maria' }
+// O quadro Medite: tres saudacoes, cada uma seguida do que se reza depois dela. A resposta e a mesma
+// em todas as licoes; as saudacoes mudam de uma licao para outra.
 export const RESPOSTA_DAS_SAUDACOES = 'Ave Maria…'
 
 // As tres saudacoes de um quadro Medite.
@@ -458,9 +456,14 @@ export function meditesDaLicao(numero: number): SaudacoesDoMedite[] {
   return MEDITES_DAS_LICOES[numero] ?? []
 }
 
-// O quadro Oracao, no fim de toda licao (antes do Diario espiritual): a oracao da propria licao,
-// pelo numero, escrita aqui ou da tela Oracoes pelo id. Entram aos poucos, como as saudacoes do Medite.
-export const ORACOES_DAS_LICOES: Partial<Record<number, OracaoEscrita | OracaoDoSite>> = {}
+// O quadro Oracao, no fim da licao (antes do Diario espiritual): a oracao da propria licao, pelo
+// numero, escrita aqui ou da tela Oracoes pelo id, ou null na licao que nao tem a Oracao na apostila.
+// Entram aos poucos, como as saudacoes do Medite.
+export const ORACOES_DAS_LICOES: Partial<Record<number, OracaoEscrita | OracaoDoSite | null>> = {
+  // Sem a Oracao na apostila: as licoes terminam nas Perguntas.
+  27: null,
+  30: null,
+}
 
 // A oracao da licao que ainda nao tem a dela em ORACOES_DAS_LICOES. Sai daqui quando as 34
 // estiverem no site.
@@ -474,13 +477,77 @@ export const ORACAO_PADRAO_DA_LICAO: OracaoEscrita = {
   ],
 }
 
-// A oracao do quadro Oracao da licao: a dela ou, enquanto nao chega, a padrao.
-export function oracaoDaLicao(numero: number): OracaoEscrita | OracaoDoSite {
-  return ORACOES_DAS_LICOES[numero] ?? ORACAO_PADRAO_DA_LICAO
+// A oracao do quadro Oracao da licao: a dela, a padrao enquanto a dela nao chega, ou null na licao
+// sem a Oracao.
+export function oracaoDaLicao(numero: number): OracaoEscrita | OracaoDoSite | null {
+  const oracao = ORACOES_DAS_LICOES[numero]
+  return oracao === undefined ? ORACAO_PADRAO_DA_LICAO : oracao
+}
+
+// As licoes que nao tem o Diario espiritual na apostila.
+export const LICOES_SEM_DIARIO: number[] = [27, 30]
+
+// Se a licao tem o Diario espiritual (quase todas).
+export function temDiarioEspiritual(numero: number): boolean {
+  return !LICOES_SEM_DIARIO.includes(numero)
+}
+
+// A secao Perguntas, das licoes que a trazem na apostila: as perguntas, na ordem, quantas linhas de
+// resposta cada uma tem e o lugar da secao na licao (depois de qual quadro Medite, contando de 1).
+export type PerguntasDaLicao = {
+  perguntas: string[]
+  linhas: number
+  depoisDoMedite: number
+}
+
+// As Perguntas de cada licao que as tem, pelo numero. Entram aos poucos.
+export const PERGUNTAS_DAS_LICOES: Partial<Record<number, PerguntasDaLicao>> = {
+  13: {
+    perguntas: [
+      'Qual o fim último desta verdadeira devoção?',
+      'Qual deverá ser o papel de um verdadeiro escravo de amor no mundo?',
+      'Quais serão as armas usadas por este exército que a Santíssima Virgem está levantando nestes dias?',
+    ],
+    linhas: 2,
+    depoisDoMedite: 1,
+  },
+  15: {
+    perguntas: [
+      'Qual o tipo de escravidão que cabe a todas as criaturas?',
+      'Qual é o tipo de escravidão que agrada a Deus e por quê?',
+      'Quais são as condições de Nosso Senhor Jesus Cristo para segui-lo?',
+      'Qual é o papel de um mediador?',
+      'O que torna a Santíssima Virgem Maria a nossa mediadora?',
+    ],
+    linhas: 2,
+    depoisDoMedite: 1,
+  },
+  // A ultima parte da licao, que nao tem a Oracao nem o Diario espiritual.
+  27: {
+    perguntas: [
+      'Por que a devoção à Santíssima Virgem é um caminho seguro?',
+      'Por que a devoção à Santíssima Virgem é um caminho perfeito?',
+      'Quais os benefícios que uma alma recebe ao se dar à Santíssima Virgem?',
+      'O que a Santíssima Virgem faz com as boas obras que lhe entregamos?',
+    ],
+    linhas: 2,
+    depoisDoMedite: 2,
+  },
+  // Como a 27: a ultima parte da licao, que nao tem a Oracao nem o Diario espiritual.
+  30: {
+    perguntas: [
+      'Cite alguns exemplos do que a Santíssima Virgem dá aos seus escravos de amor.',
+      'Por que a devoção é um caminho curto e perfeito?',
+      'Quem primeiro passou por este caminho perfeito?',
+      'Quais as diferenças que você nota entre os predestinados e os réprobos?',
+    ],
+    linhas: 2,
+    depoisDoMedite: 2,
+  },
 }
 
 // O texto de uma licao, que entra no site quando e digitado. A oracao do fim nao fica aqui, e sim em
-// ORACOES_DAS_LICOES: o quadro aparece em toda licao, mesmo antes do texto.
+// ORACOES_DAS_LICOES: o quadro aparece mesmo antes do texto.
 export type ConteudoLicao = {
   // O numero da licao em TITULOS_LICOES.
   numero: number

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { chaveDaAnotacao } from '../../componentes/licoes/anotacaoLicao/useAnotacaoLicao'
 import { ROTA_LICAO, ROTA_MATER_POPULI, rotaDaLicao } from '../../rotas'
@@ -72,6 +72,51 @@ describe('Licao', () => {
     expect(primeiro).toHaveTextContent('Salve, Virgem Maria, Filha de Deus Pai: Ave Maria…')
     expect(segundo).toHaveAccessibleName('Medite, 2 de 2')
     expect(segundo).toHaveTextContent('Salve, Virgem Maria, Tesoureira do Coração de Jesus: Ave Maria…')
+  })
+
+  it('poe as Perguntas da licao 13 entre os dois quadros Medite, com duas linhas de resposta', () => {
+    abrir(rotaDaLicao(13))
+
+    const perguntas = screen.getByRole('region', { name: 'Perguntas' })
+    const [primeiro, segundo] = screen.getAllByRole('complementary')
+    expect(primeiro.compareDocumentPosition(perguntas) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(perguntas.compareDocumentPosition(segundo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(
+      screen.getByRole('textbox', { name: 'Qual o fim último desta verdadeira devoção?' }),
+    ).toHaveAttribute('rows', '2')
+    expect(within(perguntas).getAllByRole('textbox')).toHaveLength(3)
+  })
+
+  it('poe as Perguntas da licao 15 depois do unico quadro Medite e antes da Oracao', () => {
+    abrir(rotaDaLicao(15))
+
+    const perguntas = screen.getByRole('region', { name: 'Perguntas' })
+    const medite = screen.getByRole('complementary', { name: 'Medite' })
+    const oracao = screen.getByRole('heading', { level: 2, name: 'Oração' })
+    expect(medite.compareDocumentPosition(perguntas) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(perguntas.compareDocumentPosition(oracao) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(within(perguntas).getAllByRole('textbox')).toHaveLength(5)
+  })
+
+  it.each([27, 30])(
+    'a licao %i termina nas Perguntas, depois do segundo Medite, sem a Oracao e sem o Diario espiritual',
+    (numero) => {
+      abrir(rotaDaLicao(numero))
+
+      const perguntas = screen.getByRole('region', { name: 'Perguntas' })
+      const [, segundo] = screen.getAllByRole('complementary')
+      expect(segundo.compareDocumentPosition(perguntas) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+      expect(within(perguntas).getAllByRole('textbox')).toHaveLength(4)
+      expect(screen.queryByRole('heading', { name: 'Oração' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('region', { name: 'Diário espiritual' })).not.toBeInTheDocument()
+      expect(screen.getByRole('link', { name: /Próxima lição/ })).toHaveAttribute('href', rotaDaLicao(numero + 1))
+    },
+  )
+
+  it('a licao sem Perguntas na apostila fica sem a secao', () => {
+    abrir(rotaDaLicao(14))
+
+    expect(screen.queryByRole('region', { name: 'Perguntas' })).not.toBeInTheDocument()
   })
 
   it('a licao sem o quadro Medite na apostila fica sem ele', () => {

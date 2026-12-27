@@ -1,0 +1,51 @@
+/* Caderno pautado: comeca com --linhas linhas, cada uma com o filete embaixo, e a pauta se repete ate
+   o fim do campo quando a pessoa o aumenta. As linhas acompanham o texto ao rolar
+   (background-attachment: local). A primeira camada, da cor do fundo, cobre o respiro de cima, para
+   a repeticao nao desenhar um filete colado na borda. */
+.campo-pautado {
+  --linha: 2.25rem;
+
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  /* As linhas mais o respiro de cima (12px), o de baixo (16px) e a borda (2px). */
+  height: calc(var(--linhas, 5) * var(--linha) + 30px);
+  min-height: calc(var(--linhas, 5) * var(--linha) + 30px);
+  padding: 12px 24px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--raio-cartao);
+  background-color: var(--color-surface-subtle);
+  background-image:
+    linear-gradient(var(--color-surface-subtle), var(--color-surface-subtle)),
+    linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--linha) - 1px),
+      var(--color-border) calc(var(--linha) - 1px),
+      var(--color-border) var(--linha)
+    );
+  background-attachment: local;
+  background-position:
+    0 0,
+    0 12px;
+  background-origin: border-box;
+  background-repeat: no-repeat, repeat-y;
+  background-size:
+    100% 12px,
+    100% var(--linha);
+  color: var(--color-text);
+  font-family: var(--fonte-leitura);
+  font-size: 1.125rem;
+  line-height: var(--linha);
+  resize: vertical;
+  transition: border-color 0.15s ease;
+}
+
+.campo-pautado:hover {
+  border-color: var(--color-border-strong);
+}
+
+/* Alem da borda branca, o contorno de foco do site inteiro (estilos/global.css). */
+.campo-pautado:focus-visible {
+  border-color: var(--color-text);
+}

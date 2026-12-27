@@ -1,5 +1,4 @@
 .oracao-da-licao {
-  margin-top: clamp(48px, 7vw, 72px);
   padding: clamp(28px, 5vw, 48px);
   border-radius: var(--raio-quadro);
   background: var(--color-surface-subtle);

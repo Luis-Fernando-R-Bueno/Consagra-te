@@ -28,6 +28,6 @@ Outras frases que, ao pé da letra, dizem mais do que a Igreja ensina:
 Títulos de lições que o texto vai precisar explicar:
 
 - lição 7, `A devoção é necessária a todos para salvar-se`: é a devoção a Maria em geral, e não a consagração;
-- lição 15, `Temos necessidade de um mediador junto ao Mediador mesmo que é Jesus Cristo`: Cristo continua o único Mediador.
+- lição 15, `Temos necessidade de um mediador junto ao Mediador mesmo que é Jesus Cristo`: Cristo continua o único Mediador. A pergunta da mesma lição, `O que torna a Santíssima Virgem Maria a nossa mediadora?`, pede o mesmo cuidado: Maria é mediadora só no sentido subordinado (n. 24 a 26).
 
 A decidir: manter, mudar ou explicar cada frase. Antes, ler os números citados no [texto oficial em português](https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_po.html) e ver se a nota fala também da devoção particular e de materiais de formação, como a apostila.

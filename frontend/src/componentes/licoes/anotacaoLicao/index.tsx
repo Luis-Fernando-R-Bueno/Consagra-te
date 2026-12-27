@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import CampoPautado from '../campoPautado'
 import useAnotacaoLicao from './useAnotacaoLicao'
 import './styles.css'
 
@@ -20,13 +21,7 @@ function AnotacaoLicao({ numero }: AnotacaoLicaoProps) {
       <label className="anotacao-licao__pergunta" htmlFor={`${id}-campo`}>
         Escreva um pequeno relato sobre seu momento de oração.
       </label>
-      <textarea
-        className="anotacao-licao__campo"
-        id={`${id}-campo`}
-        rows={5}
-        value={texto}
-        onChange={(evento) => guardar(evento.target.value)}
-      />
+      <CampoPautado id={`${id}-campo`} linhas={5} valor={texto} aoMudar={guardar} />
     </section>
   )
 }

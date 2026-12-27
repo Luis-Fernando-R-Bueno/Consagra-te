@@ -2,9 +2,11 @@ import { ORACOES } from '../../oracoes/oracoesDados'
 import {
   CONTEUDOS_LICOES,
   LICOES,
+  LICOES_SEM_DIARIO,
   MEDITES_DAS_LICOES,
   ORACAO_PADRAO_DA_LICAO,
   ORACOES_DAS_LICOES,
+  PERGUNTAS_DAS_LICOES,
   TITULOS_LICOES,
   TOTAL_LICOES,
   licaoDoNumero,
@@ -12,6 +14,7 @@ import {
   meditesDaLicao,
   numeroDoEndereco,
   oracaoDaLicao,
+  temDiarioEspiritual,
   textoDaOracao,
 } from '.'
 
@@ -62,7 +65,7 @@ describe('CONTEUDOS_LICOES', () => {
       ...CONTEUDOS_LICOES.flatMap(({ blocos }) =>
         blocos.flatMap((bloco) => (bloco.tipo === 'oracao' ? [bloco.oracao] : [])),
       ),
-      ...TITULOS_LICOES.map(({ numero }) => oracaoDaLicao(numero)),
+      ...TITULOS_LICOES.flatMap(({ numero }) => oracaoDaLicao(numero) ?? []),
     ].flatMap((oracao) => ('id' in oracao ? [oracao.id] : []))
 
     citadas.forEach((id) => expect(ids.has(id)).toBe(true))
@@ -129,19 +132,54 @@ describe('meditesDaLicao', () => {
 })
 
 describe('oracaoDaLicao', () => {
-  it('toda licao tem a oracao do quadro: a dela ou, enquanto nao chega, a padrao', () => {
-    TITULOS_LICOES.forEach(({ numero }) =>
-      expect(oracaoDaLicao(numero)).toBe(ORACOES_DAS_LICOES[numero] ?? ORACAO_PADRAO_DA_LICAO),
+  it('a licao tem a oracao dela ou, enquanto nao chega, a padrao', () => {
+    TITULOS_LICOES.filter(({ numero }) => !(numero in ORACOES_DAS_LICOES)).forEach(({ numero }) =>
+      expect(oracaoDaLicao(numero)).toBe(ORACAO_PADRAO_DA_LICAO),
     )
     expect(textoDaOracao(ORACAO_PADRAO_DA_LICAO).titulo).toBe('Vinde, Espírito Santo')
   })
 
+  it('as licoes sem a Oracao na apostila ficam sem ela', () => {
+    expect(oracaoDaLicao(27)).toBeNull()
+    expect(oracaoDaLicao(30)).toBeNull()
+  })
+
   it('so tem oracoes de licoes do sumario, cada uma com titulo e texto', () => {
-    Object.keys(ORACOES_DAS_LICOES).forEach((numero) => {
+    Object.entries(ORACOES_DAS_LICOES).forEach(([numero, oracao]) => {
       expect(numeroDoEndereco(numero)).toBe(Number(numero))
-      const { titulo, paragrafos } = textoDaOracao(oracaoDaLicao(Number(numero)))
-      expect(titulo.trim()).not.toBe('')
-      expect(paragrafos.length).toBeGreaterThan(0)
+      if (oracao) {
+        const { titulo, paragrafos } = textoDaOracao(oracao)
+        expect(titulo.trim()).not.toBe('')
+        expect(paragrafos.length).toBeGreaterThan(0)
+      }
+    })
+  })
+})
+
+describe('temDiarioEspiritual', () => {
+  it('quase todas as licoes tem o Diario espiritual; a 27 e a 30 nao', () => {
+    expect(temDiarioEspiritual(1)).toBe(true)
+    expect(temDiarioEspiritual(27)).toBe(false)
+    expect(temDiarioEspiritual(30)).toBe(false)
+    LICOES_SEM_DIARIO.forEach((numero) => expect(numeroDoEndereco(String(numero))).toBe(numero))
+  })
+})
+
+describe('PERGUNTAS_DAS_LICOES', () => {
+  it('so tem licoes do sumario, com perguntas diferentes, linhas de resposta e um quadro Medite que existe', () => {
+    Object.entries(PERGUNTAS_DAS_LICOES).forEach(([numero, secao]) => {
+      expect(numeroDoEndereco(numero)).toBe(Number(numero))
+      if (!secao) {
+        throw new Error(`Licao ${numero} sem as Perguntas`)
+      }
+      const { perguntas, linhas, depoisDoMedite } = secao
+      expect(perguntas.length).toBeGreaterThan(0)
+      expect(new Set(perguntas).size).toBe(perguntas.length)
+      // Pergunta termina com "?"; pedido ("Cite…"), com ponto.
+      perguntas.forEach((pergunta) => expect(pergunta).toMatch(/^\S.*[?.]$/))
+      expect(linhas).toBeGreaterThan(0)
+      expect(depoisDoMedite).toBeGreaterThanOrEqual(1)
+      expect(depoisDoMedite).toBeLessThanOrEqual(meditesDaLicao(Number(numero)).length)
     })
   })
 })

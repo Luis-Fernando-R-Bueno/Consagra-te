@@ -11,7 +11,7 @@ O site está em `https://consagrate.vercel.app` e tem duas partes:
 
 ## Estado das lições
 
-- As 34 têm título, subtítulo, quadro `Medite` (menos a 8 e a 21, que não o têm na apostila), quadro `Oração` e `Diário espiritual`.
+- As 34 têm título, subtítulo, `Medite` (menos a 8 e a 21), quadro `Oração` e `Diário espiritual` (menos a 27 e a 30, que terminam nas Perguntas), como na apostila.
 - Só a lição 1 tem texto, e ele é um exemplo, escrito para mostrar o formato.
 - A oração de cada lição ainda não entrou: todas mostram o `Vinde, Espírito Santo`.
 
@@ -30,7 +30,8 @@ Tema escuro, inspirado no bible.com, em preto, branco, cinza e vermelho (o verme
   - a caixa para trocar de lição;
   - o título e o subtítulo;
   - o texto, com citações e orações para rezar ali mesmo;
-  - o quadro `Medite`: três saudações a Nossa Senhora, cada uma seguida de `Ave Maria…`. Algumas lições têm dois quadros;
+  - o `Medite`: três saudações a Nossa Senhora, cada uma seguida de `Ave Maria…`, sem caixa, com uma barra vermelha ao lado. Algumas lições têm dois;
+  - as `Perguntas`, nas lições que as têm na apostila (13, 15, 27 e 30), cada uma com uma caixa de resposta guardada só no aparelho. Ficam entre os dois Medites na 13, depois do Medite na 15 e no fim da lição na 27 e na 30;
   - o quadro `Oração`;
   - o `Diário espiritual`, para escrever um pequeno relato sobre o momento de oração. Ele fica guardado só no aparelho da pessoa;
   - a lição anterior e a próxima.
