@@ -62,9 +62,13 @@
   box-sizing: border-box;
 }
 
+/* Sem o destaque que o navegador do celular pinta por cima do que e tocado (o "tap highlight"): os
+   botoes, links e cartoes ja respondem ao toque. A propriedade passa de pai para filho, entao vale
+   para o site todo. O contorno do foco pelo teclado continua. */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
