@@ -1,8 +1,8 @@
-/* Coluna de leitura, um pouco mais estreita que a da tela Sobre: a licao e para ler devagar. */
+/* A coluna de leitura, a mesma das telas Sobre, A consagracao, Evangelho e Oracoes. */
 .pagina-licao {
   --espaco-secoes: clamp(68px, 10vw, 96px);
 
-  max-width: calc(720px + 2 * var(--conteudo-margem));
+  max-width: calc(var(--leitura-largura) + 2 * var(--conteudo-margem));
 }
 
 .pagina-licao__cabecalho {

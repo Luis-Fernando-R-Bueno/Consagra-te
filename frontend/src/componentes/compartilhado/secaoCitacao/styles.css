@@ -1,4 +1,12 @@
+/* A faixa ocupa a altura da tela menos a do menu fixo (e a linha de baixo dele), com a frase no
+   meio. E altura minima: numa tela baixa, a faixa cresce com a frase, sem cortar nada. A svh e a
+   altura da tela com a barra do navegador do celular a mostra, para a faixa nao pular ao rolar. */
 .secao-citacao {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--menu-altura) - 1px);
+  min-height: calc(100svh - var(--menu-altura) - 1px);
   padding-block: clamp(72px, 12vw, 160px);
   background: var(--color-surface-forte);
 }

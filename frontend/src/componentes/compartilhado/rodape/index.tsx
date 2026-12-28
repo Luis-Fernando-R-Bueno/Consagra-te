@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
-import { CONTATOS } from '../contatos'
+import { CONTATOS, REPOSITORIO_DO_PROJETO } from '../contatos'
+import IconeGithub from '../iconeGithub'
 import Marca from '../marca'
 import { ITENS_APRESENTACAO, ITENS_DE_DENTRO } from '../marcacaoMenu'
+import TextoQueRola from '../textoQueRola'
 import './styles.css'
 
 type LinkRodape = {
@@ -20,8 +22,8 @@ const GRUPOS_RODAPE: GrupoRodape[] = [
   { titulo: 'Saiba mais', links: ITENS_APRESENTACAO },
 ]
 
-// Rodape: o nome do site, uma frase e os contatos (Instagram e
-// e-mail) a esquerda, os grupos de links a direita e o ano embaixo.
+// Rodape: o nome do site, uma frase e os contatos (Instagram e e-mail) a esquerda, os grupos de links
+// a direita e, embaixo, o ano e o botao para a pagina do projeto no GitHub.
 function Rodape() {
   const anoAtual = new Date().getFullYear()
 
@@ -66,7 +68,19 @@ function Rodape() {
         ))}
       </div>
 
-      <div className="conteudo rodape__base">© {anoAtual} Consagra-te</div>
+      <div className="conteudo rodape__base">
+        <p>© {anoAtual} Consagra-te</p>
+        <a
+          className="botao botao--secundario rodape__github"
+          href={REPOSITORIO_DO_PROJETO}
+          aria-label="Consagra-te no GitHub"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <IconeGithub size={18} strokeWidth={2} aria-hidden="true" />
+          <TextoQueRola texto="Consagra-te" />
+        </a>
+      </div>
     </footer>
   )
 }

@@ -8,7 +8,7 @@ import './styles.css'
 const ATRASO_ENTRE_CARTOES_MS = 120
 
 // Secao "O caminho": o que e a consagracao e os tres passos (ler, meditar e rezar), em
-// cartoes (fundo cinza e icone vermelho, .cor-cartao) que sobem um depois do outro ao rolar ate eles.
+// cartoes (fundo escuro e icone vermelho, .cor-cartao) que sobem um depois do outro ao rolar ate eles.
 function SecaoCaminho() {
   return (
     <section className="conteudo secao-caminho" id="caminho" aria-labelledby="secao-caminho-titulo">

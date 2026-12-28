@@ -15,6 +15,13 @@ export type Contato = {
 // E-mail do projeto.
 export const EMAIL_CONTATO = '77luisnando@gmail.com'
 
+// A pagina do codigo do site no GitHub, no botao do fim do rodape.
+export const REPOSITORIO_DO_PROJETO = 'https://github.com/Luis-Fernando-R-Bueno/Consagra-te'
+
+// O perfil do autor no GitHub, no botao do cartao do autor em Sobre.
+export const USUARIO_GITHUB = 'Luis-Fernando-R-Bueno'
+export const PERFIL_GITHUB = `https://github.com/${USUARIO_GITHUB}`
+
 // Contatos do projeto. Usados pelo rodape e pelo cartao do autor em Sobre.
 export const CONTATOS: Contato[] = [
   {

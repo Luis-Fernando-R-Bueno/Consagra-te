@@ -16,7 +16,8 @@ export type SecaoDeLeitura = {
   // Os paragrafos e, entre eles, quadros em destaque. O nome de uma obra vai entre asteriscos
   // (ex.: "a nota *Mater Populi fidelis*") e aparece em italico.
   paragrafos: (string | QuadroDeLeitura)[]
-  // A frase final da secao, maior, em serifa italica, com uma linha vermelha ao lado.
+  // A frase final da secao, maior, em serifa italica, com uma linha vermelha ao lado. O trecho entre
+  // asteriscos fica em vermelho (ex.: "A Jesus, *por Maria.*", como na abertura da pagina inicial).
   fecho?: string
 }
 
@@ -25,6 +26,13 @@ function comObrasEmItalico(texto: string): ReactNode[] {
   return texto
     .split(/\*([^*]+)\*/)
     .map((parte, indice) => (indice % 2 === 1 ? <cite key={indice}>{parte}</cite> : parte))
+}
+
+// O fecho com o trecho entre asteriscos em destaque, no <em>.
+function comDestaque(texto: string): ReactNode[] {
+  return texto
+    .split(/\*([^*]+)\*/)
+    .map((parte, indice) => (indice % 2 === 1 ? <em key={indice}>{parte}</em> : parte))
 }
 
 function Quadro({ id, titulo, paragrafos, link }: QuadroDeLeitura) {
@@ -64,7 +72,7 @@ function SecoesDeLeitura({ secoes }: { secoes: SecaoDeLeitura[] }) {
                 <Quadro key={paragrafo.id} {...paragrafo} />
               ),
             )}
-            {fecho && <p className="secao-leitura__fecho">{fecho}</p>}
+            {fecho && <p className="secao-leitura__fecho">{comDestaque(fecho)}</p>}
           </div>
         </section>
       ))}

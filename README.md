@@ -71,7 +71,7 @@ O site tem duas partes, as duas abertas a todos e sem login, cada uma com o pró
 | 🌹 | **Apresentação** | Início, A consagração e Sobre |
 | 🙏 | **Para ler e rezar** | Evangelho do dia, Orações, Santo Terço e Lições |
 
-O botão `Começar` leva da apresentação para a parte de dentro, e o ícone da casa volta ao início.
+O botão `Começar` leva da apresentação para a parte de dentro, e o nome do site, no menu, volta ao início.
 
 ### 🏠 Página inicial
 
@@ -225,7 +225,8 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
 As cores e as fontes foram inspiradas no **bible.com**, no tema escuro, com a paleta reduzida ao preto, branco, cinza e vermelho.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Preto-%23121212-121212?style=for-the-badge&labelColor=121212" alt="Preto #121212">
+  <img src="https://img.shields.io/badge/Preto-%230A0A0A-0a0a0a?style=for-the-badge&labelColor=0a0a0a" alt="Preto #0A0A0A">
+  <img src="https://img.shields.io/badge/Cart%C3%B5es-%23121212-121212?style=for-the-badge&labelColor=0a0a0a" alt="Cartões #121212">
   <img src="https://img.shields.io/badge/Superf%C3%ADcie-%231C1A1A-1c1a1a?style=for-the-badge&labelColor=121212" alt="Superfície #1C1A1A">
   <img src="https://img.shields.io/badge/Cinza-%23828080-828080?style=for-the-badge&labelColor=121212" alt="Cinza #828080">
   <img src="https://img.shields.io/badge/Branco-%23FFFFFF-ffffff?style=for-the-badge&labelColor=121212" alt="Branco #FFFFFF">

@@ -2,14 +2,3 @@
 .pagina-terco {
   max-width: calc(960px + 2 * var(--conteudo-margem));
 }
-
-/* A volta para as oracoes no alto da faixa, na mesma altura que a barra do topo das licoes e alinhada
-   com a coluna da tela. Fica por cima do respiro da faixa, que assim continua igual a da pagina inicial. */
-.tela-terco .secao-citacao {
-  position: relative;
-}
-
-.terco-volta {
-  position: absolute;
-  inset: clamp(24px, 4vw, 40px) 0 auto;
-}

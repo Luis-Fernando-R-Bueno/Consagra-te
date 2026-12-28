@@ -1,6 +1,6 @@
 /* Coluna de leitura da tela inteira, como a das oracoes. A primeira secao fica mais perto do topo. */
 .pagina-leitura {
-  max-width: calc(820px + 2 * var(--conteudo-margem));
+  max-width: calc(var(--leitura-largura) + 2 * var(--conteudo-margem));
 }
 
 .pagina-leitura .cabecalho-tela + .secao-leitura {
@@ -64,4 +64,9 @@
   font-style: italic;
   font-weight: 500;
   line-height: 1.3;
+}
+
+.secao-leitura__fecho em {
+  color: var(--color-marca);
+  font-style: inherit;
 }

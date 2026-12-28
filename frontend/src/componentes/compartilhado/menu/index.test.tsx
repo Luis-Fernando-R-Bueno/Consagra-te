@@ -24,18 +24,20 @@ describe('Menu', () => {
     expect(itens()).toEqual(['Início', 'A consagração', 'Sobre'])
     expect(screen.getByRole('link', { current: 'page' })).toHaveAttribute('href', rota)
     expect(screen.getByRole('link', { name: 'Começar' })).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'Voltar ao início' })).not.toBeInTheDocument()
   })
 
-  it('o Comecar leva a parte de dentro, com o menu dela, e a casa traz de volta', () => {
+  it('o Comecar leva a parte de dentro, com o menu dela, sem a casa, e o nome do site traz de volta', () => {
     abrir(ROTA_INICIO)
 
     fireEvent.click(screen.getByRole('link', { name: 'Começar' }))
     expect(itens()).toEqual(['Evangelho', 'Orações', 'Lições'])
     expect(screen.getByRole('link', { name: 'Evangelho' })).toHaveAttribute('aria-current', 'page')
     expect(screen.queryByRole('link', { name: 'Começar' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Voltar ao início' })).not.toBeInTheDocument()
+    // So o nome do site e os tres itens.
+    expect(screen.getAllByRole('link')).toHaveLength(4)
 
-    fireEvent.click(screen.getByRole('link', { name: 'Voltar ao início' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Consagra-te' }))
     expect(itens()).toEqual(['Início', 'A consagração', 'Sobre'])
   })
 

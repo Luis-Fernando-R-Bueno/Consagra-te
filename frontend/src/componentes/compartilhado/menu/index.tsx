@@ -1,4 +1,4 @@
-import { ArrowRight, House } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { ROTA_INICIO } from '../../../rotas'
 import Marca from '../marca'
@@ -11,10 +11,9 @@ import {
 } from '../marcacaoMenu'
 import './styles.css'
 
-// Menu fixo no topo: o nome do site a esquerda (leva ao inicio) e os itens no centro, em pilulas, com
-// o da tela aberta marcado. Na apresentacao, os itens sao Inicio, A consagracao e Sobre, e a
-// direita fica o botao que leva a parte de dentro; la, os itens sao Evangelho, Oracoes e Licoes, e a
-// direita fica a casa, que volta ao inicio.
+// Menu fixo no topo: o nome do site a esquerda (leva ao inicio) e os itens no centro, sublinhados no
+// hover, com o da tela aberta em negrito. Na apresentacao, os itens sao Inicio, A consagracao e Sobre, e a
+// direita fica o botao que leva a parte de dentro; la, os itens sao Evangelho, Oracoes e Licoes.
 function Menu() {
   const { pathname } = useLocation()
   const naParteDeDentro = estaNaParteDeDentro(pathname)
@@ -37,6 +36,7 @@ function Menu() {
                 className={`menu__item${atual ? ' menu__item--atual' : ''}`}
                 to={destino}
                 aria-current={ariaCurrent}
+                data-rotulo={rotulo}
               >
                 {rotulo}
               </Link>
@@ -44,11 +44,7 @@ function Menu() {
           })}
         </nav>
 
-        {naParteDeDentro ? (
-          <Link className="menu__casa" to={ROTA_INICIO} aria-label="Voltar ao início" title="Voltar ao início">
-            <House size={20} strokeWidth={2} aria-hidden="true" />
-          </Link>
-        ) : (
+        {!naParteDeDentro && (
           <Link className="botao botao--seta com-ondas menu__comecar" to={BOTAO_COMECAR.destino}>
             <span className="botao__texto">{BOTAO_COMECAR.rotulo}</span>
             <ArrowRight className="botao__seta" size={16} strokeWidth={2.25} aria-hidden="true" />

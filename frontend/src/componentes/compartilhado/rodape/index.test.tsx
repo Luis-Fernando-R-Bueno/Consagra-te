@@ -38,4 +38,16 @@ describe('Rodape', () => {
       `mailto:${EMAIL_CONTATO}`,
     )
   })
+
+  it('tem, no fim, o botao para a pagina do projeto no GitHub, em outra aba', () => {
+    render(
+      <MemoryRouter>
+        <Rodape />
+      </MemoryRouter>,
+    )
+
+    const github = screen.getByRole('link', { name: 'Consagra-te no GitHub' })
+    expect(github).toHaveAttribute('href', 'https://github.com/Luis-Fernando-R-Bueno/Consagra-te')
+    expect(github).toHaveAttribute('target', '_blank')
+  })
 })

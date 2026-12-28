@@ -88,11 +88,24 @@
   text-underline-offset: 4px;
 }
 
+/* O ano a esquerda e o botao do GitHub a direita. */
 .rodape__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   margin-top: clamp(40px, 6vw, 64px);
-  padding-block: 24px 32px;
+  padding-block: 20px 28px;
   border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* O botao de contorno dos outros botoes do site, um pouco menor, para o fim da pagina. */
+.rodape__github {
+  min-height: 40px;
+  padding-inline: 18px;
   font-size: 0.875rem;
 }
 

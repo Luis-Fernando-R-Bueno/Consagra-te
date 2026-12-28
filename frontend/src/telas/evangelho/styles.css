@@ -1,4 +1,4 @@
-/* Coluna de leitura, da largura da licao. */
+/* A coluna de leitura, a mesma das telas Sobre, A consagracao, Oracoes e cada licao. */
 .pagina-evangelho {
-  max-width: calc(720px + 2 * var(--conteudo-margem));
+  max-width: calc(var(--leitura-largura) + 2 * var(--conteudo-margem));
 }

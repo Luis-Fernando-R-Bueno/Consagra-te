@@ -9,7 +9,7 @@
 }
 
 /* Tres colunas: o nome a esquerda, os itens no centro da barra (e nao no centro do espaco que
-   sobra) e, do mesmo tamanho a direita, a coluna do botao Comecar ou, na parte de dentro, da casa. */
+   sobra) e, do mesmo tamanho a direita, a coluna do botao Comecar (vazia na parte de dentro). */
 .menu__barra {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -30,24 +30,47 @@
   gap: 4px;
 }
 
+/* Hover como o dos links do rodape: o sublinhado sobe de baixo para cima (de 10px ate 4px do texto)
+   e aparece aos poucos. Tambem no foco pelo teclado. */
 .menu__item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   padding: 10px 18px;
   border-radius: var(--raio-pilula);
   font-size: 0.9375rem;
-  font-weight: 600;
-  text-decoration: none;
+  font-weight: 400;
   white-space: nowrap;
-  transition: background-color 0.15s ease;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 10px;
+  transition:
+    text-underline-offset 0.25s cubic-bezier(0.22, 0.61, 0.36, 1),
+    text-decoration-color 0.25s ease;
 }
 
-.menu__item:hover {
-  background: var(--color-surface-subtle);
+.menu__item:hover,
+.menu__item:focus-visible {
+  text-decoration-color: currentColor;
+  text-underline-offset: 4px;
 }
 
-/* Item da tela aberta: cinza, mais claro que o hover, para nao disputar com o botao Comecar. */
-.menu__item--atual,
-.menu__item--atual:hover {
-  background: var(--color-border);
+/* Item da tela aberta: bem negrito, para se distinguir dos outros, que ficam no peso normal. */
+.menu__item--atual {
+  font-weight: 800;
+}
+
+/* O rotulo em negrito, invisivel e sem altura, reserva a largura do item: assim o item nao alarga ao
+   ficar em negrito e os vizinhos nao saem do lugar. */
+.menu__item::after {
+  content: attr(data-rotulo);
+  height: 0;
+  overflow: hidden;
+  font-weight: 800;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
 }
 
 /* O botao que leva a parte de dentro, da altura dos itens, com a seta no hover (.botao--seta) e as
@@ -64,29 +87,16 @@
   font-size: 0.9375rem;
 }
 
-/* A casa que volta ao inicio: so o icone, com a area de clique da altura dos itens. A margem negativa
-   alinha o desenho (e nao a area de clique) com a borda do conteudo. */
-.menu__casa {
-  display: grid;
-  place-items: center;
-  justify-self: end;
-  width: 42px;
-  height: 42px;
-  margin-right: -11px;
-  border-radius: 8px;
-  transition: color 0.15s ease;
-}
-
-.menu__casa:hover {
-  color: var(--color-marca);
-}
-
-/* Tablet: os itens, mais justos. */
+/* Tablet: os itens, mais justos. Na apresentacao, o nome, os itens e o botao se espalham pela barra;
+   na parte de dentro, sem o botao, os itens continuam no centro. */
 @media (max-width: 760px) {
   .menu__barra {
+    gap: 12px;
+  }
+
+  .menu__barra--apresentacao {
     grid-template-columns: auto auto auto;
     justify-content: space-between;
-    gap: 12px;
   }
 
   .menu__marca {
@@ -111,19 +121,14 @@
     font-size: 0.875rem;
   }
 
-  .menu__casa {
-    width: 37px;
-    height: 37px;
-    margin-right: -8px;
-  }
 }
 
 /* Celular: os itens nao cabem ao lado do nome. O nome vai para cima e os itens para baixo,
-   centralizados: na parte de dentro, com a casa ao lado deles; na apresentacao, com o botao em cima,
-   a direita do nome. O menu fica mais alto, e --menu-altura acompanha, no CSS global. */
+   centralizados; na apresentacao, o botao fica em cima, a direita do nome. O menu fica mais alto, e
+   --menu-altura acompanha, no CSS global. */
 @media (max-width: 580px) {
   .menu__barra {
-    grid-template-columns: auto auto;
+    grid-template-columns: auto;
     justify-content: center;
     justify-items: center;
     align-content: center;
@@ -131,12 +136,7 @@
   }
 
   .menu__marca {
-    grid-column: 1 / -1;
     justify-self: center;
-  }
-
-  .menu__casa {
-    margin-right: 0;
   }
 
   .menu__barra--apresentacao {
@@ -171,8 +171,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .menu__item,
-  .menu__casa {
+  .menu__item {
     transition: none;
   }
 }

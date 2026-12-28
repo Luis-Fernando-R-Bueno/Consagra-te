@@ -24,6 +24,9 @@ describe('Sobre', () => {
       'href',
       `mailto:${EMAIL_CONTATO}`,
     )
+    const github = screen.getByRole('link', { name: 'GitHub: Luis-Fernando-R-Bueno' })
+    expect(github).toHaveAttribute('href', 'https://github.com/Luis-Fernando-R-Bueno')
+    expect(github).toHaveAttribute('target', '_blank')
     expect(document.title).toBe('Sobre o site · Consagra-te')
   })
 

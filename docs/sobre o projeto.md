@@ -21,7 +21,7 @@ Tema escuro, inspirado no bible.com, em preto, branco, cinza e vermelho (o verme
 
 ## Telas
 
-- **Menu:** na apresentação, `Início`, `A consagração`, `Sobre` e o botão `Começar`, que leva ao Evangelho do dia. Na parte de dentro, `Evangelho`, `Orações`, `Lições` e o ícone da casa, que volta ao início.
+- **Menu:** na apresentação, `Início`, `A consagração`, `Sobre` e o botão `Começar`, que leva ao Evangelho do dia. Na parte de dentro, `Evangelho`, `Orações` e `Lições`. Nas duas, o nome do site, à esquerda, volta ao início.
 - **Rodapé:** o nome do site, os contatos (Instagram e e-mail) e os links das telas.
 - **Início:** a abertura com a arte da coroa de doze estrelas (Ap 12,1), os três passos (`Ler`, `Meditar` e `Rezar`), o que o site reúne, a frase de Maria em Caná e o convite para começar pelas orações.
 - **A consagração:** a história no Tratado de Montfort, o sentido de ir a Jesus por Maria e a preparação.

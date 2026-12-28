@@ -8,7 +8,7 @@ import './styles.css'
 const ATRASO_ENTRE_CARTOES_MS = 120
 
 // Secao "No site": o que o site reune (Evangelho, oracoes e licoes), em tres cartoes grandes (fundo
-// cinza e destaque vermelho, .cor-cartao) que levam a tela de cada um e sobem um pouco no hover.
+// escuro e destaque vermelho, .cor-cartao) que levam a tela de cada um e sobem um pouco no hover.
 function SecaoConteudos() {
   return (
     <section className="conteudo secao-conteudos" id="no-site" aria-labelledby="secao-conteudos-titulo">

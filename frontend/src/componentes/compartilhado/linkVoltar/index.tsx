@@ -7,7 +7,7 @@ type LinkVoltarProps = {
   texto: string
 }
 
-// A volta para a lista, no topo da tela aberta por ela (cada licao e o Santo Terco).
+// A volta para a lista, no topo da tela aberta por ela (cada licao).
 function LinkVoltar({ para, texto }: LinkVoltarProps) {
   return (
     <Link className="link-voltar" to={para}>

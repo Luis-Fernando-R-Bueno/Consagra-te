@@ -1,12 +1,15 @@
 /* Cores e fontes inspiradas no bible.com, no tema escuro dele. A paleta do site e so preto, branco,
-   cinza e vermelho. Os valores sao os do CSS do bible.com
-   (as versoes "dm", de dark mode, quando ha). */
+   cinza e vermelho. Os valores vem do CSS do bible.com (as versoes "dm", de dark mode, quando ha),
+   menos o fundo, mais escuro que o dele (#121212, que ficou para os cartoes). */
 :root {
-  --color-background: #121212;
-  /* Superficie um pouco mais clara que o fundo (cartoes das oracoes e das licoes, rodape, quadro da
-     chamada) e uma mais forte (faixa da citacao e disco da arte da abertura). */
+  --color-background: #0a0a0a;
+  /* Superficie mais clara que o fundo (rodape, quadro da chamada, caixas de resposta) e uma mais
+     forte (faixa da citacao e disco da arte da abertura). */
   --color-surface-subtle: #1c1a1a;
   --color-surface-forte: #232121;
+  /* Fundo dos cartoes da pagina inicial, das oracoes e das licoes, e o de baixo das ondas (botao
+     Comecar e cartao do Santo Terco): um pouco mais claro que o da tela. */
+  --color-cartao: #121212;
   --color-text: #ffffff;
   /* Texto secundario: contraste de 10:1 com o fundo. */
   --color-text-muted: #bfbdbd;
@@ -17,8 +20,8 @@
   --color-inverse: #ffffff;
   --color-on-inverse: #121212;
   --color-focus: #ffffff;
-  /* Fundo do menu fixo, quase opaco, para o conteudo passar desfocado por baixo. */
-  --color-menu-fundo: rgba(18, 18, 18, 0.86);
+  /* Fundo do menu fixo, o do site quase opaco, para o conteudo passar desfocado por baixo. */
+  --color-menu-fundo: rgba(10, 10, 10, 0.86);
 
   /* Vermelho da marca no tema escuro (o "brand-red-dm" do bible.com): contraste de 5:1 com o
      fundo. Fica nos detalhes e no italico dos titulos grandes. */
@@ -31,6 +34,8 @@
   --raio-cartao: 24px;
   --raio-quadro: 32px;
   --conteudo-largura: 1140px;
+  /* A coluna de leitura, a mesma em Sobre, A consagracao, Evangelho, Oracoes e cada licao. */
+  --leitura-largura: 820px;
   --conteudo-margem: clamp(16px, 4vw, 40px);
   --menu-altura: 68px;
 
@@ -263,11 +268,13 @@ button {
   --onda-que-desce: 60px;
   --onda-desvio: 18px;
   --onda-tempo: 6s;
+  /* A cor de baixo das ondas, de onde o degrade parte para o vermelho: a dos cartoes. */
+  --onda-base: var(--color-cartao);
 
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--color-surface-forte);
+  background: var(--onda-base);
 }
 
 /* Cada onda e o degrade recortado pelo desenho da onda.svg, que se repete de cima para baixo: o
@@ -278,7 +285,7 @@ button {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to right, var(--color-surface-forte), var(--color-marca) 80%);
+  background: linear-gradient(to right, var(--onda-base), var(--color-marca) 80%);
   opacity: 0.55;
   mask: url('./onda.svg') 0 0 / 100% var(--onda-que-sobe) repeat-y;
   animation: onda-sobe var(--onda-tempo) linear infinite;
@@ -309,11 +316,10 @@ button {
   }
 }
 
-/* Cor dos cartoes cinza da pagina inicial (os das licoes ficam na cor dos cartoes das oracoes): o
-   fundo cinza (a superficie escura tingida com 14% do cinza
-   #828080) e o destaque vermelho (numero e circulo do icone). */
+/* Cor dos cartoes da pagina inicial, a mesma dos cartoes das oracoes e das licoes, e o destaque
+   vermelho (numero e circulo do icone). */
 .cor-cartao {
-  --cor-fundo: color-mix(in srgb, var(--color-border-strong) 14%, var(--color-surface-subtle));
+  --cor-fundo: var(--color-cartao);
   --cor-destaque: var(--color-marca);
 }
 

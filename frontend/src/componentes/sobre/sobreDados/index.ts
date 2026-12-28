@@ -18,7 +18,7 @@ export const SECOES_SOBRE: SecaoDeLeitura[] = [
       'Este site leva para a internet a apostila da formação Consagra-te, para que qualquer pessoa, em qualquer lugar, possa se preparar pelo celular. Ele não criou a formação nem muda o conteúdo dela.',
       'As lições entram no site uma a uma. Enquanto isso, as orações e o Evangelho do dia já estão prontos para rezar.',
     ],
-    fecho: 'Tudo aqui é gratuito e aberto a todos, sem cadastro. A Jesus, por Maria.',
+    fecho: 'Tudo aqui é gratuito e aberto a todos, sem cadastro. A Jesus, *por Maria.*',
   },
   {
     id: 'de-onde-vem',

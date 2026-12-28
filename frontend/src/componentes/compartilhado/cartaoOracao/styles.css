@@ -1,8 +1,8 @@
-/* Na superficie um pouco mais clara; aberto, passa para o fundo da pagina, com a borda. */
+/* Na cor dos cartoes, um pouco mais clara que o fundo; aberto, passa para o fundo da pagina, com a borda. */
 .cartao-oracao {
   border: 1px solid transparent;
   border-radius: var(--raio-cartao);
-  background: var(--color-surface-subtle);
+  background: var(--color-cartao);
   transition:
     background-color 0.25s ease,
     border-color 0.25s ease;
@@ -58,7 +58,7 @@
 }
 
 .cartao-oracao--aberta .cartao-oracao__seta {
-  background: var(--color-surface-subtle);
+  background: var(--color-cartao);
   transform: rotate(180deg);
 }
 
