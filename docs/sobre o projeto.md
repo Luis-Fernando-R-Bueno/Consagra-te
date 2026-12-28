@@ -22,7 +22,7 @@ Tema escuro, inspirado no bible.com, em preto, branco, cinza e vermelho (o verme
 ## Telas
 
 - **Menu:** na apresentação, `Início`, `A consagração`, `Sobre` e o botão `Começar`, que leva ao Evangelho do dia. Na parte de dentro, `Evangelho`, `Orações` e `Lições`. Nas duas, o nome do site, à esquerda, volta ao início.
-- **Rodapé:** o nome do site, os contatos (Instagram e e-mail) e os links das telas.
+- **Rodapé:** o nome do site, os contatos (Instagram e e-mail), os links das telas e, embaixo, o botão do GitHub com o código do site.
 - **Início:** a abertura com a arte da coroa de doze estrelas (Ap 12,1), os três passos (`Ler`, `Meditar` e `Rezar`), o que o site reúne, a frase de Maria em Caná e o convite para começar pelas orações.
 - **A consagração:** a história no Tratado de Montfort, o sentido de ir a Jesus por Maria e a preparação.
 - **Lições:** a grade das 34 lições, com número e título.
@@ -39,7 +39,7 @@ Tema escuro, inspirado no bible.com, em preto, branco, cinza e vermelho (o verme
 - **Orações:** o cartão do Santo Terço e 10 orações, em ordem alfabética: Ave-Maria, Creio, Glória ao Pai, Lembrai-vos, Ó meu Jesus, Ó Senhora minha, Pai-Nosso, Salve-Rainha, Santo Anjo e Sinal da Cruz.
 - **Santo Terço:** a frase de Nossa Senhora em Fátima, o desenho do terço com uma lupa que mostra onde se reza cada passo, e os nove passos com as orações. A tela abre nos mistérios do dia.
 - **Evangelho do dia:** as leituras da missa de hoje, da Liturgia Diária da CNBB, que mudam sozinhas a cada dia.
-- **Sobre:** `O que é`, `De onde vem o conteúdo` e `Quem faz`. Em `De onde vem o conteúdo`, o quadro `Uma palavra sobre os títulos de Nossa Senhora` explica a nota e traz o link para ela no site do Vaticano.
+- **Sobre:** `O que é`, `De onde vem o conteúdo` e `Quem faz`, com os botões do Instagram, do e-mail e do perfil no GitHub. Em `De onde vem o conteúdo`, o quadro `Uma palavra sobre os títulos de Nossa Senhora` explica a nota e traz o link para ela no site do Vaticano.
 - **Página não encontrada:** o `404`, com a coroa no lugar do zero, uma frase que lembra o Menino Jesus encontrado no Templo e os botões para o início e para as lições.
 
 ## Fontes do conteúdo

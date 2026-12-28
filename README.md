@@ -78,12 +78,12 @@ O botão `Começar` leva da apresentação para a parte de dentro, e o nome do s
 Longa e de apresentação: a abertura com a arte da coroa de doze estrelas (Ap 12,1), os três passos da consagração, o que o site reúne, a frase de Maria em Caná e o convite para começar pelas orações.
 
 <p align="center">
-  <img src="./frontend/assets/tela-caminho.png" width="49%" alt="Seção Um caminho de preparação, passo a passo, com os cartões 1. Ler, 2. Meditar e 3. Rezar, no fundo cinza e com o ícone num círculo vermelho">
+  <img src="./frontend/assets/tela-caminho.png" width="49%" alt="Seção Um caminho de preparação, passo a passo, com os cartões 1. Ler, 2. Meditar e 3. Rezar, num fundo um pouco mais claro que o da página e com o ícone num círculo vermelho">
   <img src="./frontend/assets/tela-no-site.png" width="49%" alt="Seção Tudo da consagração, num só lugar, com os cartões Evangelho do dia, 10 Orações e 34 Lições">
 </p>
 
 <p align="center">
-  <img src="./frontend/assets/tela-citacao.png" width="49%" alt="Faixa com a frase Fazei tudo o que ele vos disser., de Maria nas bodas de Caná, em serifa itálica">
+  <img src="./frontend/assets/tela-citacao.png" width="49%" alt="Faixa da altura da tela, abaixo do menu, com a frase Fazei tudo o que ele vos disser., de Maria nas bodas de Caná, em serifa itálica">
   <img src="./frontend/assets/tela-chamada.png" width="49%" alt="Quadro Comece hoje, pela oração., com o botão branco Ir para as orações">
 </p>
 
@@ -100,11 +100,11 @@ A história da consagração no Tratado de Montfort, por que ir a Jesus por Mari
 As leituras da missa de hoje, na ordem da missa: a primeira leitura, o salmo responsorial (com o refrão em destaque), a segunda leitura, nos domingos e nas solenidades, e o Evangelho. Os textos vêm da Liturgia Diária da CNBB, pela [API Liturgia Diária](https://github.com/Dancrf/liturgia-diaria): o navegador busca as leituras do dia ao abrir a tela, então elas mudam sozinhas todo dia, sem atualizar o site. Os números dos versículos ficam pequenos e em vermelho, e, se a API não responder, a tela mostra um aviso, o link da CNBB e o botão `Tentar de novo`.
 
 <p align="center">
-  <img src="./frontend/assets/tela-evangelho.png" width="90%" alt="Tela Evangelho do dia., com o ícone de calendário e o dia 14 de dezembro de 2026, São João da Cruz, e a primeira leitura direto na página, com o título grande Leitura do livro dos Números e os números dos versículos em vermelho">
+  <img src="./frontend/assets/tela-evangelho.png" width="90%" alt="Tela Evangelho do dia., com o ícone de calendário e o dia 27 de dezembro de 2026, Sagrada Família de Jesus, Maria e José, e a primeira leitura direto na página, com o título grande Leitura do Livro do Eclesiástico e os números dos versículos em vermelho">
 </p>
 
 <p align="center">
-  <img src="./frontend/assets/tela-evangelho-salmo.png" width="90%" alt="Quadro do salmo responsorial, Sl 24(25), com o refrão Fazei-me conhecer a vossa estrada, ó Senhor! em serifa itálica, depois do R. em vermelho, e as estrofes com uma linha cinza ao lado">
+  <img src="./frontend/assets/tela-evangelho-salmo.png" width="90%" alt="Quadro do salmo responsorial, Sl 127(128), com o refrão Felizes os que temem o Senhor e trilham seus caminhos! em serifa itálica, depois do R. em vermelho, e as estrofes com uma linha cinza ao lado">
 </p>
 
 ### 🙏 Orações
@@ -122,7 +122,7 @@ Para aprender a rezar o terço, ou rezar junto: o pedido de Nossa Senhora em Fá
 Para quem tem mais dificuldade, o desenho tem uma **lupa**: ao passar o mouse, ou tocar no celular, ela amplia aquele pedaço do terço, os números vão para a conta onde cada passo é rezado e o passo acende na lista.
 
 <p align="center">
-  <img src="./frontend/assets/tela-terco.png" width="90%" alt="Tela Santo Terço., com a faixa da frase Rezem o terço todos os dias., de Nossa Senhora em Fátima, e o quadro O caminho do terço, com a lupa aberta sobre a cruz do terço, o 1, o 2 e o 3 em cima dela e os três primeiros passos acesos em vermelho na lista ao lado">
+  <img src="./frontend/assets/tela-terco.png" width="90%" alt="Tela Santo Terço., com a faixa da frase Rezem o terço todos os dias., de Nossa Senhora em Fátima, da altura da tela abaixo do menu, o título Santo Terço. e o quadro O caminho do terço, com a lupa aberta sobre a cruz do terço, o 1, o 2 e o 3 em cima dela e os três primeiros passos acesos em vermelho na lista ao lado">
 </p>
 
 No passo das dezenas, os mistérios ficam em quatro pílulas (gozosos, dolorosos, gloriosos e luminosos), e a tela **já abre nos do dia**, no horário de Brasília.
@@ -146,16 +146,23 @@ Cada lição tem a própria tela (`/licoes/1`):
 - a caixa no topo para pular para outra lição;
 - o título e, quando há, o subtítulo;
 - o texto em serifa de leitura, com citações e orações no meio;
-- o quadro `Medite`, com três saudações a Nossa Senhora, cada uma seguida de `Ave Maria…`. As saudações mudam de lição para lição, como na apostila, e algumas lições têm mais de um quadro (ou nenhum);
-- o quadro `Oração`, em todas as lições. Até a oração de cada lição entrar, todas mostram o `Vinde, Espírito Santo`;
-- o `Diário espiritual`, para escrever um pequeno relato sobre o momento de oração (5 linhas pautadas, guardadas só no navegador da pessoa);
+- o `Medite`, com uma barra vermelha ao lado e três saudações a Nossa Senhora, cada uma seguida de `Ave Maria…`. As saudações mudam de lição para lição, como na apostila, e algumas lições têm mais de um `Medite` (ou nenhum);
+- as `Perguntas`, nas lições 13, 15, 27 e 30, cada uma com linhas pautadas para a resposta, guardadas só no navegador da pessoa. O lugar delas muda de lição para lição, como na apostila;
+- o quadro `Oração`, em todas as lições menos a 27 e a 30, que terminam nas `Perguntas`. Até a oração de cada lição entrar, todas mostram o `Vinde, Espírito Santo`;
+- o `Diário espiritual`, também menos na 27 e na 30, para escrever um pequeno relato sobre o momento de oração (5 linhas pautadas, guardadas só no navegador da pessoa);
 - a lição anterior e a próxima.
+
+Todas as partes da lição ficam à mesma distância umas das outras.
 
 A lição que ainda não tem o texto no site mostra todo o resto.
 
 <p align="center">
-  <img src="./frontend/assets/tela-licao.png" width="49%" alt="Lição 1, Maria no desígnio de Deus, com a faixa do aviso, a caixa para escolher a lição, o texto, uma citação de Romanos e o quadro Medite com as três saudações da lição, como Salve, Virgem Maria, Santuário da Santíssima Trindade, cada uma seguida de Ave Maria…">
+  <img src="./frontend/assets/tela-licao.png" width="49%" alt="Lição 1, Maria no desígnio de Deus, com a faixa do aviso, a caixa para escolher a lição, o texto, uma citação de Romanos e o Medite, com a barra vermelha ao lado e as três saudações da lição, como Salve, Virgem Maria, Santuário da Santíssima Trindade, cada uma seguida de Ave Maria…">
   <img src="./frontend/assets/tela-licao-fim.png" width="49%" alt="Fim da lição 1, com o quadro Oração, com o Vinde, Espírito Santo, o Diário espiritual com três linhas escritas e o cartão Próxima lição">
+</p>
+
+<p align="center">
+  <img src="./frontend/assets/tela-licao-perguntas.png" width="90%" alt="Perguntas da lição 13, com o título Perguntas centralizado entre duas linhas, três perguntas numeradas em vermelho, as duas primeiras já respondidas nas linhas pautadas, a terceira em branco, e uma linha embaixo fechando a seção">
 </p>
 
 A caixa do topo abre a lista das 34 lições fixa no centro da tela, por cima da página escurecida, nas cores do site. Os títulos longos quebram em duas linhas, e a lição aberta fica marcada por uma bolinha vermelha. A lista é a da própria caixa do navegador, com CSS: é assim no Chrome, no Edge e no Safari 27; no Firefox, abre a lista nativa do sistema.
@@ -166,10 +173,10 @@ A caixa do topo abre a lista das 34 lições fixa no centro da tela, por cima da
 
 ### 👤 Sobre
 
-O que é o site, de onde vem o conteúdo e quem faz, com os contatos. Em `De onde vem o conteúdo`, o quadro `Uma palavra sobre os títulos de Nossa Senhora` explica, com delicadeza, que a apostila usa títulos como “Corredentora”, que a nota *Mater Populi fidelis* (2025) considera inoportunos, e que esses pontos estão sendo analisados. O quadro termina com o link para a nota no site do Vaticano.
+O que é o site, de onde vem o conteúdo e quem faz, com os botões do Instagram, do e-mail e do perfil no GitHub. Em `De onde vem o conteúdo`, o quadro `Uma palavra sobre os títulos de Nossa Senhora` explica, com delicadeza, que a apostila usa títulos como “Corredentora”, que a nota *Mater Populi fidelis* (2025) considera inoportunos, e que esses pontos estão sendo analisados. O quadro termina com o link para a nota no site do Vaticano.
 
 <p align="center">
-  <img src="./frontend/assets/tela-sobre.png" width="90%" alt="Tela Sobre o site., com as seções O que é e De onde vem o conteúdo, o quadro Uma palavra sobre os títulos de Nossa Senhora, com o link Leia a nota no site do Vaticano, e o cartão Quem faz">
+  <img src="./frontend/assets/tela-sobre.png" width="90%" alt="Tela Sobre o site., com as seções O que é, terminando na frase A Jesus, por Maria., com por Maria. em vermelho, e De onde vem o conteúdo, o quadro Uma palavra sobre os títulos de Nossa Senhora, com o link Leia a nota no site do Vaticano, e o cartão Quem faz, com os botões do Instagram, do e-mail e do GitHub">
 </p>
 
 ### 🧭 Página não encontrada
@@ -182,8 +189,10 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
 
 ### 📬 Rodapé
 
+O nome do site, os contatos e os links das telas. Embaixo, à direita, o botão com o ícone do GitHub leva ao código do site.
+
 <p align="center">
-  <img src="./frontend/assets/tela-rodape.png" width="90%" alt="Rodapé com o nome Consagra-te em serifa itálica, com o -te em vermelho, os contatos do Instagram e do e-mail e os grupos Explorar e Saiba mais">
+  <img src="./frontend/assets/tela-rodape.png" width="90%" alt="Rodapé com o nome Consagra-te em serifa itálica, com o -te em vermelho, os contatos do Instagram e do e-mail, os grupos Explorar e Saiba mais e, embaixo, o ano à esquerda e o botão do GitHub, escrito Consagra-te, à direita">
 </p>
 
 ### 📱 No celular
@@ -201,7 +210,7 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
   &nbsp;
   <img src="./frontend/assets/celular-licao.png" width="12%" alt="Lição 1 no celular, com a faixa do aviso em três linhas e a caixa para escolher a lição em largura total">
   &nbsp;
-  <img src="./frontend/assets/celular-sobre.png" width="12%" alt="Cartão Quem faz no celular">
+  <img src="./frontend/assets/celular-sobre.png" width="12%" alt="Cartão Quem faz no celular, com os botões do Instagram, do e-mail e do GitHub um embaixo do outro">
 </p>
 
 ---
@@ -210,8 +219,8 @@ Para qualquer endereço que não existe: o `404` com a coroa de doze estrelas no
 
 * ✝️ **Evangelho do dia sem atualizar o site:** a primeira leitura, o salmo, a segunda leitura (nos domingos e nas solenidades) e o Evangelho de hoje, buscados ao abrir a tela na Liturgia Diária da CNBB, pelo dia no horário de Brasília, com os versículos numerados, as aclamações da missa e a fonte citada.
 * 📿 **O terço, passo a passo:** o desenho numerado, com uma lupa que mostra onde se reza cada passo, os nove passos com as orações para rezar ali mesmo e os mistérios do dia já escolhidos.
-* 📖 **Lições no formato da apostila:** as 34 lições com os títulos e os subtítulos do sumário, o texto com orações no meio, o quadro `Medite` com as saudações de cada lição, o quadro `Oração` e o `Diário espiritual`, com a troca de lição pela caixa no topo ou pelos cartões da anterior e da próxima.
-* 📝 **Diário espiritual guardado no aparelho:** o que a pessoa escreve em cada lição volta quando ela abre a lição de novo, sem conta e sem sair do navegador.
+* 📖 **Lições no formato da apostila:** as 34 lições com os títulos e os subtítulos do sumário, o texto com orações no meio, o `Medite` com as saudações de cada lição, as `Perguntas` das lições que as têm, o quadro `Oração` e o `Diário espiritual`, com a troca de lição pela caixa no topo ou pelos cartões da anterior e da próxima.
+* 📝 **Diário espiritual e respostas guardados no aparelho:** o que a pessoa escreve no diário e nas perguntas de cada lição volta quando ela abre a lição de novo, sem conta e sem sair do navegador.
 * 👑 **A consagração explicada:** a história no Tratado de Montfort, o sentido de ir a Jesus por Maria e a preparação, para quem ainda não conhece.
 * ♿ **Acessível, seguindo o WCAG 2.1 AA:** link para pular direto ao conteúdo, navegação por teclado, contornos de foco visíveis, nomes claros para o leitor de tela, contraste de pelo menos 4,5:1, o acordeão e as abas no padrão da WAI-ARIA e todas as animações desligadas para quem pede menos movimento no sistema.
 * 🔎 **Encontrado nas buscas e lido por IAs:** cada página já chega com o texto inteiro, com título, descrição e endereço próprios, então buscadores e IAs que não rodam JavaScript também leem o conteúdo. O `sitemap.xml`, o `robots.txt` e o `llms.txt` (o guia do site para IAs) saem dos mesmos dados do site. No navegador, o React assume a página que chegou, sem desenhá-la de novo, e, sem JavaScript, o texto aparece inteiro.
